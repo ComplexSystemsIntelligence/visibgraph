@@ -5,6 +5,8 @@
 [![tests](https://github.com/ComplexSystemsIntelligence/visibgraph/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/visibgraph/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/visibgraph)
 [![book](https://img.shields.io/badge/book-PDF%20%C2%B7%20EPUB%20%C2%B7%20web-D55E00)](https://complexsystemsintelligence.github.io/visibgraph/book.html)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24645791.svg)](https://doi.org/10.5281/zenodo.24645791)
+[![PyPI](https://img.shields.io/pypi/v/visibgraph.svg)](https://pypi.org/project/visibgraph/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/visibgraph/blob/main/LICENSE)
 
 **visibgraph** turns time series into networks and reads the dynamics off them. A
@@ -75,7 +77,7 @@ vg.modularity_segmentation(vg.nvg(y)).boundaries  # exact contiguous-modularity 
 
 Please cite the toolbox and the original paper (see `CITATION.cff`):
 
-> J. Abonyi, M. Ferenczi, A. Kummer, *visibgraph: visibility graphs of time series in Python*, version 1.0, 2026.
+> J. Abonyi, M. Ferenczi, A. Kummer, *visibgraph: visibility graphs of time series in Python*, version 1.0, 2026, doi:[10.5281/zenodo.24645792](https://doi.org/10.5281/zenodo.24645792).
 >
 > M. Ferenczi, A. Kummer, J. Abonyi, Six-sigma approach-based visibility graphs, *Scientific Reports* 16 (2026) 17774, doi:10.1038/s41598-026-48718-6.
 
