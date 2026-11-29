@@ -1,21 +1,60 @@
 {
   "title": "visibgraph: visibility graphs of time series in Python",
   "upload_type": "software",
-  "version": "1.0",
-  "publication_date": "2026-11-29",
-  "description": "<p><b>visibgraph</b> builds, measures, segments and visualizes visibility graphs of time series: the whole visibility graph family (natural, horizontal, directed, weighted, limited penetrable, parametric, difference, bottom and dual-perspective, sliding-window, online, multiplex and image visibility graphs), exact reference results, degree, motif, irreversibility and feature measures with surrogate tests, SPC-labelled visibility graphs with Western Electric and Nelson rules (Ferenczi, Kummer and Abonyi, Scientific Reports, 2026), segmentation including an exact contiguous-modularity dynamic program, and a broad set of static and interactive views. Graphs convert to NetworkX, igraph, pandas and scikit-learn. The companion book <i>Visibility Graphs of Time Series in Python: The visibgraph toolbox</i> is released under CC BY 4.0.</p>",
+  "description": "<p><b>visibgraph</b> builds, measures, segments and visualizes visibility graphs of time series. It constructs the whole visibility graph family (natural, horizontal, directed, weighted, limited penetrable, parametric, difference, bottom and dual-perspective, sliding-window, online, multiplex and image visibility graphs) and compares the graphs with exact reference results; it measures degree statistics, motifs, time irreversibility and global and node features, with surrogate tests; it labels the graphs with the zones of statistical process control and implements the Western Electric and Nelson rules, following the six-sigma approach-based visibility graphs of Ferenczi, Kummer and Abonyi (Scientific Reports, 2026), whose benchmark generator it reproduces value for value; it segments series through their graphs, including an exact dynamic program for optimal contiguous modularity; and it offers a broad set of static and interactive views. Graphs convert to NetworkX, igraph, pandas and scikit-learn.</p><p>The archive contains the source code, the tests, the 41 gallery examples, the Sphinx documentation and the LaTeX source of the companion book <em>Visibility Graphs of Time Series in Python: The visibgraph toolbox</em>.</p>",
+  "notes": "Code: MIT License. Book (book/ directory): CC BY 4.0. Documentation: https://complexsystemsintelligence.github.io/visibgraph. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.",
   "creators": [
-    {"name": "Abonyi, János", "affiliation": "University of Pannonia, Veszprém, Hungary", "orcid": "0000-0001-8593-1493"},
-    {"name": "Ferenczi, Martin", "affiliation": "University of Pannonia, Veszprém, Hungary"},
-    {"name": "Kummer, Alex", "affiliation": "University of Pannonia, Veszprém, Hungary"}
+    {
+      "name": "Abonyi, János",
+      "affiliation": "University of Pannonia, Veszprém, Hungary",
+      "orcid": "0000-0001-8593-1493"
+    },
+    {
+      "name": "Ferenczi, Martin",
+      "affiliation": "University of Pannonia, Veszprém, Hungary"
+    },
+    {
+      "name": "Kummer, Alex",
+      "affiliation": "University of Pannonia, Veszprém, Hungary"
+    }
   ],
-  "keywords": ["visibility graph", "horizontal visibility graph", "time series analysis", "complex networks", "statistical process control", "Western Electric rules", "segmentation", "visualization", "Python"],
-  "license": "MIT",
   "language": "eng",
-  "related_identifiers": [
-    {"identifier": "10.1038/s41598-026-48718-6", "relation": "isSupplementTo", "scheme": "doi", "resource_type": "publication-article"},
-    {"identifier": "https://github.com/ComplexSystemsIntelligence/visibgraph", "relation": "isSupplementTo", "scheme": "url"}
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "visibility graph",
+    "horizontal visibility graph",
+    "time series analysis",
+    "complex networks",
+    "statistical process control",
+    "Western Electric rules",
+    "segmentation",
+    "visualization",
+    "Python"
   ],
-  "grants": [],
-  "notes": "Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project."
+  "related_identifiers": [
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/visibgraph",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://github.com/ComplexSystemsIntelligence/visibgraph",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "10.1038/s41598-026-48718-6",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1073/pnas.0709247105",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1103/PhysRevE.80.046103",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
 }
