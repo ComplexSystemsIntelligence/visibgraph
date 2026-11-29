@@ -1,5 +1,5 @@
 visibgraph: visibility graphs of time series
-=======================================
+============================================
 
 .. image:: _static/banner.png
    :alt: visibgraph

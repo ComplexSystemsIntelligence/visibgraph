@@ -39,17 +39,17 @@ Graph libraries and files
    vg.io.write_graph(G, "series.graphml")              # Cytoscape, yEd
    G = vg.io.read_graph("series.graphml")
 
-=====================================  ==============================================
-Call                                   Result
-=====================================  ==============================================
-``G.to_networkx(weights=...)``         ``networkx.Graph`` or ``DiGraph`` with node and edge attributes
-``io.to_igraph`` / ``io.from_igraph``  igraph graph and back
-``io.from_ts2vg``                      a ts2vg graph as a ``VisibilityGraph``
-``io.write_graph`` / ``io.read_graph`` GraphML, GEXF, GML, Pajek, node-link JSON, CSV edge list with node table
-``io.to_frames``                       node and edge tables (pandas)
-``G.adjacency()``, ``G.laplacian()``   SciPy CSR matrices
-``interactive.plotly_visibility``      interactive sight lines (plotly); ``write_html``
-=====================================  ==============================================
+======================================  ========================================================================
+Call                                    Result
+======================================  ========================================================================
+``G.to_networkx(weights=...)``          ``networkx.Graph`` or ``DiGraph`` with node and edge attributes
+``io.to_igraph`` / ``io.from_igraph``   igraph graph and back
+``io.from_ts2vg``                       a ts2vg graph as a ``VisibilityGraph``
+``io.write_graph`` / ``io.read_graph``  GraphML, GEXF, GML, Pajek, node-link JSON, CSV edge list with node table
+``io.to_frames``                        node and edge tables (pandas)
+``G.adjacency()``, ``G.laplacian()``    SciPy CSR matrices
+``interactive.plotly_visibility``       interactive sight lines (plotly); ``write_html``
+======================================  ========================================================================
 
 Round trips preserve the series, the edges and the labels.
 
