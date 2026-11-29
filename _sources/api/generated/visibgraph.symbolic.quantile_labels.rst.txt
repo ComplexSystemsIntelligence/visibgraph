@@ -1,0 +1,12 @@
+﻿visibgraph.symbolic.quantile\_labels
+====================================
+
+.. currentmodule:: visibgraph.symbolic
+
+.. autofunction:: quantile_labels
+
+.. include:: visibgraph.symbolic.quantile_labels.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

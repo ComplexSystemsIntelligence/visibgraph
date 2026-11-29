@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 Introduction · Visibility Graphs of Time Series in Python</title>
+<meta name="description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<meta name="author" content="János Abonyi, Martin Ferenczi, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/visibgraph/book/01-introduction.html" />
+<meta property="og:title" content="1 Introduction · Visibility Graphs of Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/visibgraph/book/01-introduction.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/visibgraph/book/cover.png" />
+<meta property="og:description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Visibility Graphs of Time Series in Python</b><small>The visibgraph toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../visibgraph-book.pdf'>PDF</a><a href='../visibgraph-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-the-visibility-graph-family.html'><span class='num'>3</span>The visibility graph family</a></li><li><a href='04-measuring-visibility-graphs.html'><span class='num'>4</span>Measuring visibility graphs</a></li><li><a href='05-labelled-visibility-graphs-and-statistical.html'><span class='num'>5</span>Labelled visibility graphs and statistical process control</a></li><li><a href='06-segmentation-and-change-detection.html'><span class='num'>6</span>Segmentation and change detection</a></li><li><a href='07-visualization.html'><span class='num'>7</span>Visualization</a></li><li><a href='08-interoperability.html'><span class='num'>8</span>Interoperability</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-published-scripts-to.html'><span class='num'>B</span>From the published scripts to visibgraph</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="introduction"><span class="titlemark">Chapter 1</span><br/> <a id="x3-50001"></a>Introduction</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter explains why it pays to look at a time series as a network,
+introduces the two basic visibility criteria on a small example, and sketches what
+the rest of the book does with them: the family of visibility graphs, their
+measures, their labelling with the zones of statistical process control,
+segmentation, and visualization. It closes with an overview of the <span class="ec-lmtt-10x-x-109">visibgraph</span>
+package and of the conventions that the book and the software share.
+</p>
+</div>
+<h3 class="sectionHead" id="time-series-as-networks"><span class="titlemark">1.1   </span> <a id="x3-60001.1"></a>Time series as networks</h3>
+<!-- l. 8 --><p class="noindent">A time series is a sequence of numbers ordered in time. Classical analysis
+describes it through moments, correlation functions and spectra, or through
+models that generate it. Nonlinear time series analysis adds descriptions of the
+underlying dynamics — dimensions, Lyapunov exponents, recurrences — and
+statistical process control compares it with the limits of an in-control state. Over
+the last two decades a further family of methods has appeared that maps the
+series to a network and describes the network instead [<a id="x3-6001"></a><a id="page.11"></a><a href="#X0-zou_2019_review">3</a>, <a id="x3-6002"></a><a href="#X0-silva_2021_review">4</a>]. The mapping
+changes the language of the analysis: the questions become which observations
+are connected, which ones are central, whether the network falls apart into
+communities, how far the connections reach. Network science has a rich
+vocabulary for such questions, and the answers often have a direct meaning in
+the series.
+</p><!-- l. 10 --><p class="indent">   Several mappings are in use. Recurrence networks link two time points whose
+states are close in a reconstructed phase space [<a id="x3-6003"></a><a href="#X0-marwan_2009_recurrence">5</a>]; ordinal partition networks link
+consecutive ordinal patterns [<a id="x3-6004"></a><a href="#X0-small_2013_opn">6</a>, <a id="x3-6005"></a><a href="#X0-mccullough_2015_opn">7</a>]; quantile graphs link the value classes visited
+one after the other [<a id="x3-6006"></a><a href="#X0-campanharo_2011_duality">8</a>]. Visibility graphs [<a id="x3-6007"></a><a href="#X0-lacasa_2008_vg">1</a>] differ from all of them in three
+respects that make them particularly convenient. They keep one node for every
+observation, so every statement about the graph can be traced back to a moment
+in time. They need no embedding dimension, no delay, no threshold and no
+binning: the mapping is parameter-free. And for important classes of series —
+uncorrelated noise, periodic signals — the properties of the graph are
+known exactly [<a id="x3-6008"></a><a href="#X0-luque_2009_hvg">9</a>, <a id="x3-6009"></a><a href="#X0-nunez_2012_periodicity">10</a>], so the graph can be read against a calibrated
+                                                                     
+
+                                                                     
+reference.
+   
+</p>
+<h3 class="sectionHead" id="two-ways-of-seeing"><span class="titlemark">1.2   </span> <a id="x3-70001.2"></a>Two ways of seeing</h3>
+<!-- l. 14 --><p class="noindent">Draw the observations <!-- l. 14 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><mi>…</mi><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>N</mi></mrow></msub></mrow></math> as
+vertical bars at the times <!-- l. 14 --><math display="inline"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">&lt;</mo> <mo class="MathClass-rel" stretchy="false">⋯</mo> <mo class="MathClass-rel" stretchy="false">&lt;</mo> <msub><mrow><mi>t</mi></mrow><mrow><mi>N</mi></mrow></msub></mrow></math>.
+In the <span class="ec-lmri-10x-x-109">natural visibility graph </span>(NVG) two observations are connected if the
+straight line between the tops of their bars passes above all bars in between [<a id="x3-7001"></a><a id="page.12"></a><a href="#X0-lacasa_2008_vg">1</a>].
+In the <span class="ec-lmri-10x-x-109">horizontal visibility graph </span>(HVG) the line must be horizontal: every bar
+in between must be lower than both [<a id="x3-7002"></a><a href="#X0-luque_2009_hvg">9</a>]. Figure <a href="#natural-and-horizontal-visibility">1.1</a> shows both graphs
+of a series of fifteen observations. The highest observation sees far in
+both directions and becomes a hub; observations in a valley see only
+their neighbours. The HVG keeps a subset of the NVG edges, and both
+graphs contain the path of consecutive observations, so they are always
+connected.
+</p>
+<figure class="figure">
+<!-- l. 16 --><p class="noindent" id="natural-and-horizontal-visibility"><img alt="Figure 1.1" class="exfig" src="figures/01_basics/plot_01_first_steps_1.png"/> <a id="x3-7003r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1. </span></span><span class="content"><span class="ec-lmr-10">Natural (left) and horizontal (right) visibility graph of a series of
+fifteen observations. Lines of sight are coloured by their temporal length; the lines
+of sight of the highest observation are drawn in vermilion. The HVG is a subgraph
+of the NVG.</span> </span></figcaption><!-- tex4ht:label?: x3-7003r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/01_basics/plot_01_first_steps.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_01_first_steps.html" target="_blank" rel="noopener">Example <code>plot_01_first_steps.py</code> in the gallery</a></p></figure>
+<!-- l. 18 --><p class="indent">   The two criteria emphasize different aspects. The NVG depends on the
+values themselves and on the time stamps; it is invariant under affine
+transformations of both axes [<a id="x3-7004"></a><a id="page.15"></a><a href="#X0-lacasa_2008_vg">1</a>]. The HVG depends only on the order
+relations of the values: any strictly increasing transformation of the data
+leaves it unchanged. This makes the HVG a natural partner of ordinal
+methods and the basis of exact results that hold for every continuous
+distribution, while the NVG responds also to the size of the jumps and to level
+changes.
+   
+</p>
+<h3 class="sectionHead" id="what-the-graph-reveals"><span class="titlemark">1.3   </span> <a id="x3-80001.3"></a>What the graph reveals</h3>
+<!-- l. 22 --><p class="noindent">The early papers on visibility graphs showed that classical properties
+of a series have network counterparts [<a href="#X0-lacasa_2008_vg">1</a>, <a id="x3-8001"></a><a href="#X0-luque_2009_hvg">9</a>, <a id="x3-8002"></a><a href="#X0-lacasa_2010_chaos">11</a>]. A periodic series maps
+to a regular graph whose mean degree is a function of the period [<a id="x3-8003"></a><a href="#X0-nunez_2012_periodicity">10</a>].
+Uncorrelated noise maps to an HVG with the exponential degree distribution
+<!-- l. 22 --><math display="inline"><mrow>P(k) = <mfrac><mrow>1</mrow>
+<mrow>3</mrow></mfrac><msup><mrow>(<mfrac><mrow>2</mrow>
+<mrow>3</mrow></mfrac>)</mrow><mrow>k−2</mrow></msup></mrow></math>,
+independent of the distribution of the values [<a href="#X0-luque_2009_hvg">9</a>]. Correlated stochastic processes
+give steeper, chaotic processes flatter exponential tails [<a href="#X0-lacasa_2010_chaos">11</a>]. Fractional Brownian
+motion maps to a scale-free NVG whose exponent depends linearly on the Hurst
+exponent [<a id="x3-8004"></a><a href="#X0-lacasa_2009_hurst">12</a>]. The directed version of the graph distinguishes the past from
+the future and measures time irreversibility [<a id="x3-8005"></a><a href="#X0-lacasa_2012_irreversibility">13</a>]. Small subgraphs of
+consecutive nodes — sequential motifs — form compact fingerprints of the
+dynamics [<a id="x3-8006"></a><a href="#X0-iacovacci_2016_motifs">14</a>]. Extensions handle multivariate series [<a id="x3-8007"></a><a href="#X0-lacasa_2015_multiplex">15</a>] and images
+[<a id="x3-8008"></a><a href="#X0-lacasa_2017_fields">16</a>].
+</p><!-- l. 24 --><p class="indent">   These results make the visibility graph a measuring instrument. Like every
+instrument, it has to be used with care: finite-size effects, the choice of
+the fitting range, non-stationarity and the dependence between labels
+and graph can produce apparent effects [<a id="x3-8009"></a><a href="#X0-donner_2012_pitfalls">17</a>]. The book therefore pairs
+every measure with its reference behaviour and with surrogate-based
+tests.
+   
+</p>
+<h3 class="sectionHead" id="labelled-visibility-graphs-and-statistical-process-control"><span class="titlemark">1.4   </span> <a id="x3-90001.4"></a>Labelled visibility graphs and statistical process control</h3>
+<!-- l. 28 --><p class="noindent">In industrial monitoring an observation is rarely just a number. On a
+Shewhart control chart [<a id="x3-9001"></a><a href="#X0-shewhart_1931_economic">18</a>, <a id="x3-9002"></a><a href="#X0-montgomery_2009_sqc">19</a>] it lies in a zone: within one standard
+deviation of the centre line, between one and two, between two and three,
+or beyond the control limits. Run rules such as those of the Western
+Electric handbook [<a id="x3-9003"></a><a href="#X0-westernelectric_1956_handbook">20</a>] and of Nelson [<a id="x3-9004"></a><a href="#X0-nelson_1984_tests">21</a>] flag patterns of zones that are
+unlikely for an in-control process. Ferenczi, Kummer and Abonyi [<a id="x3-9005"></a><a href="#X0-ferenczi_2026_sixsigma">2</a>]
+combined the two views: they labelled every node of a horizontal visibility
+graph with its SPC zone, split the Western Electric rules into upward and
+downward variants, and showed how rule violations appear in the labelled
+graph — runs and trends as skewed degree patterns and elongated paths,
+clustered extremes as hubs that see each other. Chapter <a href="05-labelled-visibility-graphs-and-statistical.html#labelled-visibility-graphs-and-statistical-process-control1">5</a> develops this
+approach, reproduces the published benchmark value for value, evaluates it
+under two protocols, and extends it with label-aware representations, an
+enrichment analysis and a link between visibility spans and average run
+lengths.
+   
+</p>
+<h3 class="sectionHead" id="the-toolbox"><span class="titlemark">1.5   </span> <a id="x3-100001.5"></a>The toolbox</h3>
+<figure class="figure">
+<!-- l. 33 --><p class="noindent" id="the-workflow-of-the-toolbox-a-series-or-a-window-a-stream-several-channels-an-image-is-mapped-to-a-visibility-graph-optionally-labelled-the-graph-is-measured-segmented-and-drawn"><img alt="Figure 1.2" src="main_web0x.svg"/>
+<a id="x3-10001r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.2. </span></span><span class="content"><span class="ec-lmr-10">The workflow of the toolbox: a series (or a window, a stream, several
+channels, an image) is mapped to a visibility graph, optionally labelled; the graph
+is measured, segmented and drawn.</span>
+</span></figcaption><!-- tex4ht:label?: x3-10001r2  -->
+</figure>
+<!-- l. 52 --><p class="indent">   Figure <a href="#the-workflow-of-the-toolbox-a-series-or-a-window-a-stream-several-channels-an-image-is-mapped-to-a-visibility-graph-optionally-labelled-the-graph-is-measured-segmented-and-drawn">1.2</a> shows the workflow that the package supports, and table <a href="#modules-of-visibgraph">1.1</a> lists
+its modules. The core object is the <span class="ec-lmtt-10x-x-109">VisibilityGraph</span>: the series, its time
+stamps and the edges as an integer array. Builders return it, measures and
+plotting functions take it, and it converts to NetworkX [<a id="x3-10002"></a><a id="page.19"></a><a href="#X0-hagberg_2008_networkx">22</a>] and igraph
+[<a id="x3-10003"></a><a href="#X0-csardi_2006_igraph">23</a>] graphs, to pandas tables [<a id="x3-10004"></a><a href="#X0-mckinney_2010_pandas">24</a>] and to the usual graph file formats.
+A scikit-learn [<a id="x3-10005"></a><a href="#X0-pedregosa_2011_sklearn">25</a>] transformer turns collections of series into feature
+matrices.
+</p>
+<div class="table">
+<!-- l. 54 --><p class="indent"> </p><figure class="float" id="x3-10006r1"><span id="modules-of-visibgraph"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 1.1. </span></span><span class="content"><span class="ec-lmr-10">Modules of </span><span class="ec-lmtt-10">visibgraph</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x3-10006r1  -->
+<table class="tabular" id="TBL-4"><colgroup id="TBL-4-1g"><col id="TBL-4-1"/><col id="TBL-4-2"/></colgroup><tr id="TBL-4-1-"><td class="td01" id="TBL-4-1-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">Module</span> </p></td><td class="td10" id="TBL-4-1-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">Contents</span> </p></td>
+</tr><tr id="TBL-4-2-"><td class="td01" id="TBL-4-2-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">visibgraph.construct</span> </p></td><td class="td10" id="TBL-4-2-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">natural,     horizontal,     directed,     limited
+  penetrable, parametric, difference, bottom and
+  dual-perspective  visibility  graphs;  windows
+  and online construction; multiplex and image
+  visibility graphs</span> </p></td>
+</tr><tr id="TBL-4-3-"><td class="td01" id="TBL-4-3-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">visibgraph.measures</span> </p></td><td class="td10" id="TBL-4-3-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">degree distributions and exact references, tail
+  and  power-law  exponents,  Hurst  exponent,
+  irreversibility,
+  sequential  motifs,  global  and  node  features,
+  horizons, barrier profile, distances</span> </p></td>
+</tr><tr id="TBL-4-4-"><td class="td01" id="TBL-4-4-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">visibgraph.symbolic</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">visibgraph.spc</span> </p></td><td class="td10" id="TBL-4-4-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">baselines,  SPC  zones,  quantile,  SAX  and
+  ordinal  labels;  Western  Electric  and  Nelson
+  rules, the rule engine of the benchmark, run
+  lengths from visibility</span> </p></td>
+</tr><tr id="TBL-4-5-"><td class="td01" id="TBL-4-5-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">visibgraph.labelled</span> </p></td><td class="td10" id="TBL-4-5-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">state   transition   networks,   zone-aggregated
+  graphs,  label  visibility  matrices,  enrichment,
+  label-aware features</span> </p></td>
+</tr><tr id="TBL-4-6-"><td class="td01" id="TBL-4-6-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">visibgraph.segment</span> </p></td><td class="td10" id="TBL-4-6-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">window  features,  divergence  profiles,  PELT
+  and  binary  segmentation,  exact  contiguous
+  modularity       segmentation,       community
+  baselines, scalograms, evaluation scores</span> </p></td>
+</tr><tr id="TBL-4-7-"><td class="td01" id="TBL-4-7-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">visibgraph.surrogates</span> </p></td><td class="td10" id="TBL-4-7-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">shuffled, phase-randomized, IAAFT and block
+  surrogates; surrogate tests</span> </p></td>
+</tr><tr id="TBL-4-8-"><td class="td01" id="TBL-4-8-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">visibgraph.networks</span> </p></td><td class="td10" id="TBL-4-8-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">ordinal  partition  networks,  quantile  graphs,
+  recurrence networks</span> </p></td>
+</tr><tr id="TBL-4-9-"><td class="td01" id="TBL-4-9-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">visibgraph.ml</span> </p></td><td class="td10" id="TBL-4-9-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">scikit-learn transformer of visibility features;
+  the rule engine as a classifier</span> </p></td>
+</tr><tr id="TBL-4-10-"><td class="td01" id="TBL-4-10-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">visibgraph.viz</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">visibgraph.interactive</span> </p></td><td class="td10" id="TBL-4-10-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">lines of sight, arc diagrams, visibility matrices,
+  horizon and barrier charts, control charts, zone
+  ladders,  distributions,  scalograms,  multiplex
+  and image views, dashboards; plotly figures</span> </p></td>
+</tr><tr id="TBL-4-11-"><td class="td01" id="TBL-4-11-1" style="text-align:left;"><!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">visibgraph.io</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">visibgraph.datasets</span> </p></td><td class="td10" id="TBL-4-11-2" style="text-align:left;"> <!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">NetworkX,  igraph,  ts2vg,  GraphML,  GEXF,
+  JSON,               CSV;               generators,
+  the six-sigma benchmark, Nile, lynx, sunspots,
+  Tennessee Eastman</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 71 --><p class="indent">   A first session looks as follows; the listing is taken from the first example of
+the gallery.
+</p>
+<!-- l. 73 --><pre class="lstinputlisting" id="listing-1"><span class="label"><a id="x3-10007r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.array([0.8, 2.1, 1.2, 3.4, 0.9, 1.7, 2.8, 0.6, 1.5, 2.4, 1.1, 3.0, 1.9, 0.7, 2.2])</span> 
+</span><span class="label"><a id="x3-10008r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">G</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.nvg(y)</span>                      </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">natural visibility graph</span> 
+</span><span class="label"><a id="x3-10009r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.hvg(y)</span>                      </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">horizontal visibility graph</span> 
+</span><span class="label"><a id="x3-10010r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">G</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">H, sep=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">\</span></span><span style="color:#008662"><span class="ec-lmtt-9">n</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-10011r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">degrees</span></span><span style="color:#008662"> <span class="ec-lmtt-9">NVG:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">G.degree())</span> 
+</span><span class="label"><a id="x3-10012r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">degrees</span></span><span style="color:#008662"> <span class="ec-lmtt-9">HVG:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">H.degree())</span> 
+</span><span class="label"><a id="x3-10013r32"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HVG</span></span><span style="color:#008662"> <span class="ec-lmtt-9">is a subgraph of the NVG:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">H.difference(G).n_edges == 0)</span></span>
+   </pre>
+<h3 class="sectionHead" id="conventions"><span class="titlemark">1.6   </span> <a id="x3-110001.6"></a>Conventions</h3>
+<!-- l. 77 --><p class="noindent">The book and the software use the same notation (table <a href="02-foundations.html#notation-used-in-the-book-the-docstrings-and-the-code">2.1</a>). Nodes
+are numbered from 0 in code and from 1 in formulas. An edge
+<!-- l. 77 --><math display="inline">(i,j)</math> is always
+stored with <!-- l. 77 --><math display="inline">i &lt; j</math>;
+directed graphs read it in the direction of time. Every plotting function returns
+the Matplotlib axes or figure it drew on [<a id="x3-11001"></a><a id="page.22"></a><a href="#X0-hunter_2007_matplotlib">26</a>]. Every algorithm that the book
+describes as exact is checked in the test suite of the package against a
+brute-force implementation of its definition, and every exact result of the
+literature that the book quotes is reproduced numerically by an example
+script.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-foundations.html'><small>Next</small>Foundations</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-60001.1'>1.1 Time series as networks</a></li><li><a href='#x3-70001.2'>1.2 Two ways of seeing</a></li><li><a href='#x3-80001.3'>1.3 What the graph reveals</a></li><li><a href='#x3-90001.4'>1.4 Labelled visibility graphs and statistical process control</a></li><li><a href='#x3-100001.5'>1.5 The toolbox</a></li><li><a href='#x3-110001.6'>1.6 Conventions</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Martin Ferenczi, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../visibgraph-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">visibgraph</a> (MIT) · <code>pip install visibgraph</code></footer>
+</body>
+</html>

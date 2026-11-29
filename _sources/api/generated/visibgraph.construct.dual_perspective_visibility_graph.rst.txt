@@ -1,0 +1,12 @@
+﻿visibgraph.construct.dual\_perspective\_visibility\_graph
+=========================================================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: dual_perspective_visibility_graph
+
+.. include:: visibgraph.construct.dual_perspective_visibility_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

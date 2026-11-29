@@ -1,0 +1,12 @@
+﻿visibgraph.construct.lpvg
+=========================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: lpvg
+
+.. include:: visibgraph.construct.lpvg.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

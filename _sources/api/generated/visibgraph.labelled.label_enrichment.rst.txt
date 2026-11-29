@@ -1,0 +1,12 @@
+﻿visibgraph.labelled.label\_enrichment
+=====================================
+
+.. currentmodule:: visibgraph.labelled
+
+.. autofunction:: label_enrichment
+
+.. include:: visibgraph.labelled.label_enrichment.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>9 Applications · Visibility Graphs of Time Series in Python</title>
+<meta name="description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<meta name="author" content="János Abonyi, Martin Ferenczi, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/visibgraph/book/09-applications.html" />
+<meta property="og:title" content="9 Applications · Visibility Graphs of Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/visibgraph/book/09-applications.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/visibgraph/book/cover.png" />
+<meta property="og:description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Visibility Graphs of Time Series in Python</b><small>The visibgraph toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../visibgraph-book.pdf'>PDF</a><a href='../visibgraph-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-the-visibility-graph-family.html'><span class='num'>3</span>The visibility graph family</a></li><li><a href='04-measuring-visibility-graphs.html'><span class='num'>4</span>Measuring visibility graphs</a></li><li><a href='05-labelled-visibility-graphs-and-statistical.html'><span class='num'>5</span>Labelled visibility graphs and statistical process control</a></li><li><a href='06-segmentation-and-change-detection.html'><span class='num'>6</span>Segmentation and change detection</a></li><li><a href='07-visualization.html'><span class='num'>7</span>Visualization</a></li><li><a href='08-interoperability.html'><span class='num'>8</span>Interoperability</a></li><li class='current'><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-published-scripts-to.html'><span class='num'>B</span>From the published scripts to visibgraph</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="applications"><span class="titlemark">Chapter 9</span><br/> <a id="x11-820009"></a>Applications</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   This chapter applies the toolbox to three problems of different kinds: the
+route to chaos of the logistic map, read off the visibility graphs of its orbits; the
+monitoring of the Tennessee Eastman process with SPC-labelled and multiplex
+visibility graphs; and the classification of control chart patterns with visibility
+features in a scikit-learn pipeline. Further applications appear in earlier chapters:
+the Nile change point (section <a href="06-segmentation-and-change-detection.html#the-nile">6.5</a>), the sunspot cycles (section <a href="07-visualization.html#horizons-and-barriers">7.4</a>) and the lynx
+population (section <a href="07-visualization.html#dashboard-and-interactive-figures">7.8</a>).
+</p>
+</div>
+<h3 class="sectionHead" id="visibility-along-the-route-to-chaos"><span class="titlemark">9.1   </span> <a id="x11-830009.1"></a>Visibility along the route to chaos</h3>
+<!-- l. 8 --><p class="noindent">The logistic map <!-- l. 8 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>t+1</mrow></msub> = r<msub><mrow>x</mrow><mrow>t</mrow></msub>(1 −<msub><mrow>x</mrow><mrow>t</mrow></msub>)</mrow></math>
+[<a id="x11-83001"></a><a id="page.221"></a><a href="#X0-may_1976_logistic">42</a>] passes through a cascade of period doublings to chaos as
+<!-- l. 8 --><math display="inline">r</math> grows,
+with periodic windows inside the chaotic band. Luque et al. [<a id="x11-83002"></a><a href="#X0-luque_2011_feigenbaum">71</a>] described the
+HVGs of its orbits — the Feigenbaum graphs — and showed that their properties
+follow the bifurcation structure universally. Figure <a href="#visibility-along-the-route-to-chaos1">9.1</a> computes, for 400 values of
+<!-- l. 8 --><math display="inline">r</math> between 3.4
+and 4, the HVG of an orbit of 4000 points after a transient. The mean degree follows the
+period through <!-- l. 8 --><math display="inline"><mrow><mover accent="true"><mrow>k</mrow><mo accent="true">¯</mo></mover> = 4(1 − <mfrac><mrow>1</mrow>
+<mrow>2T</mrow></mfrac>)</mrow></math>
+(proposition <a href="02-foundations.html#x4-16007r5">2.5</a>): 3 for period 2, 3.5 for period 4, 3.33 in the period-3 window
+near <!-- l. 8 --><math display="inline">r = 3.83</math>,
+and close to 4 in the chaotic band. The tail exponent stays below the i.i.d. value
+<!-- l. 8 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>
+throughout the chaotic region. The bifurcation diagram is recovered from the
+graphs alone.
+</p>
+<figure class="figure">
+<!-- l. 10 --><p class="noindent" id="visibility-along-the-route-to-chaos1"><img alt="Figure 9.1" class="exfig" src="figures/07_applications/plot_01_bifurcation_1.png"/> <a id="x11-83003r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.1. </span></span><span class="content"><span class="ec-lmr-10">Logistic map: bifurcation diagram (top), mean degree of the HVG
+of the orbit with the periodic references (middle), and HVG tail exponent with</span>
+<!-- l. 10 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>
+<span class="ec-lmr-10">(bottom), against </span><!-- l. 10 --><math display="inline">r</math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x11-83003r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/07_applications/plot_01_bifurcation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_applications/plot_01_bifurcation.html" target="_blank" rel="noopener">Example <code>plot_01_bifurcation.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="monitoring-the-tennessee-eastman-process"><span class="titlemark">9.2   </span> <a id="x11-840009.2"></a>Monitoring the Tennessee Eastman process</h3>
+<!-- l. 14 --><p class="noindent">The Tennessee Eastman process [<a id="x11-84001"></a><a id="page.224"></a><a href="#X0-downs_1993_tep">72</a>] is a standard benchmark of industrial
+process monitoring: 52 variables (41 measurements and 11 manipulated variables)
+sampled every three minutes, with test runs of 960 samples in which a fault is
+introduced after eight hours (sample 160) [<a id="x11-84002"></a><a href="#X0-chiang_2001_fdd">73</a>]. We monitor a run with fault 1, a
+step in the A/C feed ratio, as follows. The Phase-I baseline of every variable is
+estimated on the normal training run (500 samples) with the sample
+standard deviation and frozen; every variable of the test run is labelled
+with its SPC zones; for causal windows of 20 samples three statistics
+are computed: the share of variables with an observation beyond the
+<!-- l. 14 --><math display="inline">3σ</math>
+limits, the share of observations in zone A or beyond, and the average edge
+overlap of the multiplex HVG of the standardized variables.
+</p>
+<figure class="figure">
+<!-- l. 16 --><p class="noindent" id="tennessee-eastman-fault-"><img alt="Figure 9.2" class="exfig" src="figures/07_applications/plot_02_tennessee_eastman_1.png"/> <a id="x11-84003r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.2. </span></span><span class="content"><span class="ec-lmr-10">Tennessee Eastman process, fault 1: observations in zone A or beyond
+for the 20 most affected variables (top), shares of variables beyond the limits and
+of observations in zone A or beyond (middle), multiplex edge overlap (bottom);
+dashed: introduction of the fault.</span> </span></figcaption><!-- tex4ht:label?: x11-84003r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/07_applications/plot_02_tennessee_eastman.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_applications/plot_02_tennessee_eastman.html" target="_blank" rel="noopener">Example <code>plot_02_tennessee_eastman.py</code> in the gallery</a></p></figure>
+<!-- l. 18 --><p class="indent">   Figure <a href="#tennessee-eastman-fault-">9.2</a> shows the result. Before the fault 5% of the variables touch a limit
+within a window and 4.7% of the observations lie in zone A or beyond;
+after the fault the shares rise to 39% and 32%, and the heatmap shows
+which variables leave their zones first. The multiplex edge overlap hardly
+changes for this fault (0.21 before, 0.22 after): the step changes the levels of
+many variables but not how their order structures co-vary. Across the
+faults shipped with the package the zone-based statistic responds most
+strongly to fault 6 (A feed loss) and identifies the reactor cooling water flow
+(XMV10) as the variable most affected by faults 4 and 11, both of which act
+on the reactor cooling water. Two cautions apply. Process variables are
+autocorrelated, which inflates run rules 2–4 that assume independent
+observations; zone counts with a standard-deviation baseline remain calm
+before the fault, while a moving-range baseline, which underestimates the
+variability of slowly drifting variables, produces frequent false alarms. And the
+statistics shown are monitoring indicators, not a fault diagnosis method;
+they complement multivariate statistical monitoring rather than replace
+it.
+   
+</p>
+<h3 class="sectionHead" id="visibility-features-in-a-pipeline"><span class="titlemark">9.3   </span> <a id="x11-850009.3"></a>Visibility features in a pipeline</h3>
+<!-- l. 22 --><p class="noindent">The classic control chart patterns — normal, cyclic, increasing and decreasing
+trends, upward and downward shifts — are a standard test of pattern recognition
+on control charts. With <span class="ec-lmtt-10x-x-109">VisibilityFeatures </span>in a scikit-learn pipeline, a random
+forest is cross-validated on 360 series of 60 points (fig. <a href="#control-chart-patterns">9.3</a>). The results confirm
+the conclusion of chapter <a href="05-labelled-visibility-graphs-and-statistical.html#labelled-visibility-graphs-and-statistical-process-control1">5</a> from a different angle. The structural features of the
+HVG alone reach only 0.49 accuracy in five-fold cross-validation, adding
+motifs does not help, and SPC zone counts computed with a baseline
+estimated from each series itself do not help either (0.49): trends and shifts
+change the level, which neither the HVG nor a per-series baseline can see.
+With the zones computed from the frozen in-control baseline (mean 30,
+standard deviation 2) the accuracy rises to 0.98, and the label-aware
+features (zone counts, zone visibility and transitions) reach 0.99. The
+frozen Phase-I baseline, a principle of statistical process control that the
+six-sigma approach carries over to visibility graphs, is what makes the labels
+informative.
+                                                                     
+
+                                                                     
+</p>
+<figure class="figure">
+<!-- l. 24 --><p class="noindent" id="control-chart-patterns"><img alt="Figure 9.3" class="exfig" src="figures/07_applications/plot_03_sklearn_pipeline_1.png"/> <a id="x11-85001r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.3. </span></span><span class="content"><span class="ec-lmr-10">Confusion matrix of the six control chart patterns, HVG features with
+frozen-baseline SPC labels and label-aware visibility counts, random forest, five-fold
+cross-validation.</span> </span></figcaption><!-- tex4ht:label?: x11-85001r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/07_applications/plot_03_sklearn_pipeline.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_applications/plot_03_sklearn_pipeline.html" target="_blank" rel="noopener">Example <code>plot_03_sklearn_pipeline.py</code> in the gallery</a></p></figure>
+<!-- l. 26 --><pre class="lstinputlisting" id="listing-14"><span class="label"><a id="x11-85002r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = vg.datasets.control_chart_patterns(n_per_class=60, length=60, random_state=1)</span> 
+</span><span class="label"><a id="x11-85003r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pipe</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_pipeline(VisibilityFeatures(kind=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hvg</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">features=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">all</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">labels=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">spc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">baseline=(30.0, 2.0),</span> 
+</span><span class="label"><a id="x11-85004r34"></a></span><span style="color:#000000">                                        <span class="ec-lmtt-9">label_features=(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">counts</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">visibility</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">transitions</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x11-85005r35"></a></span><span style="color:#000000">                     <span class="ec-lmtt-9">RandomForestClassifier(n_estimators=300, random_state=0))</span> 
+</span><span class="label"><a id="x11-85006r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= cross_val_score(pipe, X, y, cv=5)</span> 
+</span><span class="label"><a id="x11-85007r37"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HVG</span></span><span style="color:#008662"> <span class="ec-lmtt-9">features + frozen-baseline SPC labels: accuracy {scores.mean():.3f}</span> <!-- l. 37 --><math display="inline">±</math> <span class="ec-lmtt-9">{scores.std():.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<div class="box summarybox">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Applications</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Route to chaos</span>: the mean degree of the HVG recovers the periods of
+   the logistic map; the tail exponent marks chaos.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Tennessee Eastman</span>: frozen baselines and SPC zones per variable; zone
+   statistics and multiplex overlap in causal windows.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Control chart patterns</span>: visibility features in a pipeline; frozen-baseline
+   labels raise the accuracy from 0.49 to 0.99.</li></ul>
+</div>
+<!-- l. 35 -->
+<!-- l. 35 --><p class="indent"> <a id="tailmain_webch9.html"></a> </p>
+<nav class='pager'><a class='prev' href='08-interoperability.html'><small>Previous</small>Interoperability</a><a class='next' href='a-api-reference.html'><small>Next</small>API reference</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x11-830009.1'>9.1 Visibility along the route to chaos</a></li><li><a href='#x11-840009.2'>9.2 Monitoring the Tennessee Eastman process</a></li><li><a href='#x11-850009.3'>9.3 Visibility features in a pipeline</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Martin Ferenczi, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../visibgraph-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">visibgraph</a> (MIT) · <code>pip install visibgraph</code></footer>
+</body>
+</html>

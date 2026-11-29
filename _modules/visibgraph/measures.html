@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>visibgraph.measures &#8212; visibgraph</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=b60d211e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/visibgraph/measures';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">visibgraph</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../migration.html">
+    From the published scripts
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/visibgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    From the published scripts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/visibgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">visibgraph.measures</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for visibgraph.measures</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Measures of visibility graphs and what they reveal about the series.</span>
+
+<span class="sd">The functions fall into five groups:</span>
+
+<span class="sd">* **degree statistics** — degree distributions, the exact distributions of</span>
+<span class="sd">  uncorrelated series, exponential and power-law fits, the Hurst exponent;</span>
+<span class="sd">* **time irreversibility** — divergence of the in- and out-degree distributions</span>
+<span class="sd">  of the directed graph (Lacasa et al., 2012);</span>
+<span class="sd">* **motifs** — sequential visibility-graph motifs (Iacovacci and Lacasa, 2016)</span>
+<span class="sd">  with their exact probabilities for uncorrelated series;</span>
+<span class="sd">* **global and node features** — the network measures used by Ferenczi,</span>
+<span class="sd">  Kummer and Abonyi (2026) and an extended set, node tables, visibility</span>
+<span class="sd">  horizons and the cut (barrier) profile;</span>
+<span class="sd">* **distances** — dissimilarities of series through their graphs.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">permutations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">factorial</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.construct.horizontal</span><span class="w"> </span><span class="kn">import</span> <span class="n">hvg_edges</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.construct.natural</span><span class="w"> </span><span class="kn">import</span> <span class="n">_nvg_dc</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.construct.variants</span><span class="w"> </span><span class="kn">import</span> <span class="n">visibility_graph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">VisibilityGraph</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"degree_distribution"</span><span class="p">,</span>
+    <span class="s2">"hvg_iid_distribution"</span><span class="p">,</span>
+    <span class="s2">"dhvg_iid_distribution"</span><span class="p">,</span>
+    <span class="s2">"lphvg_iid_distribution"</span><span class="p">,</span>
+    <span class="s2">"periodic_mean_degree"</span><span class="p">,</span>
+    <span class="s2">"exponential_fit"</span><span class="p">,</span>
+    <span class="s2">"power_law_fit"</span><span class="p">,</span>
+    <span class="s2">"hurst_exponent"</span><span class="p">,</span>
+    <span class="s2">"irreversibility"</span><span class="p">,</span>
+    <span class="s2">"motif_profile"</span><span class="p">,</span>
+    <span class="s2">"iid_motif_profile"</span><span class="p">,</span>
+    <span class="s2">"motif_names"</span><span class="p">,</span>
+    <span class="s2">"graph_features"</span><span class="p">,</span>
+    <span class="s2">"PAPER_FEATURES"</span><span class="p">,</span>
+    <span class="s2">"EXTENDED_FEATURES"</span><span class="p">,</span>
+    <span class="s2">"node_features"</span><span class="p">,</span>
+    <span class="s2">"horizons"</span><span class="p">,</span>
+    <span class="s2">"cut_profile"</span><span class="p">,</span>
+    <span class="s2">"degree_entropy"</span><span class="p">,</span>
+    <span class="s2">"distribution_divergence"</span><span class="p">,</span>
+    <span class="s2">"graph_distance"</span><span class="p">,</span>
+    <span class="s2">"distance_matrix"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="c1"># ---------------------------------------------------------------- degrees</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_degrees</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">which</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"total"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">VisibilityGraph</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"total"</span><span class="p">:</span> <span class="n">G</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="s2">"in"</span><span class="p">:</span> <span class="n">G</span><span class="o">.</span><span class="n">in_degree</span><span class="p">,</span> <span class="s2">"out"</span><span class="p">:</span> <span class="n">G</span><span class="o">.</span><span class="n">out_degree</span><span class="p">}[</span><span class="n">which</span><span class="p">]()</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="degree_distribution">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.degree_distribution.html#visibgraph.measures.degree_distribution">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">degree_distribution</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">VisibilityGraph</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">which</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"total"</span><span class="p">,</span> <span class="n">kmax</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Empirical degree distribution :math:`P(k)`.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    G : VisibilityGraph or array of degrees</span>
+<span class="sd">    which : {"total", "in", "out"}</span>
+<span class="sd">        Total degree, links to the past or links to the future.</span>
+<span class="sd">    kmax : int, optional</span>
+<span class="sd">        Largest degree reported (default: the maximum observed).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    k, p : ndarray</span>
+<span class="sd">        Degrees ``0..kmax`` and their relative frequencies.</span>
+<span class="sd">    """</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">_degrees</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">which</span><span class="p">)</span>
+    <span class="n">kmax</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="n">kmax</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">kmax</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">kmax</span><span class="p">),</span> <span class="n">minlength</span><span class="o">=</span><span class="n">kmax</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">kmax</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="n">c</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mi">1</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="hvg_iid_distribution">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.hvg_iid_distribution.html#visibgraph.measures.hvg_iid_distribution">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hvg_iid_distribution</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Exact degree distribution of the HVG of an i.i.d. continuous series,</span>
+<span class="sd">    :math:`P(k)=\\frac13(\\frac23)^{k-2}` for :math:`k\\ge2` (Luque et al., 2009)."""</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">k</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="mi">2</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="dhvg_iid_distribution">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.dhvg_iid_distribution.html#visibgraph.measures.dhvg_iid_distribution">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">dhvg_iid_distribution</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""In- and out-degree distribution of the directed HVG of an i.i.d. series,</span>
+<span class="sd">    :math:`P(k)=2^{-k}` for :math:`k\\ge1` (Lacasa et al., 2012)."""</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">k</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="o">**</span><span class="n">k</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="lphvg_iid_distribution">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.lphvg_iid_distribution.html#visibgraph.measures.lphvg_iid_distribution">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lphvg_iid_distribution</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">rho</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Degree distribution of the LPHVG of an i.i.d. series (Wang et al., 2018),</span>
+<span class="sd">    :math:`P(k)=\\frac{1}{2\\rho+3}\\bigl(\\frac{2\\rho+2}{2\\rho+3}\\bigr)^{k-2\\rho-2}`, :math:`k\\ge2\\rho+2`."""</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">k0</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">rho</span> <span class="o">+</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">k</span> <span class="o">&gt;=</span> <span class="n">k0</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">rho</span> <span class="o">+</span> <span class="mi">3</span><span class="p">))</span> <span class="o">*</span> <span class="p">((</span><span class="mi">2</span> <span class="o">*</span> <span class="n">rho</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">rho</span> <span class="o">+</span> <span class="mi">3</span><span class="p">))</span> <span class="o">**</span> <span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="n">k0</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="periodic_mean_degree">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.periodic_mean_degree.html#visibgraph.measures.periodic_mean_degree">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">periodic_mean_degree</span><span class="p">(</span><span class="n">period</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Mean degree of the HVG of an infinite periodic series of period :math:`T`</span>
+<span class="sd">    without repeated values in a period, :math:`\\bar k=4(1-\\frac{1}{2T})` (Núñez et al., 2012).</span>
+
+<span class="sd">    &gt;&gt;&gt; periodic_mean_degree(1), periodic_mean_degree(2)</span>
+<span class="sd">    (2.0, 3.0)</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">period</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="exponential_fit">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.exponential_fit.html#visibgraph.measures.exponential_fit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">exponential_fit</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">VisibilityGraph</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">kmin</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">which</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"total"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Maximum-likelihood exponent :math:`\\lambda` of an exponential (geometric) degree tail.</span>
+
+<span class="sd">    For :math:`P(k)\\propto e^{-\\lambda k}`, :math:`k\\ge k_{\\min}`, the estimate is</span>
+<span class="sd">    :math:`\\hat\\lambda=\\ln\\bigl(1+1/(\\bar k-k_{\\min})\\bigr)`, where :math:`\\bar k` is the</span>
+<span class="sd">    mean of the degrees :math:`\\ge k_{\\min}`. For the HVG of an i.i.d. series</span>
+<span class="sd">    :math:`\\lambda=\\ln(3/2)\\approx0.405` for every :math:`k_{\\min}` (the geometric law is</span>
+<span class="sd">    memoryless); correlated stochastic series give larger and chaotic series</span>
+<span class="sd">    smaller tail exponents (Luque et al., 2009; Lacasa and Toral, 2010).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    kmin : int, optional</span>
+<span class="sd">        Start of the tail; by default one above the median degree.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The tail must exclude the smallest degrees: the mean degree of the HVG of</span>
+<span class="sd">    *any* aperiodic series tends to 4, so the fit from :math:`k_{\\min}=2` returns</span>
+<span class="sd">    :math:`\\ln(3/2)` whatever the dynamics.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``lambda``, ``kmin``, ``n_tail`` and the standard error ``se``.</span>
+<span class="sd">    """</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">_degrees</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">which</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kmin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">kmin</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">k</span><span class="p">)))</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="n">tail</span> <span class="o">=</span> <span class="n">k</span><span class="p">[</span><span class="n">k</span> <span class="o">&gt;=</span> <span class="n">kmin</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">tail</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"lambda"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s2">"kmin"</span><span class="p">:</span> <span class="n">kmin</span><span class="p">,</span> <span class="s2">"n_tail"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">}</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">tail</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">kmin</span>
+    <span class="k">if</span> <span class="n">m</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"lambda"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="s2">"kmin"</span><span class="p">:</span> <span class="n">kmin</span><span class="p">,</span> <span class="s2">"n_tail"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">tail</span><span class="o">.</span><span class="n">size</span><span class="p">),</span> <span class="s2">"se"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">}</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">m</span> <span class="o">/</span> <span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="mf">1.0</span><span class="p">)</span>  <span class="c1"># geometric ratio</span>
+    <span class="n">lam</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+    <span class="n">se</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">q</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">q</span> <span class="o">*</span> <span class="n">tail</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>  <span class="c1"># delta method (independent degrees)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"lambda"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">lam</span><span class="p">),</span> <span class="s2">"kmin"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">kmin</span><span class="p">),</span> <span class="s2">"n_tail"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">tail</span><span class="o">.</span><span class="n">size</span><span class="p">),</span> <span class="s2">"se"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">se</span><span class="p">)}</span></div>
+
+
+
+<div class="viewcode-block" id="power_law_fit">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.power_law_fit.html#visibgraph.measures.power_law_fit">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">power_law_fit</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">VisibilityGraph</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">kmin</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">which</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"total"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Exponent :math:`\\gamma` of a power-law degree tail :math:`P(k)\\propto k^{-\\gamma}`.</span>
+
+<span class="sd">    Uses the discrete maximum-likelihood approximation</span>
+<span class="sd">    :math:`\\hat\\gamma=1+n\\bigl[\\sum\\ln\\frac{k_i}{k_{\\min}-1/2}\\bigr]^{-1}`; without</span>
+<span class="sd">    ``kmin`` the lower cut-off minimizing the Kolmogorov–Smirnov distance is</span>
+<span class="sd">    chosen (Clauset, Shalizi and Newman, 2009).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``gamma``, ``kmin``, ``n_tail``, ``ks`` (KS distance) and ``se``.</span>
+<span class="sd">    """</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">_degrees</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">which</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">k</span><span class="p">[</span><span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">k</span><span class="p">[</span><span class="n">k</span> <span class="o">&gt;=</span> <span class="n">km</span><span class="p">]</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">t</span><span class="o">.</span><span class="n">size</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">t</span> <span class="o">/</span> <span class="p">(</span><span class="n">km</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">g</span><span class="p">,</span> <span class="n">t</span>
+
+    <span class="k">if</span> <span class="n">kmin</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">best</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">km</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">k</span><span class="p">[</span><span class="n">k</span> <span class="o">&lt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">)]):</span>
+            <span class="n">g</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">km</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="nb">max</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="n">k</span><span class="o">.</span><span class="n">size</span><span class="p">):</span>
+                <span class="k">break</span>
+            <span class="n">ks_vals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>
+            <span class="n">emp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">size</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">t</span><span class="o">.</span><span class="n">size</span>
+            <span class="n">model</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">((</span><span class="n">ks_vals</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">km</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">))</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">g</span><span class="p">)</span>
+            <span class="n">ks</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">emp</span> <span class="o">-</span> <span class="n">model</span><span class="p">)))</span>
+            <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">ks</span> <span class="o">&lt;</span> <span class="n">best</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span>
+                <span class="n">best</span> <span class="o">=</span> <span class="p">(</span><span class="n">km</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">ks</span><span class="p">,</span> <span class="n">t</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">"gamma"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s2">"kmin"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"n_tail"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"ks"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">}</span>
+        <span class="n">km</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">ks</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">best</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">km</span> <span class="o">=</span> <span class="n">kmin</span>
+        <span class="n">g</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">km</span><span class="p">)</span>
+        <span class="n">n</span><span class="p">,</span> <span class="n">ks</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"gamma"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">g</span><span class="p">),</span> <span class="s2">"kmin"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">km</span><span class="p">),</span> <span class="s2">"n_tail"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="s2">"ks"</span><span class="p">:</span> <span class="n">ks</span><span class="p">,</span> <span class="s2">"se"</span><span class="p">:</span> <span class="nb">float</span><span class="p">((</span><span class="n">g</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">))}</span></div>
+
+
+
+<div class="viewcode-block" id="hurst_exponent">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.hurst_exponent.html#visibgraph.measures.hurst_exponent">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">hurst_exponent</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">process</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"fbm"</span><span class="p">,</span> <span class="n">kmin</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Hurst exponent from the power-law tail of the natural visibility graph.</span>
+
+<span class="sd">    Lacasa et al. (2009) found :math:`\\gamma=3-2H` for fractional Brownian motion</span>
+<span class="sd">    and :math:`\\gamma=5-2H` for fractional Gaussian noise; the estimate inverts</span>
+<span class="sd">    these relations with the tail above ``kmin`` (10 by default; ``None``</span>
+<span class="sd">    selects it by the Kolmogorov–Smirnov criterion). It is a rough estimator</span>
+<span class="sd">    (finite-size effects, cut-off choice, strongly anti-persistent series) and</span>
+<span class="sd">    is best used to compare series of equal length.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``H``, ``gamma`` and the fit details.</span>
+<span class="sd">    """</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">visibility_graph</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"nvg"</span><span class="p">)</span>
+    <span class="n">fit</span> <span class="o">=</span> <span class="n">power_law_fit</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">kmin</span><span class="p">)</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">fit</span><span class="p">[</span><span class="s2">"gamma"</span><span class="p">]</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span> <span class="o">-</span> <span class="n">g</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">if</span> <span class="n">process</span> <span class="o">==</span> <span class="s2">"fbm"</span> <span class="k">else</span> <span class="p">(</span><span class="mi">5</span> <span class="o">-</span> <span class="n">g</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">"H"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">H</span><span class="p">),</span> <span class="o">**</span><span class="n">fit</span><span class="p">}</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------- irreversibility</span>
+<div class="viewcode-block" id="distribution_divergence">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.distribution_divergence.html#visibgraph.measures.distribution_divergence">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">distribution_divergence</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">statistic</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"kld"</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">e</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Divergence of two discrete distributions on the same support.</span>
+
+<span class="sd">    ``"kld"``: Kullback–Leibler divergence :math:`\\sum p\\log(p/q)` over the</span>
+<span class="sd">    states where both are positive; ``"jsd"``: Jensen–Shannon divergence, finite</span>
+<span class="sd">    and symmetric; ``"tv"``: total variation distance.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)))</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">pad</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="nb">float</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">)))</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">p</span> <span class="o">/</span> <span class="n">p</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">q</span> <span class="o">/</span> <span class="n">q</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">statistic</span> <span class="o">==</span> <span class="s2">"kld"</span><span class="p">:</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">q</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">q</span><span class="p">[</span><span class="n">m</span><span class="p">]))</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">base</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">statistic</span> <span class="o">==</span> <span class="s2">"jsd"</span><span class="p">:</span>
+        <span class="n">mix</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="n">q</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+
+        <span class="k">def</span><span class="w"> </span><span class="nf">kl</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="mi">0</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">/</span> <span class="n">b</span><span class="p">[</span><span class="n">m</span><span class="p">]))</span>
+
+        <span class="k">return</span> <span class="nb">float</span><span class="p">((</span><span class="n">kl</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">mix</span><span class="p">)</span> <span class="o">+</span> <span class="n">kl</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">mix</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">base</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">statistic</span> <span class="o">==</span> <span class="s2">"tv"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown statistic </span><span class="si">{</span><span class="n">statistic</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="irreversibility">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.irreversibility.html#visibgraph.measures.irreversibility">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">irreversibility</span><span class="p">(</span><span class="n">G_or_y</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"hvg"</span><span class="p">,</span> <span class="n">statistic</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"kld"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Time irreversibility from the directed visibility graph.</span>
+
+<span class="sd">    The divergence between the out-degree (future links) and in-degree (past</span>
+<span class="sd">    links) distributions vanishes for time-reversible processes and is positive</span>
+<span class="sd">    for irreversible ones such as dissipative chaotic maps (Lacasa et al., 2012).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    G_or_y : VisibilityGraph or array_like</span>
+<span class="sd">        A graph, or a series from which a graph of ``kind`` is built.</span>
+<span class="sd">    statistic : {"kld", "jsd", "tv"}</span>
+<span class="sd">        ``"kld"`` is :math:`D[P_{\\mathrm{out}}\\Vert P_{\\mathrm{in}}]` over the common support.</span>
+<span class="sd">    """</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">G_or_y</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">G_or_y</span><span class="p">,</span> <span class="n">VisibilityGraph</span><span class="p">)</span> <span class="k">else</span> <span class="n">visibility_graph</span><span class="p">(</span><span class="n">G_or_y</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">)</span>
+    <span class="n">kmax</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">in_degree</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">G</span><span class="o">.</span><span class="n">out_degree</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">pin</span> <span class="o">=</span> <span class="n">degree_distribution</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="s2">"in"</span><span class="p">,</span> <span class="n">kmax</span><span class="p">)</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">pout</span> <span class="o">=</span> <span class="n">degree_distribution</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="s2">"out"</span><span class="p">,</span> <span class="n">kmax</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">distribution_divergence</span><span class="p">(</span><span class="n">pout</span><span class="p">,</span> <span class="n">pin</span><span class="p">,</span> <span class="n">statistic</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ------------------------------------------------------------------ motifs</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_pairs</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="p">)]</span>
+
+
+<div class="viewcode-block" id="motif_names">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.motif_names.html#visibgraph.measures.motif_names">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">motif_names</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Names of the sequential motifs of ``size`` nodes: the extra (non-consecutive) edges present.</span>
+
+<span class="sd">    &gt;&gt;&gt; motif_names(3)</span>
+<span class="sd">    ['-', '02']</span>
+<span class="sd">    """</span>
+    <span class="n">pairs</span> <span class="o">=</span> <span class="n">_pairs</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">mask</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)):</span>
+        <span class="n">present</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">a</span><span class="si">}{</span><span class="n">b</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span> <span class="k">if</span> <span class="n">mask</span> <span class="o">&gt;&gt;</span> <span class="n">q</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">present</span><span class="p">)</span> <span class="k">if</span> <span class="n">present</span> <span class="k">else</span> <span class="s2">"-"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_motif_codes</span><span class="p">(</span><span class="n">edges</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="n">edges</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">size</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">code</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">q</span><span class="p">,</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">_pairs</span><span class="p">(</span><span class="n">size</span><span class="p">)):</span>
+        <span class="n">cand</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span> <span class="o">+</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">cand</span><span class="p">)</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">keys</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">code</span> <span class="o">|=</span> <span class="p">((</span><span class="n">keys</span><span class="p">[</span><span class="n">pos</span><span class="p">]</span> <span class="o">==</span> <span class="n">cand</span><span class="p">)</span> <span class="k">if</span> <span class="n">keys</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="nb">bool</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span> <span class="o">&lt;&lt;</span> <span class="n">q</span>
+    <span class="k">return</span> <span class="n">code</span>
+
+
+<div class="viewcode-block" id="motif_profile">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.motif_profile.html#visibgraph.measures.motif_profile">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">motif_profile</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">VisibilityGraph</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Sequential visibility-graph motif profile.</span>
+
+<span class="sd">    Every run of ``size`` consecutive nodes induces a subgraph that always</span>
+<span class="sd">    contains the path of consecutive nodes; the *motif* is the set of the other</span>
+<span class="sd">    edges present. The profile is the relative frequency of every motif along</span>
+<span class="sd">    the series (Iacovacci and Lacasa, 2016). Sizes 3–5 are practical.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.Series</span>
+<span class="sd">        Index: motif names (:func:`motif_names`), values: frequencies.</span>
+<span class="sd">    """</span>
+    <span class="n">codes</span> <span class="o">=</span> <span class="n">_motif_codes</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_pairs</span><span class="p">(</span><span class="n">size</span><span class="p">))</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">codes</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">m</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="n">motif_names</span><span class="p">(</span><span class="n">size</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">G</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2"> motifs"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="iid_motif_profile">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.iid_motif_profile.html#visibgraph.measures.iid_motif_profile">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">iid_motif_profile</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"hvg"</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200_000</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Motif probabilities of an i.i.d. series.</span>
+
+<span class="sd">    For the HVG the probabilities depend only on the order of the values and</span>
+<span class="sd">    are computed exactly by enumerating the :math:`n!` orderings. The NVG is not</span>
+<span class="sd">    order-invariant; its profile is estimated by simulation of uniform noise.</span>
+<span class="sd">    """</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">_pairs</span><span class="p">(</span><span class="n">size</span><span class="p">))</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">m</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"hvg"</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">perm</span> <span class="ow">in</span> <span class="n">permutations</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">)):</span>
+            <span class="n">e</span> <span class="o">=</span> <span class="n">hvg_edges</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">perm</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span>
+            <span class="n">c</span><span class="p">[</span><span class="n">_motif_codes</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">c</span> <span class="o">/=</span> <span class="n">factorial</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">n_samples</span><span class="p">)</span>
+        <span class="n">e</span> <span class="o">=</span> <span class="n">_nvg_dc</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="n">codes</span> <span class="o">=</span> <span class="n">_motif_codes</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="n">y</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">codes</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">codes</span><span class="o">.</span><span class="n">size</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">motif_names</span><span class="p">(</span><span class="n">size</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">"iid </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> motifs"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># ------------------------------------------------------------ node measures</span>
+<div class="viewcode-block" id="horizons">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.horizons.html#visibgraph.measures.horizons">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">horizons</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">VisibilityGraph</span><span class="p">,</span> <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"index"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Visibility horizons: distance to the farthest visible neighbor in the past and in the future.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    left, right : ndarray</span>
+<span class="sd">        :math:`h^{\\leftarrow}_i=i-\\min\\{j:(j,i)\\in E\\}` and :math:`h^{\\rightarrow}_i=\\max\\{j:(i,j)\\in E\\}-i`</span>
+<span class="sd">        (0 if there is none); in time units with ``unit="time"``.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">n_nodes</span>
+    <span class="n">lo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">minimum</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">hi</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">unit</span> <span class="o">==</span> <span class="s2">"time"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">G</span><span class="o">.</span><span class="n">t</span> <span class="o">-</span> <span class="n">G</span><span class="o">.</span><span class="n">t</span><span class="p">[</span><span class="n">lo</span><span class="p">],</span> <span class="n">G</span><span class="o">.</span><span class="n">t</span><span class="p">[</span><span class="n">hi</span><span class="p">]</span> <span class="o">-</span> <span class="n">G</span><span class="o">.</span><span class="n">t</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="cut_profile">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.cut_profile.html#visibgraph.measures.cut_profile">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cut_profile</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">VisibilityGraph</span><span class="p">,</span> <span class="n">normalized</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Number of lines of sight that cross each gap between consecutive observations.</span>
+
+<span class="sd">    Entry :math:`c_t`, :math:`t=0..N-2`, counts the edges :math:`(i,j)` with</span>
+<span class="sd">    :math:`i\\le t&lt;j`. A dominant peak blocks the view across it, so the profile</span>
+<span class="sd">    dips at *visibility barriers*; in the bottom graph it dips at deep troughs.</span>
+<span class="sd">    With ``normalized=True`` the counts are divided by the number of node</span>
+<span class="sd">    pairs across the gap, :math:`(t+1)(N-t-1)`.</span>
+<span class="sd">    """</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">n_nodes</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">d</span><span class="p">)[:</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">normalized</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="n">c</span> <span class="o">/</span> <span class="p">((</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="n">t</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">c</span></div>
+
+
+
+<div class="viewcode-block" id="degree_entropy">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.degree_entropy.html#visibgraph.measures.degree_entropy">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">degree_entropy</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">VisibilityGraph</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">which</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"total"</span><span class="p">,</span> <span class="n">base</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Shannon entropy of the degree distribution (bits by default)."""</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">degree_distribution</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">which</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">p</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">p</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">base</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="node_features">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.node_features.html#visibgraph.measures.node_features">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">node_features</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">VisibilityGraph</span><span class="p">,</span> <span class="n">betweenness</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Node table: value, degree, in/out degree, clustering, horizons, mean span, label.</span>
+
+<span class="sd">    The table is a feature matrix for node-level learning (e.g. classifying</span>
+<span class="sd">    observations) and the data behind the node-colored views of :mod:`visibgraph.viz`.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+
+    <span class="n">df</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">node_frame</span><span class="p">()</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">to_networkx</span><span class="p">(</span><span class="n">weights</span><span class="o">=</span><span class="p">(),</span> <span class="n">node_attributes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">Hu</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">to_undirected</span><span class="p">()</span> <span class="k">if</span> <span class="n">G</span><span class="o">.</span><span class="n">directed</span> <span class="k">else</span> <span class="n">H</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"clustering"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">nx</span><span class="o">.</span><span class="n">clustering</span><span class="p">(</span><span class="n">Hu</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">)])</span>
+    <span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">horizons</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"horizon_past"</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s2">"horizon_future"</span><span class="p">]</span> <span class="o">=</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span>
+    <span class="n">sp</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">spans</span><span class="p">(</span><span class="s2">"index"</span><span class="p">)</span>
+    <span class="n">tot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">sp</span><span class="p">)</span>
+    <span class="n">np</span><span class="o">.</span><span class="n">add</span><span class="o">.</span><span class="n">at</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">sp</span><span class="p">)</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">"mean_span"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">tot</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">tot</span><span class="p">),</span> <span class="n">where</span><span class="o">=</span><span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">betweenness</span><span class="p">:</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">betweenness_centrality</span><span class="p">(</span><span class="n">Hu</span><span class="p">)</span>
+        <span class="n">df</span><span class="p">[</span><span class="s2">"betweenness"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">df</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------- global features</span>
+<span class="c1">#: the structural measures of Ferenczi, Kummer and Abonyi (2026)</span>
+<span class="n">PAPER_FEATURES</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"density"</span><span class="p">,</span>
+    <span class="s2">"average_degree"</span><span class="p">,</span>
+    <span class="s2">"diameter"</span><span class="p">,</span>
+    <span class="s2">"n_communities"</span><span class="p">,</span>
+    <span class="s2">"modularity"</span><span class="p">,</span>
+    <span class="s2">"average_clustering"</span><span class="p">,</span>
+    <span class="s2">"transitivity"</span><span class="p">,</span>
+    <span class="s2">"assortativity"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="c1">#: further measures computed with ``features="all"``</span>
+<span class="n">EXTENDED_FEATURES</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"max_degree"</span><span class="p">,</span>
+    <span class="s2">"degree_std"</span><span class="p">,</span>
+    <span class="s2">"degree_entropy"</span><span class="p">,</span>
+    <span class="s2">"lambda"</span><span class="p">,</span>
+    <span class="s2">"mean_span"</span><span class="p">,</span>
+    <span class="s2">"max_span"</span><span class="p">,</span>
+    <span class="s2">"average_path_length"</span><span class="p">,</span>
+    <span class="s2">"n_articulation_points"</span><span class="p">,</span>
+    <span class="s2">"irreversibility"</span><span class="p">,</span>
+    <span class="s2">"mean_horizon"</span><span class="p">,</span>
+    <span class="s2">"algebraic_connectivity"</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="graph_features">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.graph_features.html#visibgraph.measures.graph_features">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">graph_features</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">VisibilityGraph</span><span class="p">,</span> <span class="n">features</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"paper"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">community</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"greedy"</span><span class="p">,</span>
+                   <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Global structural features of a visibility graph.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    G : VisibilityGraph</span>
+<span class="sd">    features : "paper", "all" or iterable of names</span>
+<span class="sd">        ``"paper"`` = :data:`PAPER_FEATURES`; ``"all"`` adds :data:`EXTENDED_FEATURES`.</span>
+<span class="sd">    community : {"greedy", "louvain"}</span>
+<span class="sd">        Modularity maximization for ``n_communities`` and ``modularity``:</span>
+<span class="sd">        greedy agglomeration (deterministic) or Louvain (seeded by ``random_state``).</span>
+<span class="sd">    prefix : str</span>
+<span class="sd">        Prefix of the keys (useful when several graphs are combined).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        Feature name → value (NaN where undefined, e.g. assortativity of a</span>
+<span class="sd">        regular graph).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import visibgraph as vg</span>
+<span class="sd">    &gt;&gt;&gt; f = vg.graph_features(vg.hvg([1, 3, 2, 5, 1, 4, 2, 3]))</span>
+<span class="sd">    &gt;&gt;&gt; sorted(f)[:3], round(f["average_degree"], 3)</span>
+<span class="sd">    (['assortativity', 'average_clustering', 'average_degree'], 2.5)</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
+    <span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+
+    <span class="k">if</span> <span class="n">features</span> <span class="o">==</span> <span class="s2">"paper"</span><span class="p">:</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">PAPER_FEATURES</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">features</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">:</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">PAPER_FEATURES</span><span class="p">)</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">EXTENDED_FEATURES</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">features</span><span class="p">)</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">to_networkx</span><span class="p">(</span><span class="n">weights</span><span class="o">=</span><span class="p">(),</span> <span class="n">node_attributes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">G</span><span class="o">.</span><span class="n">directed</span><span class="p">:</span>
+        <span class="n">H</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">to_undirected</span><span class="p">()</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">n_nodes</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">n_edges</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span>
+    <span class="n">out</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">comm</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">if</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"density"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">m</span> <span class="o">/</span> <span class="p">(</span><span class="n">n</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"average_degree"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">m</span> <span class="o">/</span> <span class="n">n</span> <span class="k">if</span> <span class="n">n</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"diameter"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">diameter</span><span class="p">(</span><span class="n">H</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">nx</span><span class="o">.</span><span class="n">is_connected</span><span class="p">(</span><span class="n">H</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"n_communities"</span><span class="p">,</span> <span class="s2">"modularity"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">comm</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">m</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">community</span> <span class="o">==</span> <span class="s2">"louvain"</span><span class="p">:</span>
+                    <span class="n">comm</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">community</span><span class="o">.</span><span class="n">louvain_communities</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">random_state</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">comm</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">community</span><span class="o">.</span><span class="n">greedy_modularity_communities</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">comm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">v</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">comm</span><span class="p">)</span> <span class="k">if</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"n_communities"</span> <span class="k">else</span> <span class="n">nx</span><span class="o">.</span><span class="n">community</span><span class="o">.</span><span class="n">modularity</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">comm</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"average_clustering"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">average_clustering</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"transitivity"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">transitivity</span><span class="p">(</span><span class="n">H</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"assortativity"</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">():</span>
+                <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
+                <span class="n">v</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">degree_assortativity_coefficient</span><span class="p">(</span><span class="n">H</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"max_degree"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"degree_std"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">std</span><span class="p">())</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"degree_entropy"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">degree_entropy</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"lambda"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">exponential_fit</span><span class="p">(</span><span class="n">k</span><span class="p">)[</span><span class="s2">"lambda"</span><span class="p">]</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"mean_span"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">spans</span><span class="p">(</span><span class="s2">"index"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"max_span"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">spans</span><span class="p">(</span><span class="s2">"index"</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"average_path_length"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">nx</span><span class="o">.</span><span class="n">average_shortest_path_length</span><span class="p">(</span><span class="n">H</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">nx</span><span class="o">.</span><span class="n">is_connected</span><span class="p">(</span><span class="n">H</span><span class="p">)</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"n_articulation_points"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">nx</span><span class="o">.</span><span class="n">articulation_points</span><span class="p">(</span><span class="n">H</span><span class="p">)))</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"irreversibility"</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">irreversibility</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s2">"jsd"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"mean_horizon"</span><span class="p">:</span>
+            <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">horizons</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+        <span class="k">elif</span> <span class="n">f</span> <span class="o">==</span> <span class="s2">"algebraic_connectivity"</span><span class="p">:</span>
+            <span class="n">L</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">laplacian</span><span class="p">()</span>
+            <span class="n">ev</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvalsh</span><span class="p">(</span><span class="n">L</span><span class="p">)</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">ev</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown feature </span><span class="si">{</span><span class="n">f</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="n">f</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------- distances</span>
+<div class="viewcode-block" id="graph_distance">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.graph_distance.html#visibgraph.measures.graph_distance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">graph_distance</span><span class="p">(</span><span class="n">G1</span><span class="p">:</span> <span class="n">VisibilityGraph</span><span class="p">,</span> <span class="n">G2</span><span class="p">:</span> <span class="n">VisibilityGraph</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"degree"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Dissimilarity of two series through their visibility graphs.</span>
+
+<span class="sd">    ``"degree"``: Jensen–Shannon divergence of the degree distributions;</span>
+<span class="sd">    ``"motif"``: Jensen–Shannon divergence of the size-4 motif profiles;</span>
+<span class="sd">    ``"degree+motif"``: their mean. The graphs may have different sizes.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"degree"</span><span class="p">:</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">degree_distribution</span><span class="p">(</span><span class="n">G1</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">q</span> <span class="o">=</span> <span class="n">degree_distribution</span><span class="p">(</span><span class="n">G2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">distribution_divergence</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="s2">"jsd"</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"motif"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">distribution_divergence</span><span class="p">(</span><span class="n">motif_profile</span><span class="p">(</span><span class="n">G1</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">motif_profile</span><span class="p">(</span><span class="n">G2</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="s2">"jsd"</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"degree+motif"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">graph_distance</span><span class="p">(</span><span class="n">G1</span><span class="p">,</span> <span class="n">G2</span><span class="p">,</span> <span class="s2">"degree"</span><span class="p">)</span> <span class="o">+</span> <span class="n">graph_distance</span><span class="p">(</span><span class="n">G1</span><span class="p">,</span> <span class="n">G2</span><span class="p">,</span> <span class="s2">"motif"</span><span class="p">))</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown method </span><span class="si">{</span><span class="n">method</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="distance_matrix">
+<a class="viewcode-back" href="../../api/generated/visibgraph.measures.distance_matrix.html#visibgraph.measures.distance_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">distance_matrix</span><span class="p">(</span><span class="n">series</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"hvg"</span><span class="p">,</span> <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"degree"</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Pairwise :func:`graph_distance` of a collection of series (rows of an array or a list)."""</span>
+    <span class="n">graphs</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">VisibilityGraph</span><span class="p">)</span> <span class="k">else</span> <span class="n">visibility_graph</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">series</span><span class="p">]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">graphs</span><span class="p">)</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"degree"</span><span class="p">,</span> <span class="s2">"motif"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"degree"</span><span class="p">:</span>
+            <span class="n">kmax</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">g</span><span class="o">.</span><span class="n">degree</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">)</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">degree_distribution</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">kmax</span><span class="o">=</span><span class="n">kmax</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">P</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">motif_profile</span><span class="p">(</span><span class="n">g</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">graphs</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+                <span class="n">D</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">D</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="n">distribution_divergence</span><span class="p">(</span><span class="n">P</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">P</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="s2">"jsd"</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">D</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+            <span class="n">D</span><span class="p">[</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">]</span> <span class="o">=</span> <span class="n">D</span><span class="p">[</span><span class="n">b</span><span class="p">,</span> <span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="n">graph_distance</span><span class="p">(</span><span class="n">graphs</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">graphs</span><span class="p">[</span><span class="n">b</span><span class="p">],</span> <span class="n">method</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">D</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Martin Ferenczi, Alex Kummer.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

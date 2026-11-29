@@ -1,0 +1,12 @@
+﻿visibgraph.segment.divergence\_profile
+======================================
+
+.. currentmodule:: visibgraph.segment
+
+.. autofunction:: divergence_profile
+
+.. include:: visibgraph.segment.divergence_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

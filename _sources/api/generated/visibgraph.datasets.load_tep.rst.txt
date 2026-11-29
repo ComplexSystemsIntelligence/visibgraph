@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.load\_tep
+=============================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: load_tep
+
+.. include:: visibgraph.datasets.load_tep.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

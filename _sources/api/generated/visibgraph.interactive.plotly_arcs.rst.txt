@@ -1,0 +1,12 @@
+﻿visibgraph.interactive.plotly\_arcs
+===================================
+
+.. currentmodule:: visibgraph.interactive
+
+.. autofunction:: plotly_arcs
+
+.. include:: visibgraph.interactive.plotly_arcs.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.construct.bottom\_visibility\_graph
+==============================================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: bottom_visibility_graph
+
+.. include:: visibgraph.construct.bottom_visibility_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

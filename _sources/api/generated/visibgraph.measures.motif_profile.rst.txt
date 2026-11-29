@@ -1,0 +1,12 @@
+﻿visibgraph.measures.motif\_profile
+==================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: motif_profile
+
+.. include:: visibgraph.measures.motif_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

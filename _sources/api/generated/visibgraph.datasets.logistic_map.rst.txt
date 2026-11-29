@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.logistic\_map
+=================================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: logistic_map
+
+.. include:: visibgraph.datasets.logistic_map.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

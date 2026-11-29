@@ -1,0 +1,12 @@
+﻿visibgraph.measures.degree\_distribution
+========================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: degree_distribution
+
+.. include:: visibgraph.measures.degree_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.labelled.state\_transition\_network
+==============================================
+
+.. currentmodule:: visibgraph.labelled
+
+.. autofunction:: state_transition_network
+
+.. include:: visibgraph.labelled.state_transition_network.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

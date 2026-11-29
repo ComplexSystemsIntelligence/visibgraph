@@ -1,0 +1,12 @@
+﻿visibgraph.construct.horizontal\_visibility\_graph
+==================================================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: horizontal_visibility_graph
+
+.. include:: visibgraph.construct.horizontal_visibility_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

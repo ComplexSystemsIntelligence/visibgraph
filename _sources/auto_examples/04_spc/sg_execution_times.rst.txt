@@ -1,0 +1,58 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_04_spc_sg_execution_times:
+
+
+Computation times
+=================
+**03:16.814** total execution time for 8 files **from auto_examples/04_spc**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_07_reproduction.py` (``plot_07_reproduction.py``)
+     - 02:12.110
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_02_run_rules.py` (``plot_02_run_rules.py``)
+     - 00:58.136
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_08_monitoring.py` (``plot_08_monitoring.py``)
+     - 00:02.146
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_04_label_enrichment.py` (``plot_04_label_enrichment.py``)
+     - 00:01.529
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_05_run_lengths.py` (``plot_05_run_lengths.py``)
+     - 00:01.339
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_06_benchmark.py` (``plot_06_benchmark.py``)
+     - 00:00.749
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_03_zone_ladders.py` (``plot_03_zone_ladders.py``)
+     - 00:00.543
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_01_labelled_hvg.py` (``plot_01_labelled_hvg.py``)
+     - 00:00.261
+     - 0.0

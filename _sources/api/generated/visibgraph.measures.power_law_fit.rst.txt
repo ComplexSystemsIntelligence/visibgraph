@@ -1,0 +1,12 @@
+﻿visibgraph.measures.power\_law\_fit
+===================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: power_law_fit
+
+.. include:: visibgraph.measures.power_law_fit.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

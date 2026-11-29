@@ -1,0 +1,12 @@
+﻿visibgraph.viz.plot\_dashboard
+==============================
+
+.. currentmodule:: visibgraph.viz
+
+.. autofunction:: plot_dashboard
+
+.. include:: visibgraph.viz.plot_dashboard.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

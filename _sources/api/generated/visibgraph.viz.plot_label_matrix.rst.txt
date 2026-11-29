@@ -1,0 +1,12 @@
+﻿visibgraph.viz.plot\_label\_matrix
+==================================
+
+.. currentmodule:: visibgraph.viz
+
+.. autofunction:: plot_label_matrix
+
+.. include:: visibgraph.viz.plot_label_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

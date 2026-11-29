@@ -1,0 +1,12 @@
+﻿visibgraph.viz.plot\_degree\_distribution
+=========================================
+
+.. currentmodule:: visibgraph.viz
+
+.. autofunction:: plot_degree_distribution
+
+.. include:: visibgraph.viz.plot_degree_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

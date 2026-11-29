@@ -1,0 +1,12 @@
+﻿visibgraph.networks.quantile\_graph
+===================================
+
+.. currentmodule:: visibgraph.networks
+
+.. autofunction:: quantile_graph
+
+.. include:: visibgraph.networks.quantile_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

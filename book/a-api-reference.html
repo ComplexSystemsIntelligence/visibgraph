@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A API reference · Visibility Graphs of Time Series in Python</title>
+<meta name="description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<meta name="author" content="János Abonyi, Martin Ferenczi, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/visibgraph/book/a-api-reference.html" />
+<meta property="og:title" content="A API reference · Visibility Graphs of Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/visibgraph/book/a-api-reference.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/visibgraph/book/cover.png" />
+<meta property="og:description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Visibility Graphs of Time Series in Python</b><small>The visibgraph toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../visibgraph-book.pdf'>PDF</a><a href='../visibgraph-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-the-visibility-graph-family.html'><span class='num'>3</span>The visibility graph family</a></li><li><a href='04-measuring-visibility-graphs.html'><span class='num'>4</span>Measuring visibility graphs</a></li><li><a href='05-labelled-visibility-graphs-and-statistical.html'><span class='num'>5</span>Labelled visibility graphs and statistical process control</a></li><li><a href='06-segmentation-and-change-detection.html'><span class='num'>6</span>Segmentation and change detection</a></li><li><a href='07-visualization.html'><span class='num'>7</span>Visualization</a></li><li><a href='08-interoperability.html'><span class='num'>8</span>Interoperability</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li class='current'><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-published-scripts-to.html'><span class='num'>B</span>From the published scripts to visibgraph</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="api-reference"><span class="titlemark">Appendix A</span><br/> <a id="x12-86000A"></a>API reference</h2>
+<!-- l. 3 --><p class="noindent">This appendix lists every public class and function of <span class="ec-lmtt-10x-x-109">visibgraph</span>, module by
+module, with the first sentence of its docstring. The lists are generated from the
+<span class="ec-lmtt-10x-x-109">__all__ </span>attribute of each module by <span class="ec-lmtt-10x-x-109">book/build_api_appendix.py</span>,
+so they are complete by construction; the full signatures, parameters,
+and attributes are in the online documentation and in the docstrings
+(<span class="ec-lmtt-10x-x-109">help(visibgraph.modularity_segmentation)</span>). The conventions of
+the API are described in section <a href="02-foundations.html#using-it-in-visibgraph">2.6</a>, the notation of the docstrings in
+table <a href="02-foundations.html#notation-used-in-the-book-the-docstrings-and-the-code">2.1</a>.
+   
+</p>
+<h3 class="sectionHead" id="visibgraph"><span class="titlemark"><span class="ec-lmr-9">A.1   </span></span> <a id="x12-87000A.1"></a><span class="ec-lmtt-9">visibgraph</span><span class="ec-lmr-9">: Top-level functions and classes</span></h3>
+<!-- l. 9 --><p class="noindent">
+<a id="x12-87001r1"></a></p>
+<!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-9"><colgroup id="TBL-9-1g"><col id="TBL-9-1"/><col id="TBL-9-2"/><col id="TBL-9-3"/></colgroup>
+<tr id="TBL-9-1-"><td class="td01" colspan="3" id="TBL-9-1-1" style="text-align:left;"></td></tr><tr id="TBL-9-2-"><td class="td01" id="TBL-9-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-9-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-9-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-9-3-"><td class="td01" colspan="3" id="TBL-9-3-1" style="text-align:left;"></td></tr><tr id="TBL-9-5-"><td class="td01" id="TBL-9-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-9-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-9-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-9-14-"><td class="td01" id="TBL-9-14-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-9">EDGE_WEIGHTS</span> </p></td><td class="td11" id="TBL-9-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-9-14-3" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-9">Names
+  of
+  the
+  geometric
+  edge
+  weights</span> </p></td>
+</tr><tr id="TBL-9-15-"><td class="td01" id="TBL-9-15-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-9">SPC_ZONES</span> </p></td><td class="td11" id="TBL-9-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-9-15-3" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-9">The
+  eight
+  SPC
+  zones
+  of
+  Ferenczi,
+  Kummer
+  and
+  Abonyi
+  (2026)</span> </p></td>
+</tr><tr id="TBL-9-16-"><td class="td01" id="TBL-9-16-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-9">Baseline</span> </p></td><td class="td11" id="TBL-9-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-9-16-3" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-9">Phase-I
+  statistics
+  of
+  a
+  control
+  chart:
+  centre
+  line</span>
+<!-- l. 15 --><math display="inline">μ</math>
+<span class="ec-lmr-9">and
+  standard
+  deviation</span>
+<!-- l. 15 --><math display="inline">σ</math></p></td>
+</tr><tr id="TBL-9-17-"><td class="td01" id="TBL-9-17-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmtt-9">FieldVisibilityGraph</span> </p></td><td class="td11" id="TBL-9-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-9-17-3" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  graph
+  of
+  a
+  2-D
+  field;
+  nodes
+  are
+  pixels
+  in
+  row-major
+  order</span> </p></td>
+</tr><tr id="TBL-9-18-"><td class="td01" id="TBL-9-18-1" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmtt-9">MultiplexVisibilityGraph</span> </p></td><td class="td11" id="TBL-9-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-9-18-3" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-9">Layers
+  of
+  visibility
+  graphs
+  on
+  a
+  common
+  time
+  axis</span> </p></td>
+</tr><tr id="TBL-9-19-"><td class="td01" id="TBL-9-19-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmtt-9">OnlineHVG</span> </p></td><td class="td11" id="TBL-9-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-9-19-3" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-9">Horizontal
+  visibility
+  graph
+  grown
+  one
+  observation
+  at
+  a
+  time</span> </p></td>
+</tr><tr id="TBL-9-20-"><td class="td01" id="TBL-9-20-1" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmtt-9">VisibilityGraph</span> </p></td><td class="td11" id="TBL-9-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-9-20-3" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  graph
+  of
+  a
+  (univariate)
+  series</span> </p></td>
+</tr><tr id="TBL-9-21-"><td class="td01" id="TBL-9-21-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmtt-9">__version__</span> </p></td><td class="td11" id="TBL-9-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-9-21-3" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-9">Version
+  of
+  the
+  package</span> </p></td>
+</tr><tr id="TBL-9-22-"><td class="td01" id="TBL-9-22-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-9">bottom_visibility_graph</span> </p></td><td class="td11" id="TBL-9-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-22-3" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  graph
+  seen
+  from
+  below:
+  the
+  graph
+  of</span>
+<!-- l. 21 --><math display="inline"> −y</math>
+<span class="ec-lmr-9">drawn
+  on</span>
+<!-- l. 21 --><math display="inline">y</math></p></td>
+</tr><tr id="TBL-9-23-"><td class="td01" id="TBL-9-23-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmtt-9">classify_we</span> </p></td><td class="td11" id="TBL-9-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-23-3" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-9">Class
+  of
+  a
+  series
+  under
+  the
+  WE
+  rules
+  with
+  the
+  priority
+  4</span>
+<!-- l. 22 --><math display="inline"> →</math>
+<span class="ec-lmr-9">3</span>
+<!-- l. 22 --><math display="inline"> →</math>
+<span class="ec-lmr-9">2</span>
+<!-- l. 22 --><math display="inline"> →</math>
+<span class="ec-lmr-9">1
+  of
+  the
+  reference
+  detector</span> </p></td>
+</tr><tr id="TBL-9-24-"><td class="td01" id="TBL-9-24-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmtt-9">cut_profile</span> </p></td><td class="td11" id="TBL-9-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-24-3" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmr-9">Number
+  of
+  lines
+  of
+  sight
+  that
+  cross
+  each
+  gap
+  between
+  consecutive
+  observations</span> </p></td>
+</tr><tr id="TBL-9-25-"><td class="td01" id="TBL-9-25-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-9">degree_distribution</span> </p></td><td class="td11" id="TBL-9-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-25-3" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-9">Empirical
+  degree
+  distribution</span>
+<!-- l. 24 --><math display="inline">P(k)</math></p></td>
+</tr><tr id="TBL-9-26-"><td class="td01" id="TBL-9-26-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-9">difference_visibility_graph</span> </p></td><td class="td11" id="TBL-9-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-26-3" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-9">Difference
+  visibility
+  graph:
+  edges
+  of
+  the
+  NVG
+  that
+  are
+  not
+  in
+  the
+  HVG</span> </p></td>
+</tr><tr id="TBL-9-27-"><td class="td01" id="TBL-9-27-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-9">divergence_profile</span> </p></td><td class="td11" id="TBL-9-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-27-3" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-9">Divergence
+  of
+  the
+  visibility
+  structure
+  before
+  and
+  after
+  every
+  time
+  point</span> </p></td>
+</tr><tr id="TBL-9-28-"><td class="td01" id="TBL-9-28-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-9">dual_perspective_visibility_graph</span> </p> </td><td class="td11" id="TBL-9-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-28-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-9">Union
+  of
+  the
+  top
+  and
+  bottom
+  visibility
+  graphs</span> </p></td>
+</tr><tr id="TBL-9-29-"><td class="td01" id="TBL-9-29-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-9">estimate_baseline</span> </p></td><td class="td11" id="TBL-9-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-29-3" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-9">Estimate
+  the
+  Phase-I
+  baseline</span>
+<!-- l. 28 --><math display="inline">(μ,σ)</math>
+<span class="ec-lmr-9">of
+  an
+  individuals
+  chart</span> </p></td>
+</tr><tr id="TBL-9-30-"><td class="td01" id="TBL-9-30-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-9">exponential_fit</span> </p></td><td class="td11" id="TBL-9-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-30-3" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-9">Maximum-likelihood
+  exponent</span>
+<!-- l. 29 --><math display="inline">λ</math>
+<span class="ec-lmr-9">of
+  an
+  exponential
+  (geometric)
+  degree
+  tail</span> </p></td>
+</tr><tr id="TBL-9-31-"><td class="td01" id="TBL-9-31-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-9">graph_features</span> </p></td><td class="td11" id="TBL-9-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-31-3" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-9">Global
+  structural
+  features
+  of
+  a
+  visibility
+  graph</span> </p></td>
+</tr><tr id="TBL-9-32-"><td class="td01" id="TBL-9-32-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-9">horizons</span> </p></td><td class="td11" id="TBL-9-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-32-3" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  horizons:
+  distance
+  to
+  the
+  farthest
+  visible
+  neighbor
+  in
+  the
+  past
+  and
+  in
+  the
+  future</span> </p></td>
+</tr><tr id="TBL-9-33-"><td class="td01" id="TBL-9-33-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-9">horizontal_visibility_graph</span> </p></td><td class="td11" id="TBL-9-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-33-3" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-9">Horizontal
+  visibility
+  graph
+  (HVG)
+  of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-9-34-"><td class="td01" id="TBL-9-34-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmtt-9">hurst_exponent</span> </p></td><td class="td11" id="TBL-9-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-34-3" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-9">Hurst
+  exponent
+  from
+  the
+  power-law
+  tail
+  of
+  the
+  natural
+  visibility
+  graph</span> </p></td>
+</tr><tr id="TBL-9-35-"><td class="td01" id="TBL-9-35-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmtt-9">hvg</span> </p></td><td class="td11" id="TBL-9-35-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-35-3" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-9">Horizontal
+  visibility
+  graph
+  (HVG)
+  of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-9-36-"><td class="td01" id="TBL-9-36-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmtt-9">image_visibility_graph</span> </p></td><td class="td11" id="TBL-9-36-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-36-3" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  graph
+  of
+  a
+  two-dimensional
+  field
+  or
+  gray-scale
+  image</span> </p></td>
+</tr><tr id="TBL-9-37-"><td class="td01" id="TBL-9-37-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-9">irreversibility</span> </p></td><td class="td11" id="TBL-9-37-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-37-3" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-9">Time
+  irreversibility
+  from
+  the
+  directed
+  visibility
+  graph</span> </p></td>
+</tr><tr id="TBL-9-38-"><td class="td01" id="TBL-9-38-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmtt-9">label_aggregated_graph</span> </p></td><td class="td11" id="TBL-9-38-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-38-3" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-9">Aggregate
+  the
+  visibility
+  edges
+  over
+  label
+  classes
+  (zone-aggregated
+  graph)</span> </p></td>
+</tr><tr id="TBL-9-39-"><td class="td01" id="TBL-9-39-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtt-9">label_enrichment</span> </p></td><td class="td11" id="TBL-9-39-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-39-3" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-9">Over-
+  and
+  under-representation
+  of
+  visibility
+  between
+  label
+  classes</span> </p></td>
+</tr><tr id="TBL-9-40-"><td class="td01" id="TBL-9-40-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-9">label_visibility_matrix</span> </p></td><td class="td11" id="TBL-9-40-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-40-3" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-9">Matrix
+  of
+  visibility
+  statistics
+  between
+  label
+  classes</span> </p></td>
+</tr><tr id="TBL-9-41-"><td class="td01" id="TBL-9-41-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmtt-9">limited_penetrable_hvg</span> </p></td><td class="td11" id="TBL-9-41-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-41-3" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-9">Limited
+  penetrable
+  horizontal
+  visibility
+  graph
+  (LPHVG)</span> </p></td>
+</tr><tr id="TBL-9-42-"><td class="td01" id="TBL-9-42-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmtt-9">limited_penetrable_visibility_graph</span> </p> </td><td class="td11" id="TBL-9-42-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-42-3" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmr-9">Limited
+  penetrable
+  (natural)
+  visibility
+  graph
+  (LPVG)</span> </p></td>
+</tr><tr id="TBL-9-43-"><td class="td01" id="TBL-9-43-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmtt-9">lphvg</span> </p></td><td class="td11" id="TBL-9-43-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-43-3" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-9">Limited
+  penetrable
+  horizontal
+  visibility
+  graph
+  (LPHVG)</span> </p></td>
+</tr><tr id="TBL-9-44-"><td class="td01" id="TBL-9-44-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmtt-9">lpvg</span> </p></td><td class="td11" id="TBL-9-44-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-44-3" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-9">Limited
+  penetrable
+  (natural)
+  visibility
+  graph
+  (LPVG)</span> </p></td>
+</tr><tr id="TBL-9-45-"><td class="td01" id="TBL-9-45-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmtt-9">modularity_segmentation</span> </p></td><td class="td11" id="TBL-9-45-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-45-3" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-9">Exact
+  contiguous
+  segmentation
+  of
+  a
+  visibility
+  graph
+  by
+  modularity</span> </p></td>
+</tr><tr id="TBL-9-46-"><td class="td01" id="TBL-9-46-1" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmtt-9">motif_profile</span> </p></td><td class="td11" id="TBL-9-46-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-46-3" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmr-9">Sequential
+  visibility-graph
+  motif
+  profile</span> </p></td>
+</tr><tr id="TBL-9-47-"><td class="td01" id="TBL-9-47-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmtt-9">multiplex_visibility_graph</span> </p></td><td class="td11" id="TBL-9-47-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-47-3" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-9">Multiplex
+  visibility
+  graph
+  of
+  a
+  multivariate
+  series</span> </p></td>
+</tr><tr id="TBL-9-48-"><td class="td01" id="TBL-9-48-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmtt-9">natural_visibility_graph</span> </p></td><td class="td11" id="TBL-9-48-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-48-3" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-9">Natural
+  visibility
+  graph
+  (NVG)
+  of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-9-49-"><td class="td01" id="TBL-9-49-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmtt-9">nelson_rules</span> </p></td><td class="td11" id="TBL-9-49-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-49-3" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-9">The
+  eight
+  Nelson
+  rules
+  (same
+  output
+  as
+  western_electric)</span> </p></td>
+</tr><tr id="TBL-9-50-"><td class="td01" id="TBL-9-50-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmtt-9">node_features</span> </p></td><td class="td11" id="TBL-9-50-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-50-3" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-9">Node
+  table:
+  value,
+  degree,
+  in/out
+  degree,
+  clustering,
+  horizons,
+  mean
+  span,
+  label</span> </p></td>
+</tr><tr id="TBL-9-51-"><td class="td01" id="TBL-9-51-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-9">nvg</span> </p></td><td class="td11" id="TBL-9-51-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-51-3" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-9">Natural
+  visibility
+  graph
+  (NVG)
+  of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-9-52-"><td class="td01" id="TBL-9-52-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-9">parametric_visibility_graph</span> </p></td><td class="td11" id="TBL-9-52-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-52-3" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-9">Parametric
+  natural
+  visibility
+  graph
+  PNVG(</span><!-- l. 51 --><math display="inline">α</math><span class="ec-lmr-9">)</span> </p> </td>
+</tr><tr id="TBL-9-53-"><td class="td01" id="TBL-9-53-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-9">pelt</span> </p></td><td class="td11" id="TBL-9-53-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-53-3" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-9">Optimal
+  segmentation
+  with
+  a
+  linear
+  penalty
+  by
+  PELT
+  (Killick
+  et
+  al.,
+  2012)</span> </p></td>
+</tr><tr id="TBL-9-54-"><td class="td01" id="TBL-9-54-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmtt-9">pnvg</span> </p></td><td class="td11" id="TBL-9-54-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-54-3" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-9">Parametric
+  natural
+  visibility
+  graph
+  PNVG(</span><!-- l. 53 --><math display="inline">α</math><span class="ec-lmr-9">)</span> </p> </td>
+</tr><tr id="TBL-9-55-"><td class="td01" id="TBL-9-55-1" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmtt-9">power_law_fit</span> </p></td><td class="td11" id="TBL-9-55-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-55-3" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmr-9">Exponent</span>
+<!-- l. 54 --><math display="inline">γ</math>
+<span class="ec-lmr-9">of
+  a
+  power-law
+  degree
+  tail</span>
+<!-- l. 54 --><math display="inline"><mrow>P(k) ∝<msup><mrow>k</mrow><mrow>−γ</mrow></msup></mrow></math></p></td>
+</tr><tr id="TBL-9-56-"><td class="td01" id="TBL-9-56-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmtt-9">scalogram</span> </p></td><td class="td11" id="TBL-9-56-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-56-3" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  scalogram:
+  a
+  window
+  statistic
+  over
+  all
+  widths
+  and
+  positions</span> </p></td>
+</tr><tr id="TBL-9-57-"><td class="td01" id="TBL-9-57-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmtt-9">segmentation_scores</span> </p></td><td class="td11" id="TBL-9-57-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-57-3" style="text-align:left;">
+<!-- l. 56 --><p class="noindent"><span class="ec-lmr-9">Agreement
+  of
+  predicted
+  and
+  true
+  change
+  points</span> </p></td>
+</tr><tr id="TBL-9-58-"><td class="td01" id="TBL-9-58-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmtt-9">sliding_windows</span> </p></td><td class="td11" id="TBL-9-58-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-58-3" style="text-align:left;">
+<!-- l. 57 --><p class="noindent"><span class="ec-lmr-9">Start
+  and
+  stop
+  indices
+  of
+  windows
+  of
+  width
+  observations,
+  moved
+  by
+  step</span> </p></td>
+</tr><tr id="TBL-9-59-"><td class="td01" id="TBL-9-59-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmtt-9">spc_zones</span> </p></td><td class="td11" id="TBL-9-59-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-59-3" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-9">SPC
+  zone
+  labels</span>
+<!-- l. 58 --><math display="inline"><mrow>ℓ(<msub><mrow>v</mrow><mrow>k</mrow></msub>) = Z(<msub><mrow>y</mrow><mrow>k</mrow></msub>)</mrow></math>
+<span class="ec-lmr-9">of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-9-60-"><td class="td01" id="TBL-9-60-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-9">state_transition_network</span> </p></td><td class="td11" id="TBL-9-60-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-60-3" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-9">State
+  transition
+  network
+  of
+  a
+  label
+  sequence</span> </p></td>
+</tr><tr id="TBL-9-61-"><td class="td01" id="TBL-9-61-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmtt-9">surrogate_test</span> </p></td><td class="td11" id="TBL-9-61-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-61-3" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-9">Rank
+  test
+  of
+  a
+  statistic
+  against
+  surrogate
+  data</span> </p></td>
+</tr><tr id="TBL-9-62-"><td class="td01" id="TBL-9-62-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-9">visibility_graph</span> </p></td><td class="td11" id="TBL-9-62-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-62-3" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-9">Build
+  a
+  visibility
+  graph
+  of
+  any
+  kind
+  by
+  name</span> </p></td>
+</tr><tr id="TBL-9-63-"><td class="td01" id="TBL-9-63-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-9">visibility_run_lengths</span> </p></td><td class="td11" id="TBL-9-63-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-63-3" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-9">Run
+  lengths
+  of
+  a
+  control
+  limit
+  read
+  off
+  the
+  edges
+  of
+  a
+  visibility
+  graph</span> </p></td>
+</tr><tr id="TBL-9-64-"><td class="td01" id="TBL-9-64-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmtt-9">western_electric</span> </p></td><td class="td11" id="TBL-9-64-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-64-3" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-9">Direction-aware
+  Western
+  Electric
+  rules</span> </p></td>
+</tr><tr id="TBL-9-65-"><td class="td01" id="TBL-9-65-1" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmtt-9">window_features</span> </p></td><td class="td11" id="TBL-9-65-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-65-3" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-9">Structural
+  features
+  and
+  label
+  occupancies
+  of
+  sliding-window
+  visibility
+  graphs</span> </p></td>
+</tr><tr id="TBL-9-66-"><td class="td01" id="TBL-9-66-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmtt-9">window_graphs</span> </p></td><td class="td11" id="TBL-9-66-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-9-66-3" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-9">Yield
+  (start,
+  stop,
+  G_window)
+  for
+  sliding
+  windows
+  of
+  the
+  series</span> </p></td>
+</tr>
+<tr id="TBL-9-11-"><td class="td01" colspan="3" id="TBL-9-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphconstruct"><span class="titlemark"><span class="ec-lmr-9">A.2   </span></span> <a id="x12-88000A.2"></a><span class="ec-lmtt-9">visibgraph.construct</span><span class="ec-lmr-9">: Builders of visibility graphs</span></h3>
+<!-- l. 69 --><p class="noindent">
+<a id="x12-88001r2"></a></p>
+<!-- l. 70 --><div class="longtable"> <table class="longtable" id="TBL-10"><colgroup id="TBL-10-1g"><col id="TBL-10-1"/><col id="TBL-10-2"/><col id="TBL-10-3"/></colgroup>
+<tr id="TBL-10-1-"><td class="td01" colspan="3" id="TBL-10-1-1" style="text-align:left;"></td></tr><tr id="TBL-10-2-"><td class="td01" id="TBL-10-2-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-10-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-10-2-3" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-10-3-"><td class="td01" colspan="3" id="TBL-10-3-1" style="text-align:left;"></td></tr><tr id="TBL-10-5-"><td class="td01" id="TBL-10-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-10-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-10-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-10-14-"><td class="td01" id="TBL-10-14-1" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmtt-9">KINDS</span> </p></td><td class="td11" id="TBL-10-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-10-14-3" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-9">Builders
+  accepted
+  by
+  visibility_graph,
+  by
+  name</span> </p></td>
+</tr><tr id="TBL-10-15-"><td class="td01" id="TBL-10-15-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmtt-9">FieldVisibilityGraph</span> </p></td><td class="td11" id="TBL-10-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-10-15-3" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  graph
+  of
+  a
+  2-D
+  field;
+  nodes
+  are
+  pixels
+  in
+  row-major
+  order</span> </p></td>
+</tr><tr id="TBL-10-16-"><td class="td01" id="TBL-10-16-1" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtt-9">MultiplexVisibilityGraph</span> </p></td><td class="td11" id="TBL-10-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-10-16-3" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-9">Layers
+  of
+  visibility
+  graphs
+  on
+  a
+  common
+  time
+  axis</span> </p></td>
+</tr><tr id="TBL-10-17-"><td class="td01" id="TBL-10-17-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmtt-9">OnlineHVG</span> </p></td><td class="td11" id="TBL-10-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-10-17-3" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmr-9">Horizontal
+  visibility
+  graph
+  grown
+  one
+  observation
+  at
+  a
+  time</span> </p></td>
+</tr><tr id="TBL-10-18-"><td class="td01" id="TBL-10-18-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmtt-9">bottom_visibility_graph</span> </p></td><td class="td11" id="TBL-10-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-18-3" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  graph
+  seen
+  from
+  below:
+  the
+  graph
+  of</span>
+<!-- l. 77 --><math display="inline"> −y</math>
+<span class="ec-lmr-9">drawn
+  on</span>
+<!-- l. 77 --><math display="inline">y</math></p></td>
+</tr><tr id="TBL-10-19-"><td class="td01" id="TBL-10-19-1" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmtt-9">difference_visibility_graph</span> </p></td><td class="td11" id="TBL-10-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-19-3" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-9">Difference
+  visibility
+  graph:
+  edges
+  of
+  the
+  NVG
+  that
+  are
+  not
+  in
+  the
+  HVG</span> </p></td>
+</tr><tr id="TBL-10-20-"><td class="td01" id="TBL-10-20-1" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmtt-9">dual_perspective_visibility_graph</span> </p> </td><td class="td11" id="TBL-10-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-20-3" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmr-9">Union
+  of
+  the
+  top
+  and
+  bottom
+  visibility
+  graphs</span> </p></td>
+</tr><tr id="TBL-10-21-"><td class="td01" id="TBL-10-21-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmtt-9">horizontal_visibility_graph</span> </p></td><td class="td11" id="TBL-10-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-21-3" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-9">Horizontal
+  visibility
+  graph
+  (HVG)
+  of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-10-22-"><td class="td01" id="TBL-10-22-1" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmtt-9">hvg</span> </p></td><td class="td11" id="TBL-10-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-22-3" style="text-align:left;">
+<!-- l. 81 --><p class="noindent"><span class="ec-lmr-9">Horizontal
+  visibility
+  graph
+  (HVG)
+  of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-10-23-"><td class="td01" id="TBL-10-23-1" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmtt-9">hvg_edges</span> </p></td><td class="td11" id="TBL-10-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-23-3" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-9">Edges
+  of
+  the
+  HVG
+  of
+  y
+  ((E,
+  2)
+  array,</span>
+<!-- l. 82 --><math display="inline">i &lt; j</math><span class="ec-lmr-9">)
+  by
+  the
+  stack
+  algorithm</span> </p></td>
+</tr><tr id="TBL-10-24-"><td class="td01" id="TBL-10-24-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmtt-9">image_visibility_graph</span> </p></td><td class="td11" id="TBL-10-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-24-3" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  graph
+  of
+  a
+  two-dimensional
+  field
+  or
+  gray-scale
+  image</span> </p></td>
+</tr><tr id="TBL-10-25-"><td class="td01" id="TBL-10-25-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmtt-9">limited_penetrable_hvg</span> </p></td><td class="td11" id="TBL-10-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-25-3" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-9">Limited
+  penetrable
+  horizontal
+  visibility
+  graph
+  (LPHVG)</span> </p></td>
+</tr><tr id="TBL-10-26-"><td class="td01" id="TBL-10-26-1" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmtt-9">limited_penetrable_visibility_graph</span> </p> </td><td class="td11" id="TBL-10-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-26-3" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-9">Limited
+  penetrable
+  (natural)
+  visibility
+  graph
+  (LPVG)</span> </p></td>
+</tr><tr id="TBL-10-27-"><td class="td01" id="TBL-10-27-1" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmtt-9">lphvg</span> </p></td><td class="td11" id="TBL-10-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-27-3" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-9">Limited
+  penetrable
+  horizontal
+  visibility
+  graph
+  (LPHVG)</span> </p></td>
+</tr><tr id="TBL-10-28-"><td class="td01" id="TBL-10-28-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmtt-9">lpvg</span> </p></td><td class="td11" id="TBL-10-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-28-3" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-9">Limited
+  penetrable
+  (natural)
+  visibility
+  graph
+  (LPVG)</span> </p></td>
+</tr><tr id="TBL-10-29-"><td class="td01" id="TBL-10-29-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-9">multiplex_visibility_graph</span> </p></td><td class="td11" id="TBL-10-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-29-3" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-9">Multiplex
+  visibility
+  graph
+  of
+  a
+  multivariate
+  series</span> </p></td>
+</tr><tr id="TBL-10-30-"><td class="td01" id="TBL-10-30-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtt-9">natural_visibility_graph</span> </p></td><td class="td11" id="TBL-10-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-30-3" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-9">Natural
+  visibility
+  graph
+  (NVG)
+  of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-10-31-"><td class="td01" id="TBL-10-31-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmtt-9">nvg</span> </p></td><td class="td11" id="TBL-10-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-31-3" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-9">Natural
+  visibility
+  graph
+  (NVG)
+  of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-10-32-"><td class="td01" id="TBL-10-32-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmtt-9">parametric_visibility_graph</span> </p></td><td class="td11" id="TBL-10-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-32-3" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmr-9">Parametric
+  natural
+  visibility
+  graph
+  PNVG(</span><!-- l. 91 --><math display="inline">α</math><span class="ec-lmr-9">)</span> </p> </td>
+</tr><tr id="TBL-10-33-"><td class="td01" id="TBL-10-33-1" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmtt-9">pnvg</span> </p></td><td class="td11" id="TBL-10-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-33-3" style="text-align:left;">
+<!-- l. 92 --><p class="noindent"><span class="ec-lmr-9">Parametric
+  natural
+  visibility
+  graph
+  PNVG(</span><!-- l. 92 --><math display="inline">α</math><span class="ec-lmr-9">)</span> </p> </td>
+</tr><tr id="TBL-10-34-"><td class="td01" id="TBL-10-34-1" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmtt-9">sliding_windows</span> </p></td><td class="td11" id="TBL-10-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-34-3" style="text-align:left;">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmr-9">Start
+  and
+  stop
+  indices
+  of
+  windows
+  of
+  width
+  observations,
+  moved
+  by
+  step</span> </p></td>
+</tr><tr id="TBL-10-35-"><td class="td01" id="TBL-10-35-1" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmtt-9">visibility_graph</span> </p></td><td class="td11" id="TBL-10-35-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-35-3" style="text-align:left;">
+<!-- l. 94 --><p class="noindent"><span class="ec-lmr-9">Build
+  a
+  visibility
+  graph
+  of
+  any
+  kind
+  by
+  name</span> </p></td>
+</tr><tr id="TBL-10-36-"><td class="td01" id="TBL-10-36-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmtt-9">window_graphs</span> </p></td><td class="td11" id="TBL-10-36-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-36-3" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-9">Yield
+  (start,
+  stop,
+  G_window)
+  for
+  sliding
+  windows
+  of
+  the
+  series</span> </p></td>
+</tr>
+<tr id="TBL-10-11-"><td class="td01" colspan="3" id="TBL-10-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphmeasures"><span class="titlemark"><span class="ec-lmr-9">A.3   </span></span> <a id="x12-89000A.3"></a><span class="ec-lmtt-9">visibgraph.measures</span><span class="ec-lmr-9">: Measures</span></h3>
+<!-- l. 99 --><p class="noindent">
+<a id="x12-89001r3"></a></p>
+<!-- l. 100 --><div class="longtable"> <table class="longtable" id="TBL-11"><colgroup id="TBL-11-1g"><col id="TBL-11-1"/><col id="TBL-11-2"/><col id="TBL-11-3"/></colgroup>
+<tr id="TBL-11-1-"><td class="td01" colspan="3" id="TBL-11-1-1" style="text-align:left;"></td></tr><tr id="TBL-11-2-"><td class="td01" id="TBL-11-2-1" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-11-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-11-2-3" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-11-3-"><td class="td01" colspan="3" id="TBL-11-3-1" style="text-align:left;"></td></tr><tr id="TBL-11-5-"><td class="td01" id="TBL-11-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-11-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-11-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-11-14-"><td class="td01" id="TBL-11-14-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmtt-9">degree_distribution</span> </p></td><td class="td11" id="TBL-11-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-14-3" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-9">Empirical
+  degree
+  distribution</span>
+<!-- l. 103 --><math display="inline">P(k)</math></p></td>
+</tr><tr id="TBL-11-15-"><td class="td01" id="TBL-11-15-1" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmtt-9">hvg_iid_distribution</span> </p></td><td class="td11" id="TBL-11-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-15-3" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-9">Exact
+  degree
+  distribution
+  of
+  the
+  HVG
+  of
+  an
+  i.i.d</span> </p></td>
+</tr><tr id="TBL-11-16-"><td class="td01" id="TBL-11-16-1" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmtt-9">dhvg_iid_distribution</span> </p></td><td class="td11" id="TBL-11-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-16-3" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmr-9">In-
+  and
+  out-degree
+  distribution
+  of
+  the
+  directed
+  HVG
+  of
+  an
+  i.i.d</span> </p></td>
+</tr><tr id="TBL-11-17-"><td class="td01" id="TBL-11-17-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmtt-9">lphvg_iid_distribution</span> </p></td><td class="td11" id="TBL-11-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-17-3" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-9">Degree
+  distribution
+  of
+  the
+  LPHVG
+  of
+  an
+  i.i.d</span> </p></td>
+</tr><tr id="TBL-11-18-"><td class="td01" id="TBL-11-18-1" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmtt-9">periodic_mean_degree</span> </p></td><td class="td11" id="TBL-11-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-18-3" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-9">Mean
+  degree
+  of
+  the
+  HVG
+  of
+  an
+  infinite
+  periodic
+  series
+  of
+  period</span>
+<!-- l. 107 --><math display="inline">T</math>
+<span class="ec-lmr-9">without
+  repeated
+  values
+  in
+  a
+  period,</span>
+<!-- l. 107 --><math display="inline"><mrow><mover accent="true"><mrow>k</mrow><mo accent="true">¯</mo></mover> = 4(1 − <mfrac><mrow>1</mrow>
+<mrow>2T</mrow></mfrac>)</mrow></math>
+<span class="ec-lmr-9">(Núñez
+  et</span> </p></td>
+</tr><tr id="TBL-11-19-"><td class="td01" id="TBL-11-19-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmtt-9">exponential_fit</span> </p></td><td class="td11" id="TBL-11-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-19-3" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-9">Maximum-likelihood
+  exponent</span>
+<!-- l. 108 --><math display="inline">λ</math>
+<span class="ec-lmr-9">of
+  an
+  exponential
+  (geometric)
+  degree
+  tail</span> </p></td>
+</tr><tr id="TBL-11-20-"><td class="td01" id="TBL-11-20-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmtt-9">power_law_fit</span> </p></td><td class="td11" id="TBL-11-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-20-3" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmr-9">Exponent</span>
+<!-- l. 109 --><math display="inline">γ</math>
+<span class="ec-lmr-9">of
+  a
+  power-law
+  degree
+  tail</span>
+<!-- l. 109 --><math display="inline"><mrow>P(k) ∝<msup><mrow>k</mrow><mrow>−γ</mrow></msup></mrow></math></p></td>
+</tr><tr id="TBL-11-21-"><td class="td01" id="TBL-11-21-1" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmtt-9">hurst_exponent</span> </p></td><td class="td11" id="TBL-11-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-21-3" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmr-9">Hurst
+  exponent
+  from
+  the
+  power-law
+  tail
+  of
+  the
+  natural
+  visibility
+  graph</span> </p></td>
+</tr><tr id="TBL-11-22-"><td class="td01" id="TBL-11-22-1" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmtt-9">irreversibility</span> </p></td><td class="td11" id="TBL-11-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-22-3" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmr-9">Time
+  irreversibility
+  from
+  the
+  directed
+  visibility
+  graph</span> </p></td>
+</tr><tr id="TBL-11-23-"><td class="td01" id="TBL-11-23-1" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmtt-9">motif_profile</span> </p></td><td class="td11" id="TBL-11-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-23-3" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmr-9">Sequential
+  visibility-graph
+  motif
+  profile</span> </p></td>
+</tr><tr id="TBL-11-24-"><td class="td01" id="TBL-11-24-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmtt-9">iid_motif_profile</span> </p></td><td class="td11" id="TBL-11-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-24-3" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmr-9">Motif
+  probabilities
+  of
+  an
+  i.i.d</span> </p></td>
+</tr><tr id="TBL-11-25-"><td class="td01" id="TBL-11-25-1" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmtt-9">motif_names</span> </p></td><td class="td11" id="TBL-11-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-25-3" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmr-9">Names
+  of
+  the
+  sequential
+  motifs
+  of
+  size
+  nodes:
+  the
+  extra
+  (non-consecutive)
+  edges
+  present</span> </p></td>
+</tr><tr id="TBL-11-26-"><td class="td01" id="TBL-11-26-1" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmtt-9">graph_features</span> </p></td><td class="td11" id="TBL-11-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-26-3" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmr-9">Global
+  structural
+  features
+  of
+  a
+  visibility
+  graph</span> </p></td>
+</tr><tr id="TBL-11-27-"><td class="td01" id="TBL-11-27-1" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmtt-9">PAPER_FEATURES</span> </p></td><td class="td11" id="TBL-11-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-11-27-3" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmr-9">The
+  eight
+  structural
+  features
+  of
+  Ferenczi,
+  Kummer
+  and
+  Abonyi
+  (2026)</span> </p></td>
+</tr><tr id="TBL-11-28-"><td class="td01" id="TBL-11-28-1" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmtt-9">EXTENDED_FEATURES</span> </p></td><td class="td11" id="TBL-11-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-11-28-3" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmr-9">Further
+  structural
+  features</span> </p></td>
+</tr><tr id="TBL-11-29-"><td class="td01" id="TBL-11-29-1" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmtt-9">node_features</span> </p></td><td class="td11" id="TBL-11-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-29-3" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmr-9">Node
+  table:
+  value,
+  degree,
+  in/out
+  degree,
+  clustering,
+  horizons,
+  mean
+  span,
+  label</span> </p></td>
+</tr><tr id="TBL-11-30-"><td class="td01" id="TBL-11-30-1" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmtt-9">horizons</span> </p></td><td class="td11" id="TBL-11-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-30-3" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  horizons:
+  distance
+  to
+  the
+  farthest
+  visible
+  neighbor
+  in
+  the
+  past
+  and
+  in
+  the
+  future</span> </p></td>
+</tr><tr id="TBL-11-31-"><td class="td01" id="TBL-11-31-1" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmtt-9">cut_profile</span> </p></td><td class="td11" id="TBL-11-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-31-3" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmr-9">Number
+  of
+  lines
+  of
+  sight
+  that
+  cross
+  each
+  gap
+  between
+  consecutive
+  observations</span> </p></td>
+</tr><tr id="TBL-11-32-"><td class="td01" id="TBL-11-32-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmtt-9">degree_entropy</span> </p></td><td class="td11" id="TBL-11-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-32-3" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmr-9">Shannon
+  entropy
+  of
+  the
+  degree
+  distribution
+  (bits
+  by
+  default)</span> </p></td>
+</tr><tr id="TBL-11-33-"><td class="td01" id="TBL-11-33-1" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmtt-9">distribution_divergence</span> </p></td><td class="td11" id="TBL-11-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-33-3" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-9">Divergence
+  of
+  two
+  discrete
+  distributions
+  on
+  the
+  same
+  support</span> </p></td>
+</tr><tr id="TBL-11-34-"><td class="td01" id="TBL-11-34-1" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmtt-9">graph_distance</span> </p></td><td class="td11" id="TBL-11-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-34-3" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmr-9">Dissimilarity
+  of
+  two
+  series
+  through
+  their
+  visibility
+  graphs</span> </p></td>
+</tr><tr id="TBL-11-35-"><td class="td01" id="TBL-11-35-1" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmtt-9">distance_matrix</span> </p></td><td class="td11" id="TBL-11-35-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-35-3" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmr-9">Pairwise
+  graph_distance
+  of
+  a
+  collection
+  of
+  series
+  (rows
+  of
+  an
+  array
+  or
+  a
+  list)</span> </p></td>
+</tr>
+<tr id="TBL-11-11-"><td class="td01" colspan="3" id="TBL-11-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphsymbolic"><span class="titlemark"><span class="ec-lmr-9">A.4   </span></span> <a id="x12-90000A.4"></a><span class="ec-lmtt-9">visibgraph.symbolic</span><span class="ec-lmr-9">: Labels, baselines and SPC zones</span></h3>
+<!-- l. 128 --><p class="noindent">
+<a id="x12-90001r4"></a></p>
+<!-- l. 129 --><div class="longtable"> <table class="longtable" id="TBL-12"><colgroup id="TBL-12-1g"><col id="TBL-12-1"/><col id="TBL-12-2"/><col id="TBL-12-3"/></colgroup>
+<tr id="TBL-12-1-"><td class="td01" colspan="3" id="TBL-12-1-1" style="text-align:left;"></td></tr><tr id="TBL-12-2-"><td class="td01" id="TBL-12-2-1" style="text-align:left;">
+<!-- l. 129 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-12-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-12-2-3" style="text-align:left;">
+<!-- l. 129 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-12-3-"><td class="td01" colspan="3" id="TBL-12-3-1" style="text-align:left;"></td></tr><tr id="TBL-12-5-"><td class="td01" id="TBL-12-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-12-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-12-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-12-14-"><td class="td01" id="TBL-12-14-1" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmtt-9">Baseline</span> </p></td><td class="td11" id="TBL-12-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-12-14-3" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmr-9">Phase-I
+  statistics
+  of
+  a
+  control
+  chart:
+  centre
+  line</span>
+<!-- l. 132 --><math display="inline">μ</math>
+<span class="ec-lmr-9">and
+  standard
+  deviation</span>
+<!-- l. 132 --><math display="inline">σ</math></p></td>
+</tr><tr id="TBL-12-15-"><td class="td01" id="TBL-12-15-1" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmtt-9">estimate_baseline</span> </p></td><td class="td11" id="TBL-12-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-15-3" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmr-9">Estimate
+  the
+  Phase-I
+  baseline</span>
+<!-- l. 133 --><math display="inline">(μ,σ)</math>
+<span class="ec-lmr-9">of
+  an
+  individuals
+  chart</span> </p></td>
+</tr><tr id="TBL-12-16-"><td class="td01" id="TBL-12-16-1" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmtt-9">ZoneScheme</span> </p></td><td class="td11" id="TBL-12-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-12-16-3" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmr-9">Zones
+  of
+  a
+  control
+  chart
+  in
+  units
+  of</span>
+<!-- l. 134 --><math display="inline">σ</math>
+<span class="ec-lmr-9">around</span>
+<!-- l. 134 --><math display="inline">μ</math></p></td>
+</tr><tr id="TBL-12-17-"><td class="td01" id="TBL-12-17-1" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmtt-9">SPC_ZONES</span> </p></td><td class="td11" id="TBL-12-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-12-17-3" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmr-9">The
+  eight
+  SPC
+  zones
+  of
+  Ferenczi,
+  Kummer
+  and
+  Abonyi
+  (2026)</span> </p></td>
+</tr><tr id="TBL-12-18-"><td class="td01" id="TBL-12-18-1" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmtt-9">spc_zones</span> </p></td><td class="td11" id="TBL-12-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-18-3" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmr-9">SPC
+  zone
+  labels</span>
+<!-- l. 136 --><math display="inline"><mrow>ℓ(<msub><mrow>v</mrow><mrow>k</mrow></msub>) = Z(<msub><mrow>y</mrow><mrow>k</mrow></msub>)</mrow></math>
+<span class="ec-lmr-9">of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-12-19-"><td class="td01" id="TBL-12-19-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmtt-9">zone_names</span> </p></td><td class="td11" id="TBL-12-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-19-3" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmr-9">Names
+  of
+  the
+  zones
+  of
+  a
+  scheme
+  (["LCL",
+  "A-",
+  ...,
+  "UCL"]
+  by
+  default)</span> </p></td>
+</tr><tr id="TBL-12-20-"><td class="td01" id="TBL-12-20-1" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmtt-9">quantile_labels</span> </p></td><td class="td11" id="TBL-12-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-20-3" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-9">Equiprobable
+  labels:
+  the
+  empirical
+  q-quantile
+  bin
+  of
+  every
+  value
+  (codes
+  0..q-1)</span> </p></td>
+</tr><tr id="TBL-12-21-"><td class="td01" id="TBL-12-21-1" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmtt-9">sax</span> </p></td><td class="td11" id="TBL-12-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-21-3" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmr-9">Symbolic
+  aggregate
+  approximation
+  (SAX)
+  of
+  a
+  series</span> </p></td>
+</tr><tr id="TBL-12-22-"><td class="td01" id="TBL-12-22-1" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmtt-9">ordinal_patterns</span> </p></td><td class="td11" id="TBL-12-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-22-3" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmr-9">Ordinal
+  (Bandt–Pompe)
+  pattern
+  code
+  of
+  every
+  embedding
+  vector</span> </p></td>
+</tr><tr id="TBL-12-23-"><td class="td01" id="TBL-12-23-1" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmtt-9">threshold_labels</span> </p></td><td class="td11" id="TBL-12-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-23-3" style="text-align:left;">
+<!-- l. 141 --><p class="noindent"><span class="ec-lmr-9">Codes</span>
+<!-- l. 141 --><math display="inline">0..m</math>
+<span class="ec-lmr-9">of
+  the
+  intervals
+  cut
+  by
+  increasing
+  thresholds
+  (right-open)</span> </p></td>
+</tr>
+<tr id="TBL-12-11-"><td class="td01" colspan="3" id="TBL-12-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphspc"><span class="titlemark"><span class="ec-lmr-9">A.5   </span></span> <a id="x12-91000A.5"></a><span class="ec-lmtt-9">visibgraph.spc</span><span class="ec-lmr-9">: Run rules and run lengths</span></h3>
+<!-- l. 145 --><p class="noindent">
+<a id="x12-91001r5"></a></p>
+<!-- l. 146 --><div class="longtable"> <table class="longtable" id="TBL-13"><colgroup id="TBL-13-1g"><col id="TBL-13-1"/><col id="TBL-13-2"/><col id="TBL-13-3"/></colgroup>
+<tr id="TBL-13-1-"><td class="td01" colspan="3" id="TBL-13-1-1" style="text-align:left;"></td></tr><tr id="TBL-13-2-"><td class="td01" id="TBL-13-2-1" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-13-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-13-2-3" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-13-3-"><td class="td01" colspan="3" id="TBL-13-3-1" style="text-align:left;"></td></tr><tr id="TBL-13-5-"><td class="td01" id="TBL-13-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-13-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-13-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-13-14-"><td class="td01" id="TBL-13-14-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmtt-9">WE_RULES</span> </p></td><td class="td11" id="TBL-13-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-13-14-3" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmr-9">Descriptions
+  of
+  the
+  four
+  Western
+  Electric
+  rules</span> </p></td>
+</tr><tr id="TBL-13-15-"><td class="td01" id="TBL-13-15-1" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmtt-9">NELSON_RULES</span> </p></td><td class="td11" id="TBL-13-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-13-15-3" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmr-9">Descriptions
+  of
+  the
+  eight
+  Nelson
+  rules</span> </p></td>
+</tr><tr id="TBL-13-16-"><td class="td01" id="TBL-13-16-1" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmtt-9">western_electric</span> </p></td><td class="td11" id="TBL-13-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-13-16-3" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmr-9">Direction-aware
+  Western
+  Electric
+  rules</span> </p></td>
+</tr><tr id="TBL-13-17-"><td class="td01" id="TBL-13-17-1" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmtt-9">nelson_rules</span> </p></td><td class="td11" id="TBL-13-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-13-17-3" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmr-9">The
+  eight
+  Nelson
+  rules
+  (same
+  output
+  as
+  western_electric)</span> </p></td>
+</tr><tr id="TBL-13-18-"><td class="td01" id="TBL-13-18-1" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmtt-9">classify_we</span> </p></td><td class="td11" id="TBL-13-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-13-18-3" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmr-9">Class
+  of
+  a
+  series
+  under
+  the
+  WE
+  rules
+  with
+  the
+  priority
+  4</span>
+<!-- l. 153 --><math display="inline"> →</math>
+<span class="ec-lmr-9">3</span>
+<!-- l. 153 --><math display="inline"> →</math>
+<span class="ec-lmr-9">2</span>
+<!-- l. 153 --><math display="inline"> →</math>
+<span class="ec-lmr-9">1
+  of
+  the
+  reference
+  detector</span> </p></td>
+</tr><tr id="TBL-13-19-"><td class="td01" id="TBL-13-19-1" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmtt-9">violation_mask</span> </p></td><td class="td11" id="TBL-13-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-13-19-3" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-9">Boolean
+  mask
+  of
+  the
+  points
+  that
+  belong
+  to
+  at
+  least
+  one
+  triggering
+  window</span> </p></td>
+</tr><tr id="TBL-13-20-"><td class="td01" id="TBL-13-20-1" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmtt-9">run_lengths</span> </p></td><td class="td11" id="TBL-13-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-13-20-3" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmr-9">Times
+  between
+  consecutive
+  exceedances
+  of
+  level
+  (y
+  &gt;=
+  level
+  or
+  y
+  &lt;=
+  level)</span> </p></td>
+</tr><tr id="TBL-13-21-"><td class="td01" id="TBL-13-21-1" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmtt-9">visibility_run_lengths</span> </p></td><td class="td11" id="TBL-13-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-13-21-3" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmr-9">Run
+  lengths
+  of
+  a
+  control
+  limit
+  read
+  off
+  the
+  edges
+  of
+  a
+  visibility
+  graph</span> </p></td>
+</tr><tr id="TBL-13-22-"><td class="td01" id="TBL-13-22-1" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"><span class="ec-lmtt-9">arl_normal</span> </p></td><td class="td11" id="TBL-13-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-13-22-3" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"><span class="ec-lmr-9">In-control
+  ARL
+  of
+  a</span>
+<!-- l. 157 --><math display="inline">kσ</math>
+<span class="ec-lmr-9">limit
+  for
+  independent
+  normal
+  data,</span>
+<!-- l. 157 --><math display="inline">1∕p</math></p></td>
+</tr>
+<tr id="TBL-13-11-"><td class="td01" colspan="3" id="TBL-13-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphlabelled"><span class="titlemark"><span class="ec-lmr-9">A.6   </span></span> <a id="x12-92000A.6"></a><span class="ec-lmtt-9">visibgraph.labelled</span><span class="ec-lmr-9">: Labelled graphs</span></h3>
+<!-- l. 161 --><p class="noindent">
+<a id="x12-92001r6"></a></p>
+<!-- l. 162 --><div class="longtable"> <table class="longtable" id="TBL-14"><colgroup id="TBL-14-1g"><col id="TBL-14-1"/><col id="TBL-14-2"/><col id="TBL-14-3"/></colgroup>
+<tr id="TBL-14-1-"><td class="td01" colspan="3" id="TBL-14-1-1" style="text-align:left;"></td></tr><tr id="TBL-14-2-"><td class="td01" id="TBL-14-2-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-14-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-14-2-3" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-14-3-"><td class="td01" colspan="3" id="TBL-14-3-1" style="text-align:left;"></td></tr><tr id="TBL-14-5-"><td class="td01" id="TBL-14-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-14-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-14-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-14-14-"><td class="td01" id="TBL-14-14-1" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmtt-9">label_features</span> </p></td><td class="td11" id="TBL-14-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-14-3" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmr-9">Label-aware
+  features
+  of
+  a
+  labelled
+  visibility
+  graph</span> </p></td>
+</tr><tr id="TBL-14-15-"><td class="td01" id="TBL-14-15-1" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmtt-9">state_transition_network</span> </p></td><td class="td11" id="TBL-14-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-15-3" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmr-9">State
+  transition
+  network
+  of
+  a
+  label
+  sequence</span> </p></td>
+</tr><tr id="TBL-14-16-"><td class="td01" id="TBL-14-16-1" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"><span class="ec-lmtt-9">transition_matrix</span> </p></td><td class="td11" id="TBL-14-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-16-3" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"><span class="ec-lmr-9">Counts
+  (or
+  row-normalized
+  probabilities)
+  of
+  transitions
+  between
+  consecutive
+  labels</span> </p></td>
+</tr><tr id="TBL-14-17-"><td class="td01" id="TBL-14-17-1" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmtt-9">label_aggregated_graph</span> </p></td><td class="td11" id="TBL-14-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-17-3" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmr-9">Aggregate
+  the
+  visibility
+  edges
+  over
+  label
+  classes
+  (zone-aggregated
+  graph)</span> </p></td>
+</tr><tr id="TBL-14-18-"><td class="td01" id="TBL-14-18-1" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmtt-9">label_visibility_matrix</span> </p></td><td class="td11" id="TBL-14-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-18-3" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmr-9">Matrix
+  of
+  visibility
+  statistics
+  between
+  label
+  classes</span> </p></td>
+</tr><tr id="TBL-14-19-"><td class="td01" id="TBL-14-19-1" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmtt-9">label_enrichment</span> </p></td><td class="td11" id="TBL-14-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-19-3" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmr-9">Over-
+  and
+  under-representation
+  of
+  visibility
+  between
+  label
+  classes</span> </p></td>
+</tr>
+<tr id="TBL-14-11-"><td class="td01" colspan="3" id="TBL-14-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphsegment"><span class="titlemark"><span class="ec-lmr-9">A.7   </span></span> <a id="x12-93000A.7"></a><span class="ec-lmtt-9">visibgraph.segment</span><span class="ec-lmr-9">: Segmentation and change detection</span></h3>
+<!-- l. 174 --><p class="noindent">
+<a id="x12-93001r7"></a></p>
+<!-- l. 175 --><div class="longtable"> <table class="longtable" id="TBL-15"><colgroup id="TBL-15-1g"><col id="TBL-15-1"/><col id="TBL-15-2"/><col id="TBL-15-3"/></colgroup>
+<tr id="TBL-15-1-"><td class="td01" colspan="3" id="TBL-15-1-1" style="text-align:left;"></td></tr><tr id="TBL-15-2-"><td class="td01" id="TBL-15-2-1" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-15-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-15-2-3" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-15-3-"><td class="td01" colspan="3" id="TBL-15-3-1" style="text-align:left;"></td></tr><tr id="TBL-15-5-"><td class="td01" id="TBL-15-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-15-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-15-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-15-14-"><td class="td01" id="TBL-15-14-1" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmtt-9">window_features</span> </p></td><td class="td11" id="TBL-15-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-14-3" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmr-9">Structural
+  features
+  and
+  label
+  occupancies
+  of
+  sliding-window
+  visibility
+  graphs</span> </p></td>
+</tr><tr id="TBL-15-15-"><td class="td01" id="TBL-15-15-1" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmtt-9">divergence_profile</span> </p></td><td class="td11" id="TBL-15-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-15-3" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmr-9">Divergence
+  of
+  the
+  visibility
+  structure
+  before
+  and
+  after
+  every
+  time
+  point</span> </p></td>
+</tr><tr id="TBL-15-16-"><td class="td01" id="TBL-15-16-1" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmtt-9">pelt</span> </p></td><td class="td11" id="TBL-15-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-16-3" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmr-9">Optimal
+  segmentation
+  with
+  a
+  linear
+  penalty
+  by
+  PELT
+  (Killick
+  et
+  al.,
+  2012)</span> </p></td>
+</tr><tr id="TBL-15-17-"><td class="td01" id="TBL-15-17-1" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmtt-9">binary_segmentation</span> </p></td><td class="td11" id="TBL-15-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-17-3" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmr-9">Greedy
+  binary
+  segmentation
+  with
+  the
+  squared-error
+  cost</span> </p></td>
+</tr><tr id="TBL-15-18-"><td class="td01" id="TBL-15-18-1" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmtt-9">modularity_segmentation</span> </p></td><td class="td11" id="TBL-15-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-18-3" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmr-9">Exact
+  contiguous
+  segmentation
+  of
+  a
+  visibility
+  graph
+  by
+  modularity</span> </p></td>
+</tr><tr id="TBL-15-19-"><td class="td01" id="TBL-15-19-1" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmtt-9">ModularitySegmentation</span> </p></td><td class="td11" id="TBL-15-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-15-19-3" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmr-9">Result
+  of
+  modularity_segmentation</span> </p></td>
+</tr><tr id="TBL-15-20-"><td class="td01" id="TBL-15-20-1" style="text-align:left;">
+<!-- l. 184 --><p class="noindent"><span class="ec-lmtt-9">community_segmentation</span> </p></td><td class="td11" id="TBL-15-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-20-3" style="text-align:left;">
+<!-- l. 184 --><p class="noindent"><span class="ec-lmr-9">Segmentation
+  by
+  community
+  detection,
+  the
+  approach
+  of
+  earlier
+  VG
+  segmentation
+  studies</span> </p></td>
+</tr><tr id="TBL-15-21-"><td class="td01" id="TBL-15-21-1" style="text-align:left;">
+<!-- l. 185 --><p class="noindent"><span class="ec-lmtt-9">scalogram</span> </p></td><td class="td11" id="TBL-15-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-21-3" style="text-align:left;">
+<!-- l. 185 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  scalogram:
+  a
+  window
+  statistic
+  over
+  all
+  widths
+  and
+  positions</span> </p></td>
+</tr><tr id="TBL-15-22-"><td class="td01" id="TBL-15-22-1" style="text-align:left;">
+<!-- l. 186 --><p class="noindent"><span class="ec-lmtt-9">segmentation_scores</span> </p></td><td class="td11" id="TBL-15-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-22-3" style="text-align:left;">
+<!-- l. 186 --><p class="noindent"><span class="ec-lmr-9">Agreement
+  of
+  predicted
+  and
+  true
+  change
+  points</span> </p></td>
+</tr><tr id="TBL-15-23-"><td class="td01" id="TBL-15-23-1" style="text-align:left;">
+<!-- l. 187 --><p class="noindent"><span class="ec-lmtt-9">boundaries_to_labels</span> </p></td><td class="td11" id="TBL-15-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-23-3" style="text-align:left;">
+<!-- l. 187 --><p class="noindent"><span class="ec-lmr-9">Segment
+  index
+  of
+  each
+  of
+  n
+  points
+  for
+  the
+  given
+  change
+  points</span> </p></td>
+</tr>
+<tr id="TBL-15-11-"><td class="td01" colspan="3" id="TBL-15-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphsurrogates"><span class="titlemark"><span class="ec-lmr-9">A.8   </span></span> <a id="x12-94000A.8"></a><span class="ec-lmtt-9">visibgraph.surrogates</span><span class="ec-lmr-9">: Surrogate data and tests</span></h3>
+<!-- l. 191 --><p class="noindent">
+<a id="x12-94001r8"></a></p>
+<!-- l. 192 --><div class="longtable"> <table class="longtable" id="TBL-16"><colgroup id="TBL-16-1g"><col id="TBL-16-1"/><col id="TBL-16-2"/><col id="TBL-16-3"/></colgroup>
+<tr id="TBL-16-1-"><td class="td01" colspan="3" id="TBL-16-1-1" style="text-align:left;"></td></tr><tr id="TBL-16-2-"><td class="td01" id="TBL-16-2-1" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-16-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-16-2-3" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-16-3-"><td class="td01" colspan="3" id="TBL-16-3-1" style="text-align:left;"></td></tr><tr id="TBL-16-5-"><td class="td01" id="TBL-16-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-16-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-16-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-16-14-"><td class="td01" id="TBL-16-14-1" style="text-align:left;">
+<!-- l. 195 --><p class="noindent"><span class="ec-lmtt-9">surrogate</span> </p></td><td class="td11" id="TBL-16-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-14-3" style="text-align:left;">
+<!-- l. 195 --><p class="noindent"><span class="ec-lmr-9">One
+  surrogate
+  series
+  of
+  the
+  given
+  method</span> </p></td>
+</tr><tr id="TBL-16-15-"><td class="td01" id="TBL-16-15-1" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"><span class="ec-lmtt-9">shuffle_surrogate</span> </p></td><td class="td11" id="TBL-16-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-15-3" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"><span class="ec-lmr-9">Random
+  permutation
+  of
+  the
+  values</span> </p></td>
+</tr><tr id="TBL-16-16-"><td class="td01" id="TBL-16-16-1" style="text-align:left;">
+<!-- l. 197 --><p class="noindent"><span class="ec-lmtt-9">phase_surrogate</span> </p></td><td class="td11" id="TBL-16-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-16-3" style="text-align:left;">
+<!-- l. 197 --><p class="noindent"><span class="ec-lmr-9">Fourier
+  surrogate:
+  the
+  amplitudes
+  of
+  the
+  spectrum
+  kept,
+  the
+  phases
+  randomized</span> </p></td>
+</tr><tr id="TBL-16-17-"><td class="td01" id="TBL-16-17-1" style="text-align:left;">
+<!-- l. 198 --><p class="noindent"><span class="ec-lmtt-9">iaaft_surrogate</span> </p></td><td class="td11" id="TBL-16-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-17-3" style="text-align:left;">
+<!-- l. 198 --><p class="noindent"><span class="ec-lmr-9">Iterative
+  amplitude-adjusted
+  Fourier
+  transform
+  surrogate
+  (Schreiber
+  and
+  Schmitz,
+  1996)</span> </p></td>
+</tr><tr id="TBL-16-18-"><td class="td01" id="TBL-16-18-1" style="text-align:left;">
+<!-- l. 199 --><p class="noindent"><span class="ec-lmtt-9">block_surrogate</span> </p></td><td class="td11" id="TBL-16-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-18-3" style="text-align:left;">
+<!-- l. 199 --><p class="noindent"><span class="ec-lmr-9">Concatenation
+  of
+  randomly
+  chosen
+  blocks
+  (moving
+  block
+  bootstrap),
+  same
+  length</span> </p></td>
+</tr><tr id="TBL-16-19-"><td class="td01" id="TBL-16-19-1" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"><span class="ec-lmtt-9">surrogate_test</span> </p></td><td class="td11" id="TBL-16-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-19-3" style="text-align:left;">
+<!-- l. 200 --><p class="noindent"><span class="ec-lmr-9">Rank
+  test
+  of
+  a
+  statistic
+  against
+  surrogate
+  data</span> </p></td>
+</tr><tr id="TBL-16-20-"><td class="td01" id="TBL-16-20-1" style="text-align:left;">
+<!-- l. 201 --><p class="noindent"><span class="ec-lmtt-9">SurrogateTest</span> </p></td><td class="td11" id="TBL-16-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-16-20-3" style="text-align:left;">
+<!-- l. 201 --><p class="noindent"><span class="ec-lmr-9">Result
+  of
+  surrogate_test</span> </p></td>
+</tr>
+<tr id="TBL-16-11-"><td class="td01" colspan="3" id="TBL-16-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphnetworks"><span class="titlemark"><span class="ec-lmr-9">A.9   </span></span> <a id="x12-95000A.9"></a><span class="ec-lmtt-9">visibgraph.networks</span><span class="ec-lmr-9">: Other series-to-network mappings</span></h3>
+<!-- l. 205 --><p class="noindent">
+<a id="x12-95001r9"></a></p>
+<!-- l. 206 --><div class="longtable"> <table class="longtable" id="TBL-17"><colgroup id="TBL-17-1g"><col id="TBL-17-1"/><col id="TBL-17-2"/><col id="TBL-17-3"/></colgroup>
+<tr id="TBL-17-1-"><td class="td01" colspan="3" id="TBL-17-1-1" style="text-align:left;"></td></tr><tr id="TBL-17-2-"><td class="td01" id="TBL-17-2-1" style="text-align:left;">
+<!-- l. 206 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-17-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-17-2-3" style="text-align:left;">
+<!-- l. 206 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-17-3-"><td class="td01" colspan="3" id="TBL-17-3-1" style="text-align:left;"></td></tr><tr id="TBL-17-5-"><td class="td01" id="TBL-17-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-17-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-17-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-17-14-"><td class="td01" id="TBL-17-14-1" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmtt-9">ordinal_partition_network</span> </p></td><td class="td11" id="TBL-17-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-14-3" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmr-9">Ordinal
+  partition
+  (transition)
+  network</span> </p></td>
+</tr><tr id="TBL-17-15-"><td class="td01" id="TBL-17-15-1" style="text-align:left;">
+<!-- l. 210 --><p class="noindent"><span class="ec-lmtt-9">quantile_graph</span> </p></td><td class="td11" id="TBL-17-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-15-3" style="text-align:left;">
+<!-- l. 210 --><p class="noindent"><span class="ec-lmr-9">Quantile
+  graph:
+  Markov
+  transition
+  network
+  between
+  the
+  q
+  quantile
+  bins</span> </p></td>
+</tr><tr id="TBL-17-16-"><td class="td01" id="TBL-17-16-1" style="text-align:left;">
+<!-- l. 211 --><p class="noindent"><span class="ec-lmtt-9">quantile_graph_walk</span> </p></td><td class="td11" id="TBL-17-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-16-3" style="text-align:left;">
+<!-- l. 211 --><p class="noindent"><span class="ec-lmr-9">Inverse
+  map:
+  a
+  series
+  generated
+  by
+  a
+  random
+  walk
+  on
+  a
+  quantile
+  graph</span> </p></td>
+</tr><tr id="TBL-17-17-"><td class="td01" id="TBL-17-17-1" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmtt-9">recurrence_network</span> </p></td><td class="td11" id="TBL-17-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-17-3" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmr-9">Epsilon-recurrence
+  network
+  of
+  the
+  delay-embedded
+  series</span> </p></td>
+</tr><tr id="TBL-17-18-"><td class="td01" id="TBL-17-18-1" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmtt-9">delay_embedding</span> </p></td><td class="td11" id="TBL-17-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-18-3" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmr-9">Delay
+  vectors</span>
+<!-- l. 213 --><math display="inline"><mrow>(<msub><mrow>y</mrow><mrow>t</mrow></msub>,<msub><mrow>y</mrow><mrow>t+τ</mrow></msub>,…,<msub><mrow>y</mrow><mrow>t+(m−1)τ</mrow></msub>)</mrow></math><span class="ec-lmr-9">,
+  shape</span>
+<!-- l. 213 --><math display="inline">(N −(m −1)τ,m)</math></p></td>
+</tr>
+<tr id="TBL-17-11-"><td class="td01" colspan="3" id="TBL-17-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphml"><span class="titlemark"><span class="ec-lmr-9">A.10   </span></span> <a id="x12-96000A.10"></a><span class="ec-lmtt-9">visibgraph.ml</span><span class="ec-lmr-9">: scikit-learn transformers</span></h3>
+<!-- l. 217 --><p class="noindent">
+<a id="x12-96001r10"></a></p>
+<!-- l. 218 --><div class="longtable"> <table class="longtable" id="TBL-18"><colgroup id="TBL-18-1g"><col id="TBL-18-1"/><col id="TBL-18-2"/><col id="TBL-18-3"/></colgroup>
+<tr id="TBL-18-1-"><td class="td01" colspan="3" id="TBL-18-1-1" style="text-align:left;"></td></tr><tr id="TBL-18-2-"><td class="td01" id="TBL-18-2-1" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-18-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-18-2-3" style="text-align:left;">
+<!-- l. 218 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-18-3-"><td class="td01" colspan="3" id="TBL-18-3-1" style="text-align:left;"></td></tr><tr id="TBL-18-5-"><td class="td01" id="TBL-18-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-18-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-18-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-18-14-"><td class="td01" id="TBL-18-14-1" style="text-align:left;">
+<!-- l. 221 --><p class="noindent"><span class="ec-lmtt-9">VisibilityFeatures</span> </p></td><td class="td11" id="TBL-18-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-18-14-3" style="text-align:left;">
+<!-- l. 221 --><p class="noindent"><span class="ec-lmr-9">Visibility-graph
+  features
+  of
+  a
+  collection
+  of
+  series
+  (scikit-learn
+  transformer)</span> </p></td>
+</tr><tr id="TBL-18-15-"><td class="td01" id="TBL-18-15-1" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"><span class="ec-lmtt-9">WERuleClassifier</span> </p></td><td class="td11" id="TBL-18-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-18-15-3" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"><span class="ec-lmr-9">Western
+  Electric
+  rule
+  engine
+  as
+  a
+  scikit-learn
+  classifier</span> </p></td>
+</tr><tr id="TBL-18-16-"><td class="td01" id="TBL-18-16-1" style="text-align:left;">
+<!-- l. 223 --><p class="noindent"><span class="ec-lmtt-9">rule_label</span> </p></td><td class="td11" id="TBL-18-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-18-16-3" style="text-align:left;">
+<!-- l. 223 --><p class="noindent"><span class="ec-lmr-9">Class
+  label
+  of
+  a
+  WE
+  rule
+  violation:
+  "0"
+  for
+  control,
+  else
+  e.g.
+  "2up"</span> </p></td>
+</tr>
+<tr id="TBL-18-11-"><td class="td01" colspan="3" id="TBL-18-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphviz"><span class="titlemark"><span class="ec-lmr-9">A.11   </span></span> <a id="x12-97000A.11"></a><span class="ec-lmtt-9">visibgraph.viz</span><span class="ec-lmr-9">: Static visualizations</span></h3>
+<!-- l. 227 --><p class="noindent">
+<a id="x12-97001r11"></a></p>
+<!-- l. 228 --><div class="longtable"> <table class="longtable" id="TBL-19"><colgroup id="TBL-19-1g"><col id="TBL-19-1"/><col id="TBL-19-2"/><col id="TBL-19-3"/></colgroup>
+<tr id="TBL-19-1-"><td class="td01" colspan="3" id="TBL-19-1-1" style="text-align:left;"></td></tr><tr id="TBL-19-2-"><td class="td01" id="TBL-19-2-1" style="text-align:left;">
+<!-- l. 228 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-19-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-19-2-3" style="text-align:left;">
+<!-- l. 228 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-19-3-"><td class="td01" colspan="3" id="TBL-19-3-1" style="text-align:left;"></td></tr><tr id="TBL-19-5-"><td class="td01" id="TBL-19-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-19-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-19-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-19-14-"><td class="td01" id="TBL-19-14-1" style="text-align:left;">
+<!-- l. 231 --><p class="noindent"><span class="ec-lmtt-9">BRAND</span> </p></td><td class="td11" id="TBL-19-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-19-14-3" style="text-align:left;">
+<!-- l. 231 --><p class="noindent"><span class="ec-lmr-9">Pannon
+  blue
+  of
+  the
+  figures
+  (#285780)</span> </p></td>
+</tr><tr id="TBL-19-15-"><td class="td01" id="TBL-19-15-1" style="text-align:left;">
+<!-- l. 232 --><p class="noindent"><span class="ec-lmtt-9">CATEGORICAL</span> </p></td><td class="td11" id="TBL-19-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-19-15-3" style="text-align:left;">
+<!-- l. 232 --><p class="noindent"><span class="ec-lmr-9">Categorical
+  palette
+  of
+  the
+  figures</span> </p></td>
+</tr><tr id="TBL-19-16-"><td class="td01" id="TBL-19-16-1" style="text-align:left;">
+<!-- l. 233 --><p class="noindent"><span class="ec-lmtt-9">OKABE_ITO</span> </p></td><td class="td11" id="TBL-19-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-19-16-3" style="text-align:left;">
+<!-- l. 233 --><p class="noindent"><span class="ec-lmr-9">The
+  Okabe–Ito
+  color-blind-safe
+  palette</span> </p></td>
+</tr><tr id="TBL-19-17-"><td class="td01" id="TBL-19-17-1" style="text-align:left;">
+<!-- l. 234 --><p class="noindent"><span class="ec-lmtt-9">ZONE_COLORS</span> </p></td><td class="td11" id="TBL-19-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-19-17-3" style="text-align:left;">
+<!-- l. 234 --><p class="noindent"><span class="ec-lmr-9">Colors
+  of
+  the
+  eight
+  SPC
+  zones</span> </p></td>
+</tr><tr id="TBL-19-18-"><td class="td01" id="TBL-19-18-1" style="text-align:left;">
+<!-- l. 235 --><p class="noindent"><span class="ec-lmtt-9">plot_adjacency</span> </p></td><td class="td11" id="TBL-19-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-18-3" style="text-align:left;">
+<!-- l. 235 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  matrix:
+  a
+  dot
+  at</span>
+<!-- l. 235 --><math display="inline"><mrow>(<msub><mrow>t</mrow><mrow>i</mrow></msub>,<msub><mrow>t</mrow><mrow>j</mrow></msub>)</mrow></math>
+<span class="ec-lmr-9">and</span>
+<!-- l. 235 --><math display="inline"><mrow>(<msub><mrow>t</mrow><mrow>j</mrow></msub>,<msub><mrow>t</mrow><mrow>i</mrow></msub>)</mrow></math>
+<span class="ec-lmr-9">for
+  every
+  edge</span> </p></td>
+</tr><tr id="TBL-19-19-"><td class="td01" id="TBL-19-19-1" style="text-align:left;">
+<!-- l. 236 --><p class="noindent"><span class="ec-lmtt-9">plot_arcs</span> </p></td><td class="td11" id="TBL-19-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-19-3" style="text-align:left;">
+<!-- l. 236 --><p class="noindent"><span class="ec-lmr-9">Arc
+  diagram:
+  nodes
+  on
+  the
+  time
+  axis,
+  every
+  edge
+  an
+  arc
+  whose
+  height
+  grows
+  with
+  its
+  span</span> </p></td>
+</tr><tr id="TBL-19-20-"><td class="td01" id="TBL-19-20-1" style="text-align:left;">
+<!-- l. 237 --><p class="noindent"><span class="ec-lmtt-9">plot_barriers</span> </p></td><td class="td11" id="TBL-19-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-20-3" style="text-align:left;">
+<!-- l. 237 --><p class="noindent"><span class="ec-lmr-9">Series
+  and
+  its
+  visibility
+  barrier
+  profile
+  (lines
+  of
+  sight
+  crossing
+  every
+  gap)</span> </p></td>
+</tr><tr id="TBL-19-21-"><td class="td01" id="TBL-19-21-1" style="text-align:left;">
+<!-- l. 238 --><p class="noindent"><span class="ec-lmtt-9">plot_control_chart</span> </p></td><td class="td11" id="TBL-19-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-21-3" style="text-align:left;">
+<!-- l. 238 --><p class="noindent"><span class="ec-lmr-9">Shewhart
+  individuals
+  chart
+  with
+  SPC
+  zones,
+  zone-coloured
+  points
+  and
+  rule
+  violations</span> </p></td>
+</tr><tr id="TBL-19-22-"><td class="td01" id="TBL-19-22-1" style="text-align:left;">
+<!-- l. 239 --><p class="noindent"><span class="ec-lmtt-9">plot_dashboard</span> </p></td><td class="td11" id="TBL-19-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-22-3" style="text-align:left;">
+<!-- l. 239 --><p class="noindent"><span class="ec-lmr-9">Six-panel
+  summary:
+  sight
+  lines,
+  arcs,
+  visibility
+  matrix,
+  degree
+  distribution,
+  motifs,
+  horizons</span> </p></td>
+</tr><tr id="TBL-19-23-"><td class="td01" id="TBL-19-23-1" style="text-align:left;">
+<!-- l. 240 --><p class="noindent"><span class="ec-lmtt-9">plot_degree_distribution</span> </p></td><td class="td11" id="TBL-19-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-23-3" style="text-align:left;">
+<!-- l. 240 --><p class="noindent"><span class="ec-lmr-9">Degree
+  distributions
+  on
+  a
+  semi-logarithmic
+  scale,
+  with
+  the
+  i.i.d</span> </p></td>
+</tr><tr id="TBL-19-24-"><td class="td01" id="TBL-19-24-1" style="text-align:left;">
+<!-- l. 241 --><p class="noindent"><span class="ec-lmtt-9">plot_degree_image</span> </p></td><td class="td11" id="TBL-19-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-24-3" style="text-align:left;">
+<!-- l. 241 --><p class="noindent"><span class="ec-lmr-9">A
+  field
+  and
+  its
+  degree
+  image
+  side
+  by
+  side</span> </p></td>
+</tr><tr id="TBL-19-25-"><td class="td01" id="TBL-19-25-1" style="text-align:left;">
+<!-- l. 242 --><p class="noindent"><span class="ec-lmtt-9">plot_divergence</span> </p></td><td class="td11" id="TBL-19-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-25-3" style="text-align:left;">
+<!-- l. 242 --><p class="noindent"><span class="ec-lmr-9">Divergence
+  profile
+  with
+  detected
+  (vermilion)
+  and
+  true
+  (dashed)
+  change
+  points</span> </p></td>
+</tr><tr id="TBL-19-26-"><td class="td01" id="TBL-19-26-1" style="text-align:left;">
+<!-- l. 243 --><p class="noindent"><span class="ec-lmtt-9">plot_feature_timeline</span> </p></td><td class="td11" id="TBL-19-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-26-3" style="text-align:left;">
+<!-- l. 243 --><p class="noindent"><span class="ec-lmr-9">Heatmap
+  of
+  standardized
+  window
+  features
+  over
+  time
+  (rows
+  =
+  features)</span> </p></td>
+</tr><tr id="TBL-19-27-"><td class="td01" id="TBL-19-27-1" style="text-align:left;">
+<!-- l. 244 --><p class="noindent"><span class="ec-lmtt-9">plot_graph</span> </p></td><td class="td11" id="TBL-19-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-27-3" style="text-align:left;">
+<!-- l. 244 --><p class="noindent"><span class="ec-lmr-9">Draw
+  the
+  visibility
+  graph
+  as
+  a
+  network</span> </p></td>
+</tr><tr id="TBL-19-28-"><td class="td01" id="TBL-19-28-1" style="text-align:left;">
+<!-- l. 245 --><p class="noindent"><span class="ec-lmtt-9">plot_horizon</span> </p></td><td class="td11" id="TBL-19-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-28-3" style="text-align:left;">
+<!-- l. 245 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  horizon
+  chart:
+  how
+  far
+  every
+  observation
+  sees</span> </p></td>
+</tr><tr id="TBL-19-29-"><td class="td01" id="TBL-19-29-1" style="text-align:left;">
+<!-- l. 246 --><p class="noindent"><span class="ec-lmtt-9">plot_label_matrix</span> </p></td><td class="td11" id="TBL-19-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-29-3" style="text-align:left;">
+<!-- l. 246 --><p class="noindent"><span class="ec-lmr-9">Heatmap
+  of
+  visibility
+  between
+  label
+  classes</span> </p></td>
+</tr><tr id="TBL-19-30-"><td class="td01" id="TBL-19-30-1" style="text-align:left;">
+<!-- l. 247 --><p class="noindent"><span class="ec-lmtt-9">plot_modularity_profile</span> </p></td><td class="td11" id="TBL-19-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-30-3" style="text-align:left;">
+<!-- l. 247 --><p class="noindent"><span class="ec-lmr-9">Best
+  contiguous
+  modularity</span>
+<!-- l. 247 --><math display="inline"><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup></math>
+<span class="ec-lmr-9">against
+  the
+  number
+  of
+  segments</span>
+<!-- l. 247 --><math display="inline">K</math></p></td>
+</tr><tr id="TBL-19-31-"><td class="td01" id="TBL-19-31-1" style="text-align:left;">
+<!-- l. 248 --><p class="noindent"><span class="ec-lmtt-9">plot_motif_profile</span> </p></td><td class="td11" id="TBL-19-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-31-3" style="text-align:left;">
+<!-- l. 248 --><p class="noindent"><span class="ec-lmr-9">Sequential
+  motif
+  profiles
+  as
+  grouped
+  bars,
+  with
+  the
+  exact
+  i.i.d</span> </p></td>
+</tr><tr id="TBL-19-32-"><td class="td01" id="TBL-19-32-1" style="text-align:left;">
+<!-- l. 249 --><p class="noindent"><span class="ec-lmtt-9">plot_multiplex</span> </p></td><td class="td11" id="TBL-19-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-32-3" style="text-align:left;">
+<!-- l. 249 --><p class="noindent"><span class="ec-lmr-9">Stacked
+  arc
+  diagrams
+  of
+  the
+  layers
+  and
+  the
+  interlayer
+  mutual
+  information
+  matrix</span> </p></td>
+</tr><tr id="TBL-19-33-"><td class="td01" id="TBL-19-33-1" style="text-align:left;">
+<!-- l. 250 --><p class="noindent"><span class="ec-lmtt-9">plot_network</span> </p></td><td class="td11" id="TBL-19-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-33-3" style="text-align:left;">
+<!-- l. 250 --><p class="noindent"><span class="ec-lmr-9">Draw
+  a
+  small
+  weighted
+  NetworkX
+  graph
+  (layer
+  graph,
+  transition
+  network,
+  ordinal
+  partition
+  network)</span> </p></td>
+</tr><tr id="TBL-19-34-"><td class="td01" id="TBL-19-34-1" style="text-align:left;">
+<!-- l. 251 --><p class="noindent"><span class="ec-lmtt-9">plot_scalogram</span> </p></td><td class="td11" id="TBL-19-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-34-3" style="text-align:left;">
+<!-- l. 251 --><p class="noindent"><span class="ec-lmr-9">Visibility
+  scalogram
+  (scalogram):
+  widths
+  on
+  a
+  log
+  axis,
+  time
+  horizontal</span> </p></td>
+</tr><tr id="TBL-19-35-"><td class="td01" id="TBL-19-35-1" style="text-align:left;">
+<!-- l. 252 --><p class="noindent"><span class="ec-lmtt-9">plot_segmentation</span> </p></td><td class="td11" id="TBL-19-35-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-35-3" style="text-align:left;">
+<!-- l. 252 --><p class="noindent"><span class="ec-lmr-9">Series
+  with
+  the
+  segments
+  shaded
+  in
+  alternating
+  colours;
+  true
+  change
+  points
+  dashed</span> </p></td>
+</tr><tr id="TBL-19-36-"><td class="td01" id="TBL-19-36-1" style="text-align:left;">
+<!-- l. 253 --><p class="noindent"><span class="ec-lmtt-9">plot_visibility</span> </p></td><td class="td11" id="TBL-19-36-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-36-3" style="text-align:left;">
+<!-- l. 253 --><p class="noindent"><span class="ec-lmr-9">The
+  series
+  with
+  its
+  lines
+  of
+  sight</span> </p></td>
+</tr><tr id="TBL-19-37-"><td class="td01" id="TBL-19-37-1" style="text-align:left;">
+<!-- l. 254 --><p class="noindent"><span class="ec-lmtt-9">plot_zone_ladder</span> </p></td><td class="td11" id="TBL-19-37-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-37-3" style="text-align:left;">
+<!-- l. 254 --><p class="noindent"><span class="ec-lmr-9">Zone
+  ladder:
+  label
+  classes
+  stacked
+  in
+  their
+  natural
+  order,
+  visibility
+  and
+  transitions
+  as
+  arcs</span> </p></td>
+</tr>
+<tr id="TBL-19-11-"><td class="td01" colspan="3" id="TBL-19-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphinteractive"><span class="titlemark"><span class="ec-lmr-9">A.12   </span></span> <a id="x12-98000A.12"></a><span class="ec-lmtt-9">visibgraph.interactive</span><span class="ec-lmr-9">: Interactive figures</span></h3>
+<!-- l. 258 --><p class="noindent">
+<a id="x12-98001r12"></a></p>
+<!-- l. 259 --><div class="longtable"> <table class="longtable" id="TBL-20"><colgroup id="TBL-20-1g"><col id="TBL-20-1"/><col id="TBL-20-2"/><col id="TBL-20-3"/></colgroup>
+<tr id="TBL-20-1-"><td class="td01" colspan="3" id="TBL-20-1-1" style="text-align:left;"></td></tr><tr id="TBL-20-2-"><td class="td01" id="TBL-20-2-1" style="text-align:left;">
+<!-- l. 259 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-20-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-20-2-3" style="text-align:left;">
+<!-- l. 259 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-20-3-"><td class="td01" colspan="3" id="TBL-20-3-1" style="text-align:left;"></td></tr><tr id="TBL-20-5-"><td class="td01" id="TBL-20-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-20-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-20-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-20-14-"><td class="td01" id="TBL-20-14-1" style="text-align:left;">
+<!-- l. 262 --><p class="noindent"><span class="ec-lmtt-9">plotly_visibility</span> </p></td><td class="td11" id="TBL-20-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-14-3" style="text-align:left;">
+<!-- l. 262 --><p class="noindent"><span class="ec-lmr-9">Series
+  with
+  lines
+  of
+  sight;
+  hovering
+  a
+  point
+  shows
+  its
+  degree,
+  label
+  and
+  horizons</span> </p></td>
+</tr><tr id="TBL-20-15-"><td class="td01" id="TBL-20-15-1" style="text-align:left;">
+<!-- l. 263 --><p class="noindent"><span class="ec-lmtt-9">plotly_arcs</span> </p></td><td class="td11" id="TBL-20-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-15-3" style="text-align:left;">
+<!-- l. 263 --><p class="noindent"><span class="ec-lmr-9">Interactive
+  arc
+  diagram
+  (arcs
+  above
+  the
+  time
+  axis,
+  height
+  ~
+  square
+  root
+  of
+  the
+  span)</span> </p></td>
+</tr><tr id="TBL-20-16-"><td class="td01" id="TBL-20-16-1" style="text-align:left;">
+<!-- l. 264 --><p class="noindent"><span class="ec-lmtt-9">write_html</span> </p></td><td class="td11" id="TBL-20-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-16-3" style="text-align:left;">
+<!-- l. 264 --><p class="noindent"><span class="ec-lmr-9">Write
+  a
+  plotly
+  figure
+  as
+  a
+  self-contained
+  HTML
+  file;
+  returns
+  the
+  path</span> </p></td>
+</tr>
+<tr id="TBL-20-11-"><td class="td01" colspan="3" id="TBL-20-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphio"><span class="titlemark"><span class="ec-lmr-9">A.13   </span></span> <a id="x12-99000A.13"></a><span class="ec-lmtt-9">visibgraph.io</span><span class="ec-lmr-9">: Import and export</span></h3>
+<!-- l. 268 --><p class="noindent">
+<a id="x12-99001r13"></a></p>
+<!-- l. 269 --><div class="longtable"> <table class="longtable" id="TBL-21"><colgroup id="TBL-21-1g"><col id="TBL-21-1"/><col id="TBL-21-2"/><col id="TBL-21-3"/></colgroup>
+<tr id="TBL-21-1-"><td class="td01" colspan="3" id="TBL-21-1-1" style="text-align:left;"></td></tr><tr id="TBL-21-2-"><td class="td01" id="TBL-21-2-1" style="text-align:left;">
+<!-- l. 269 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-21-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-21-2-3" style="text-align:left;">
+<!-- l. 269 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-21-3-"><td class="td01" colspan="3" id="TBL-21-3-1" style="text-align:left;"></td></tr><tr id="TBL-21-5-"><td class="td01" id="TBL-21-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-21-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-21-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-21-14-"><td class="td01" id="TBL-21-14-1" style="text-align:left;">
+<!-- l. 272 --><p class="noindent"><span class="ec-lmtt-9">to_networkx</span> </p></td><td class="td11" id="TBL-21-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-14-3" style="text-align:left;">
+<!-- l. 272 --><p class="noindent"><span class="ec-lmr-9">NetworkX
+  graph
+  of
+  a
+  visibility
+  graph
+  (see
+  to_networkx)</span> </p></td>
+</tr><tr id="TBL-21-15-"><td class="td01" id="TBL-21-15-1" style="text-align:left;">
+<!-- l. 273 --><p class="noindent"><span class="ec-lmtt-9">from_networkx</span> </p></td><td class="td11" id="TBL-21-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-15-3" style="text-align:left;">
+<!-- l. 273 --><p class="noindent"><span class="ec-lmr-9">Rebuild
+  a
+  VisibilityGraph
+  from
+  a
+  NetworkX
+  graph
+  written
+  by
+  to_networkx</span> </p></td>
+</tr><tr id="TBL-21-16-"><td class="td01" id="TBL-21-16-1" style="text-align:left;">
+<!-- l. 274 --><p class="noindent"><span class="ec-lmtt-9">to_igraph</span> </p></td><td class="td11" id="TBL-21-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-16-3" style="text-align:left;">
+<!-- l. 274 --><p class="noindent"><span class="ec-lmr-9">igraph
+  Graph
+  with
+  vertex
+  attributes
+  time,
+  value
+  (and
+  label)
+  and
+  edge
+  weights</span> </p></td>
+</tr><tr id="TBL-21-17-"><td class="td01" id="TBL-21-17-1" style="text-align:left;">
+<!-- l. 275 --><p class="noindent"><span class="ec-lmtt-9">from_igraph</span> </p></td><td class="td11" id="TBL-21-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-17-3" style="text-align:left;">
+<!-- l. 275 --><p class="noindent"><span class="ec-lmr-9">Rebuild
+  a
+  VisibilityGraph
+  from
+  an
+  igraph
+  graph
+  made
+  by
+  to_igraph</span> </p></td>
+</tr><tr id="TBL-21-18-"><td class="td01" id="TBL-21-18-1" style="text-align:left;">
+<!-- l. 276 --><p class="noindent"><span class="ec-lmtt-9">from_ts2vg</span> </p></td><td class="td11" id="TBL-21-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-18-3" style="text-align:left;">
+<!-- l. 276 --><p class="noindent"><span class="ec-lmr-9">Convert
+  a
+  graph
+  built
+  with
+  the
+  ts2vg
+  package
+  (NaturalVG,
+  HorizontalVG)</span> </p></td>
+</tr><tr id="TBL-21-19-"><td class="td01" id="TBL-21-19-1" style="text-align:left;">
+<!-- l. 277 --><p class="noindent"><span class="ec-lmtt-9">to_frames</span> </p></td><td class="td11" id="TBL-21-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-19-3" style="text-align:left;">
+<!-- l. 277 --><p class="noindent"><span class="ec-lmr-9">Node
+  and
+  edge
+  tables
+  (see
+  node_frame,
+  edge_frame)</span> </p></td>
+</tr><tr id="TBL-21-20-"><td class="td01" id="TBL-21-20-1" style="text-align:left;">
+<!-- l. 278 --><p class="noindent"><span class="ec-lmtt-9">write_graph</span> </p></td><td class="td11" id="TBL-21-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-20-3" style="text-align:left;">
+<!-- l. 278 --><p class="noindent"><span class="ec-lmr-9">Write
+  a
+  graph;
+  the
+  format
+  follows
+  the
+  extension
+  (or
+  fmt)</span> </p></td>
+</tr><tr id="TBL-21-21-"><td class="td01" id="TBL-21-21-1" style="text-align:left;">
+<!-- l. 279 --><p class="noindent"><span class="ec-lmtt-9">read_graph</span> </p></td><td class="td11" id="TBL-21-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-21-3" style="text-align:left;">
+<!-- l. 279 --><p class="noindent"><span class="ec-lmr-9">Read
+  a
+  graph
+  written
+  by
+  write_graph</span> </p></td>
+</tr>
+<tr id="TBL-21-11-"><td class="td01" colspan="3" id="TBL-21-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="visibgraphdatasets"><span class="titlemark"><span class="ec-lmr-9">A.14   </span></span> <a id="x12-100000A.14"></a><span class="ec-lmtt-9">visibgraph.datasets</span><span class="ec-lmr-9">: Data sets</span></h3>
+<!-- l. 283 --><p class="noindent">
+<a id="x12-100001r14"></a></p>
+<!-- l. 284 --><div class="longtable"> <table class="longtable" id="TBL-22"><colgroup id="TBL-22-1g"><col id="TBL-22-1"/><col id="TBL-22-2"/><col id="TBL-22-3"/></colgroup>
+<tr id="TBL-22-1-"><td class="td01" colspan="3" id="TBL-22-1-1" style="text-align:left;"></td></tr><tr id="TBL-22-2-"><td class="td01" id="TBL-22-2-1" style="text-align:left;">
+<!-- l. 284 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-22-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-22-2-3" style="text-align:left;">
+<!-- l. 284 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-22-3-"><td class="td01" colspan="3" id="TBL-22-3-1" style="text-align:left;"></td></tr><tr id="TBL-22-5-"><td class="td01" id="TBL-22-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-22-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-22-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-22-14-"><td class="td01" id="TBL-22-14-1" style="text-align:left;">
+<!-- l. 287 --><p class="noindent"><span class="ec-lmtt-9">TEP_FAULTS</span> </p></td><td class="td11" id="TBL-22-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-22-14-3" style="text-align:left;">
+<!-- l. 287 --><p class="noindent"><span class="ec-lmr-9">Tennessee
+  Eastman
+  faults
+  shipped
+  with
+  the
+  package</span> </p></td>
+</tr><tr id="TBL-22-15-"><td class="td01" id="TBL-22-15-1" style="text-align:left;">
+<!-- l. 288 --><p class="noindent"><span class="ec-lmtt-9">SixSigmaBenchmark</span> </p></td><td class="td11" id="TBL-22-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-22-15-3" style="text-align:left;">
+<!-- l. 288 --><p class="noindent"><span class="ec-lmr-9">Container
+  of
+  the
+  benchmark</span> </p></td>
+</tr><tr id="TBL-22-16-"><td class="td01" id="TBL-22-16-1" style="text-align:left;">
+<!-- l. 289 --><p class="noindent"><span class="ec-lmtt-9">ar1</span> </p></td><td class="td11" id="TBL-22-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-16-3" style="text-align:left;">
+<!-- l. 289 --><p class="noindent"><span class="ec-lmr-9">First-order
+  autoregressive
+  process</span>
+<!-- l. 289 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>t</mrow></msub> = ϕ<msub><mrow>y</mrow><mrow>t−1</mrow></msub> + <msub><mrow>𝜀</mrow><mrow>t</mrow></msub></mrow></math></p></td>
+</tr><tr id="TBL-22-17-"><td class="td01" id="TBL-22-17-1" style="text-align:left;">
+<!-- l. 290 --><p class="noindent"><span class="ec-lmtt-9">control_chart_patterns</span> </p></td><td class="td11" id="TBL-22-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-17-3" style="text-align:left;">
+<!-- l. 290 --><p class="noindent"><span class="ec-lmr-9">Six
+  classic
+  control
+  chart
+  patterns:
+  normal,
+  cyclic,
+  increasing
+  and
+  decreasing
+  trend,
+  upward
+  and
+  downward
+  shift</span> </p></td>
+</tr><tr id="TBL-22-18-"><td class="td01" id="TBL-22-18-1" style="text-align:left;">
+<!-- l. 291 --><p class="noindent"><span class="ec-lmtt-9">fbm</span> </p></td><td class="td11" id="TBL-22-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-18-3" style="text-align:left;">
+<!-- l. 291 --><p class="noindent"><span class="ec-lmr-9">Fractional
+  Brownian
+  motion:
+  cumulative
+  sum
+  of
+  fgn
+  (starting
+  at
+  0)</span> </p></td>
+</tr><tr id="TBL-22-19-"><td class="td01" id="TBL-22-19-1" style="text-align:left;">
+<!-- l. 292 --><p class="noindent"><span class="ec-lmtt-9">fgn</span> </p></td><td class="td11" id="TBL-22-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-19-3" style="text-align:left;">
+<!-- l. 292 --><p class="noindent"><span class="ec-lmr-9">Fractional
+  Gaussian
+  noise
+  with
+  Hurst
+  exponent</span>
+<!-- l. 292 --><math display="inline">H</math><span class="ec-lmr-9">,
+  exact
+  by
+  circulant
+  embedding
+  (Davies–Harte)</span> </p></td>
+</tr><tr id="TBL-22-20-"><td class="td01" id="TBL-22-20-1" style="text-align:left;">
+<!-- l. 293 --><p class="noindent"><span class="ec-lmtt-9">henon_map</span> </p></td><td class="td11" id="TBL-22-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-20-3" style="text-align:left;">
+<!-- l. 293 --><p class="noindent"><!-- l. 293 --><math display="inline">x</math>
+<span class="ec-lmr-9">component
+  of
+  the
+  Hénon
+  map</span>
+<!-- l. 293 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>t+1</mrow></msub> = 1 −a<msubsup><mrow>x</mrow><mrow>t</mrow><mrow>2</mrow></msubsup> + <msub><mrow>y</mrow><mrow>
+t</mrow></msub></mrow></math><span class="ec-lmr-9">,</span>
+<!-- l. 293 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>t+1</mrow></msub> = b<msub><mrow>x</mrow><mrow>t</mrow></msub></mrow></math></p></td>
+</tr><tr id="TBL-22-21-"><td class="td01" id="TBL-22-21-1" style="text-align:left;">
+<!-- l. 294 --><p class="noindent"><span class="ec-lmtt-9">inject_shift</span> </p></td><td class="td11" id="TBL-22-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-21-3" style="text-align:left;">
+<!-- l. 294 --><p class="noindent"><span class="ec-lmr-9">Add
+  a
+  step
+  of
+  size
+  from
+  start
+  (for
+  length
+  samples,
+  or
+  to
+  the
+  end)</span> </p></td>
+</tr><tr id="TBL-22-22-"><td class="td01" id="TBL-22-22-1" style="text-align:left;">
+<!-- l. 295 --><p class="noindent"><span class="ec-lmtt-9">inject_we_violation</span> </p></td><td class="td11" id="TBL-22-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-22-3" style="text-align:left;">
+<!-- l. 295 --><p class="noindent"><span class="ec-lmr-9">Inject
+  one
+  Western
+  Electric
+  violation
+  as
+  in
+  the
+  published
+  generator</span> </p></td>
+</tr><tr id="TBL-22-23-"><td class="td01" id="TBL-22-23-1" style="text-align:left;">
+<!-- l. 296 --><p class="noindent"><span class="ec-lmtt-9">load_lynx</span> </p></td><td class="td11" id="TBL-22-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-23-3" style="text-align:left;">
+<!-- l. 296 --><p class="noindent"><span class="ec-lmr-9">Annual
+  Canadian
+  lynx
+  trappings,
+  1821–1934
+  (Campbell
+  and
+  Walker,
+  1977;
+  R
+  datasets)</span> </p></td>
+</tr><tr id="TBL-22-24-"><td class="td01" id="TBL-22-24-1" style="text-align:left;">
+<!-- l. 297 --><p class="noindent"><span class="ec-lmtt-9">load_nile</span> </p></td><td class="td11" id="TBL-22-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-24-3" style="text-align:left;">
+<!-- l. 297 --><p class="noindent"><span class="ec-lmr-9">Annual
+  flow
+  of
+  the
+  Nile
+  at
+  Aswan,
+  1871–1970
+  (10^8
+  m^3),
+  with
+  a
+  change
+  point
+  near
+  1898</span> </p></td>
+</tr><tr id="TBL-22-25-"><td class="td01" id="TBL-22-25-1" style="text-align:left;">
+<!-- l. 298 --><p class="noindent"><span class="ec-lmtt-9">load_six_sigma_benchmark</span> </p></td><td class="td11" id="TBL-22-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-25-3" style="text-align:left;">
+<!-- l. 298 --><p class="noindent"><span class="ec-lmr-9">Regenerate
+  the
+  benchmark
+  of
+  Ferenczi,
+  Kummer
+  and
+  Abonyi
+  (2026)</span> </p></td>
+</tr><tr id="TBL-22-26-"><td class="td01" id="TBL-22-26-1" style="text-align:left;">
+<!-- l. 299 --><p class="noindent"><span class="ec-lmtt-9">load_sunspots</span> </p></td><td class="td11" id="TBL-22-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-26-3" style="text-align:left;">
+<!-- l. 299 --><p class="noindent"><span class="ec-lmr-9">Yearly
+  sunspot
+  numbers,
+  1700–1988
+  (Tong,
+  1996;
+  R
+  datasets)</span> </p></td>
+</tr><tr id="TBL-22-27-"><td class="td01" id="TBL-22-27-1" style="text-align:left;">
+<!-- l. 300 --><p class="noindent"><span class="ec-lmtt-9">load_tep</span> </p></td><td class="td11" id="TBL-22-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-27-3" style="text-align:left;">
+<!-- l. 300 --><p class="noindent"><span class="ec-lmr-9">Tennessee
+  Eastman
+  process
+  data
+  (Downs
+  and
+  Vogel,
+  1993;
+  Braatz
+  data
+  sets)</span> </p></td>
+</tr><tr id="TBL-22-28-"><td class="td01" id="TBL-22-28-1" style="text-align:left;">
+<!-- l. 301 --><p class="noindent"><span class="ec-lmtt-9">logistic_map</span> </p></td><td class="td11" id="TBL-22-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-28-3" style="text-align:left;">
+<!-- l. 301 --><p class="noindent"><span class="ec-lmr-9">Logistic
+  map</span>
+<!-- l. 301 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>t+1</mrow></msub> = r<msub><mrow>x</mrow><mrow>t</mrow></msub>(1 −<msub><mrow>x</mrow><mrow>t</mrow></msub>)</mrow></math>
+<span class="ec-lmr-9">(fully
+  chaotic
+  at</span>
+<!-- l. 301 --><math display="inline">r = 4</math><span class="ec-lmr-9">)</span> </p> </td>
+</tr><tr id="TBL-22-29-"><td class="td01" id="TBL-22-29-1" style="text-align:left;">
+<!-- l. 302 --><p class="noindent"><span class="ec-lmtt-9">lorenz</span> </p></td><td class="td11" id="TBL-22-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-29-3" style="text-align:left;">
+<!-- l. 302 --><p class="noindent"><span class="ec-lmr-9">One
+  component
+  of
+  the
+  Lorenz
+  system
+  integrated
+  by
+  fourth-order
+  Runge–Kutta
+  with
+  step
+  dt</span> </p></td>
+</tr><tr id="TBL-22-30-"><td class="td01" id="TBL-22-30-1" style="text-align:left;">
+<!-- l. 303 --><p class="noindent"><span class="ec-lmtt-9">periodic</span> </p></td><td class="td11" id="TBL-22-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-30-3" style="text-align:left;">
+<!-- l. 303 --><p class="noindent"><span class="ec-lmr-9">A
+  random
+  pattern
+  of
+  period
+  distinct
+  values
+  repeated,
+  plus
+  optional
+  Gaussian
+  noise</span> </p></td>
+</tr><tr id="TBL-22-31-"><td class="td01" id="TBL-22-31-1" style="text-align:left;">
+<!-- l. 304 --><p class="noindent"><span class="ec-lmtt-9">regime_switching</span> </p></td><td class="td11" id="TBL-22-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-31-3" style="text-align:left;">
+<!-- l. 304 --><p class="noindent"><span class="ec-lmr-9">Concatenation
+  of
+  segments
+  with
+  different
+  dynamics;
+  returns
+  the
+  series
+  and
+  the
+  true
+  change
+  points</span> </p></td>
+</tr><tr id="TBL-22-32-"><td class="td01" id="TBL-22-32-1" style="text-align:left;">
+<!-- l. 305 --><p class="noindent"><span class="ec-lmtt-9">white_noise</span> </p></td><td class="td11" id="TBL-22-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-32-3" style="text-align:left;">
+<!-- l. 305 --><p class="noindent"><span class="ec-lmr-9">Independent,
+  identically
+  distributed
+  values:
+  "normal",
+  "uniform",
+  "exponential"
+  or
+  "cauchy"</span> </p></td>
+</tr>
+<tr id="TBL-22-11-"><td class="td01" colspan="3" id="TBL-22-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap1.html"></a> </p>
+<nav class='pager'><a class='prev' href='09-applications.html'><small>Previous</small>Applications</a><a class='next' href='b-from-the-published-scripts-to.html'><small>Next</small>From the published scripts to visibgraph</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-87000A.1'>A.1 visibgraph : Top-level functions and classes</a></li><li><a href='#x12-88000A.2'>A.2 visibgraph.construct : Builders of visibility graphs</a></li><li><a href='#x12-89000A.3'>A.3 visibgraph.measures : Measures</a></li><li><a href='#x12-90000A.4'>A.4 visibgraph.symbolic : Labels, baselines and SPC zones</a></li><li><a href='#x12-91000A.5'>A.5 visibgraph.spc : Run rules and run lengths</a></li><li><a href='#x12-92000A.6'>A.6 visibgraph.labelled : Labelled graphs</a></li><li><a href='#x12-93000A.7'>A.7 visibgraph.segment : Segmentation and change detection</a></li><li><a href='#x12-94000A.8'>A.8 visibgraph.surrogates : Surrogate data and tests</a></li><li><a href='#x12-95000A.9'>A.9 visibgraph.networks : Other series-to-network mappings</a></li><li><a href='#x12-96000A.10'>A.10 visibgraph.ml : scikit-learn transformers</a></li><li><a href='#x12-97000A.11'>A.11 visibgraph.viz : Static visualizations</a></li><li><a href='#x12-98000A.12'>A.12 visibgraph.interactive : Interactive figures</a></li><li><a href='#x12-99000A.13'>A.13 visibgraph.io : Import and export</a></li><li><a href='#x12-100000A.14'>A.14 visibgraph.datasets : Data sets</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Martin Ferenczi, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../visibgraph-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">visibgraph</a> (MIT) · <code>pip install visibgraph</code></footer>
+</body>
+</html>

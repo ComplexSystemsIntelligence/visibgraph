@@ -1,0 +1,12 @@
+﻿visibgraph.io.from\_ts2vg
+=========================
+
+.. currentmodule:: visibgraph.io
+
+.. autofunction:: from_ts2vg
+
+.. include:: visibgraph.io.from_ts2vg.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

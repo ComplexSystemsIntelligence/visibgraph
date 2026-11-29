@@ -1,0 +1,12 @@
+﻿visibgraph.labelled.label\_aggregated\_graph
+============================================
+
+.. currentmodule:: visibgraph.labelled
+
+.. autofunction:: label_aggregated_graph
+
+.. include:: visibgraph.labelled.label_aggregated_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

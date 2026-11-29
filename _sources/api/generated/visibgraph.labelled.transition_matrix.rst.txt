@@ -1,0 +1,12 @@
+﻿visibgraph.labelled.transition\_matrix
+======================================
+
+.. currentmodule:: visibgraph.labelled
+
+.. autofunction:: transition_matrix
+
+.. include:: visibgraph.labelled.transition_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

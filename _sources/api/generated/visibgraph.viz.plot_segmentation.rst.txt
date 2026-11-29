@@ -1,0 +1,12 @@
+﻿visibgraph.viz.plot\_segmentation
+=================================
+
+.. currentmodule:: visibgraph.viz
+
+.. autofunction:: plot_segmentation
+
+.. include:: visibgraph.viz.plot_segmentation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

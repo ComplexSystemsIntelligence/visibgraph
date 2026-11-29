@@ -1,0 +1,12 @@
+﻿visibgraph.surrogates.block\_surrogate
+======================================
+
+.. currentmodule:: visibgraph.surrogates
+
+.. autofunction:: block_surrogate
+
+.. include:: visibgraph.surrogates.block_surrogate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

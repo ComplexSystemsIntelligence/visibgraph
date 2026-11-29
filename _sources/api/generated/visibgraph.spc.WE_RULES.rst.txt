@@ -1,0 +1,6 @@
+﻿visibgraph.spc.WE\_RULES
+========================
+
+.. currentmodule:: visibgraph.spc
+
+.. autodata:: WE_RULES

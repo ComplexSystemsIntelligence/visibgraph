@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6 Segmentation and change detection · Visibility Graphs of Time Series in Python</title>
+<meta name="description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<meta name="author" content="János Abonyi, Martin Ferenczi, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/visibgraph/book/06-segmentation-and-change-detection.html" />
+<meta property="og:title" content="6 Segmentation and change detection · Visibility Graphs of Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/visibgraph/book/06-segmentation-and-change-detection.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/visibgraph/book/cover.png" />
+<meta property="og:description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Visibility Graphs of Time Series in Python</b><small>The visibgraph toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../visibgraph-book.pdf'>PDF</a><a href='../visibgraph-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-the-visibility-graph-family.html'><span class='num'>3</span>The visibility graph family</a></li><li><a href='04-measuring-visibility-graphs.html'><span class='num'>4</span>Measuring visibility graphs</a></li><li><a href='05-labelled-visibility-graphs-and-statistical.html'><span class='num'>5</span>Labelled visibility graphs and statistical process control</a></li><li class='current'><a href='06-segmentation-and-change-detection.html'><span class='num'>6</span>Segmentation and change detection</a></li><li><a href='07-visualization.html'><span class='num'>7</span>Visualization</a></li><li><a href='08-interoperability.html'><span class='num'>8</span>Interoperability</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-published-scripts-to.html'><span class='num'>B</span>From the published scripts to visibgraph</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplessegmentationplotnilepy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="segmentation-and-change-detection"><span class="titlemark">Chapter 6</span><br/> <a id="x8-550006"></a>Segmentation and change detection</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A series whose dynamics changes over time should be cut into homogeneous
+pieces before it is described. This chapter presents four ways of doing so
+with visibility graphs: the sliding-window feature series of the six-sigma
+study segmented by an optimal change-point method; a divergence profile
+that compares the graphs just before and just after every time point; an
+exact dynamic program that cuts the series into contiguous segments of
+maximal modularity, with null models adapted to visibility graphs and a
+surrogate-calibrated choice of the number of segments; and the visibility
+scalogram, which shows the structure on all scales at once. The methods are
+compared on series with known change points and applied to the flow of the
+Nile.
+</p>
+</div>
+<h3 class="sectionHead" id="window-features-and-change-points"><span class="titlemark">6.1   </span> <a id="x8-560006.1"></a>Window features and change points</h3>
+<!-- l. 8 --><p class="noindent">The sliding-window pipeline of Ferenczi, Kummer and Abonyi [<a id="x8-56001"></a><a id="page.165"></a><a href="#X0-ferenczi_2026_sixsigma">2</a>] describes each window
+of width <!-- l. 8 --><math display="inline">m</math>
+by the structural measures of its graph (section <a href="04-measuring-visibility-graphs.html#global-and-node-features">4.4</a>) and, if the nodes are
+labelled, by the occupancy of the labels; earlier work used window graphs in
+a similar way to follow the evolution of a system [<a id="x8-56002"></a><a href="#X0-stephen_2015_vgts">37</a>]. The result is a
+multivariate feature series indexed by the windows. With <span class="ec-lmtt-10x-x-109">align="end"</span>
+a window is represented by its last observation, so that only past
+data are used — the causal setting of monitoring; <span class="ec-lmtt-10x-x-109">align="center" </span>is
+appropriate for retrospective segmentation. The paper notes a cost of
+<!-- l. 8 --><math display="inline"><mrow>O(N<msup><mrow>m</mrow><mrow>2</mrow></msup>)</mrow></math> for the
+window graphs; with the hereditary property and the linear HVG algorithm the window
+graphs cost <!-- l. 8 --><math display="inline">O(N)</math>
+for the global construction plus the extraction of
+<!-- l. 8 --><math display="inline">O(m)</math> edges
+per window, and the features dominate the cost.
+</p><!-- l. 10 --><p class="indent">   Any change-point method can segment the feature series [<a id="x8-56003"></a><a href="#X0-truong_2020_review">58</a>]. <span class="ec-lmtt-10x-x-109">pelt</span>
+implements PELT [<a id="x8-56004"></a><a href="#X0-killick_2012_pelt">59</a>], which finds the segmentation that minimizes the sum of
+                                                                     
+
+                                                                     
+the within-segment squared deviations from the segment means plus a penalty
+<!-- l. 10 --><math display="inline">β</math> per
+change point, exactly and in expected linear time thanks to the pruning of candidate
+change points; the columns are standardized first and the default penalty is
+<!-- l. 10 --><math display="inline"><mrow>2d<mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->n</mrow></math> for
+<!-- l. 10 --><math display="inline">d</math> features
+and <!-- l. 10 --><math display="inline">n</math>
+windows. <span class="ec-lmtt-10x-x-109">binary_segmentation </span>is the greedy alternative; the <span class="ec-lmtt-10x-x-109">ruptures </span>package
+[<a id="x8-56005"></a><a href="#X0-truong_ruptures">60</a>] accepts the same feature tables.
+</p><!-- l. 12 --><p class="indent">   Figure <a href="#window-features-and-pelt">6.1</a> applies the pipeline to a series of four regimes — white noise, an
+AR(1) process, the logistic map and a noisy cycle — each standardized to zero
+mean and unit variance, so that the regimes differ only in their temporal
+organization and a detector of level or variance changes would see nothing. PELT
+on eight HVG window features finds the three change points at 289, 584 and 894
+(true: 300, 600, 900), with F1 score 1 at a tolerance of 25 samples, for window
+widths from 25 to 100.
+</p>
+<figure class="figure">
+<!-- l. 14 --><p class="noindent" id="window-features-and-pelt"><img alt="Figure 6.1" class="exfig" src="figures/05_segmentation/plot_01_window_features_1.png"/> <a id="x8-56006r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1. </span></span><span class="content"><span class="ec-lmr-10">Top: four standardized regimes (dashed: true change points) and the
+segments  found  by  PELT  on  HVG  window  features.  Bottom:  the  standardized
+features of 50-point windows.</span> </span></figcaption><!-- tex4ht:label?: x8-56006r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/05_segmentation/plot_01_window_features.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_segmentation/plot_01_window_features.html" target="_blank" rel="noopener">Example <code>plot_01_window_features.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="divergence-profile"><span class="titlemark">6.2   </span> <a id="x8-570006.2"></a>Divergence profile</h3>
+<!-- l. 18 --><p class="noindent">The window features summarize each graph by a few numbers. A
+more direct comparison uses whole distributions. For every time point
+<!-- l. 18 --><math display="inline">τ</math>
+the <span class="ec-lmri-10x-x-109">divergence profile </span>compares the graphs of the windows
+<!-- l. 18 --><math display="inline">[τ −m,τ)</math> and
+<!-- l. 18 --><math display="inline">[τ,τ + m)</math>,
+</p><table class="equation"><tr><td>
+<!-- l. 19 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-57001r1"></mstyle><!-- endlabel -->d(τ) = <mstyle mathvariant="normal"><mtext mathvariant="normal">JSD</mtext></mstyle>(<msub><mrow>P</mrow><mrow>[τ−m,τ)</mrow></msub>,<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>P</mrow><mrow>[τ,τ+m)</mrow></msub>),
+</mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
+<!-- l. 22 --><p class="noindent">where <!-- l. 23 --><math display="inline">P</math> is the
+degree distribution or the motif profile of the window graph and JSD the Jensen–Shannon
+divergence in bits. Within a regime the two windows are exchangeable and
+<!-- l. 23 --><math display="inline">d</math> fluctuates at a level
+that decreases with <!-- l. 23 --><math display="inline">m</math>;
+at a change of dynamics it peaks. Because the HVG depends only on the order of
+the values, its profile ignores changes of level and scale and responds to changes
+of temporal structure; the NVG profile responds to level shifts as well (fig. <a href="#divergence-profiles">6.2</a>).
+With the motif representation the peak at a structural change is sharper
+(peak-to-median ratio about 10 against 2–3 for degrees in the parameter study of
+the example).
+</p>
+<figure class="figure">
+<!-- l. 25 --><p class="noindent" id="divergence-profiles"><img alt="Figure 6.2" class="exfig" src="figures/05_segmentation/plot_02_divergence_1.png"/> <a id="x8-57002r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2. </span></span><span class="content"><span class="ec-lmr-10">A series with a change of dynamics at 300 (noise to logistic map) and
+a pure level shift at 600; HVG and NVG degree-divergence profiles with 60-point
+windows.</span> </span></figcaption><!-- tex4ht:label?: x8-57002r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/05_segmentation/plot_02_divergence.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_segmentation/plot_02_divergence.html" target="_blank" rel="noopener">Example <code>plot_02_divergence.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="optimal-contiguous-modularity"><span class="titlemark">6.3   </span> <a id="x8-580006.3"></a>Optimal contiguous modularity</h3>
+<!-- l. 29 --><p class="noindent">Communities of a visibility graph tend to be stretches of time, because lines of
+sight are mostly short. Several studies have used this for segmentation: Zheng et
+al. [<a id="x8-58001"></a><a id="page.172"></a><a href="#X0-zheng_2021_wdpvg">35</a>] detected temporal communities in dual-perspective graphs, He
+et al. [<a id="x8-58002"></a><a href="#X0-he_2024_pso">61</a>] optimized modularity with particle swarms, and Kesić et
+al. [<a id="x8-58003"></a><a href="#X0-kesic_2024_louvain">62</a>] applied the Louvain method [<a id="x8-58004"></a><a href="#X0-blondel_2008_louvain">52</a>]. Such heuristics need not return
+contiguous communities and give no guarantee of optimality. Restricting the
+communities to runs of consecutive nodes makes the problem exactly
+solvable.
+   
+</p>
+<!-- l. 31 --><p class="noindent"><span class="paragraphHead" id="the-recursion"> <a id="x8-59000"></a><span class="ec-lmbx-10x-x-109">The recursion.</span></span>
+   For a partition into node sets <!-- l. 31 --><math display="inline">c</math>,
+the modularity with resolution <!-- l. 31 --><math display="inline">γ</math>
+and null model <!-- l. 31 --><math display="inline"><mrow>𝔼[<msub><mrow>A</mrow><mrow>ij</mrow></msub>]</mrow></math>
+is a sum over the sets, </p><table class="equation"><tr><td>
+<!-- l. 32 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-59001r2"></mstyle><!-- endlabel -->Q =  <mfrac><mrow>1</mrow>
+<mrow>m</mrow></mfrac><msub><mrow>∑
+   </mrow><mrow>c</mrow></msub>[<msub><mrow>L</mrow><mrow>c</mrow></msub> −γ<mspace class="thinspace" width="0.17em"></mspace>𝔼[<msub><mrow>L</mrow><mrow>c</mrow></msub>]],<mspace class="qquad" width="2em"></mspace><msub><mrow>L</mrow><mrow>c</mrow></msub> =<msub><mrow> ∑
+   </mrow><mrow>i&lt;j∈c</mrow></msub><msub><mrow>A</mrow><mrow>ij</mrow></msub>,<mspace class="quad" width="1em"></mspace>𝔼[<msub><mrow>L</mrow><mrow>c</mrow></msub>] =<msub><mrow> ∑
+   </mrow><mrow>i&lt;j∈c</mrow></msub>𝔼[<msub><mrow>A</mrow><mrow>ij</mrow></msub>],
+</mrow></math></td><td class="eq-no">(6.2)</td></tr></table>
+<!-- l. 35 --><p class="noindent">where <!-- l. 36 --><math display="inline">m</math> is
+the number (total weight) of edges [<a id="x8-59002"></a><a href="#X0-newman_2004_modularity">49</a>, <a id="x8-59003"></a><a href="#X0-newman_2006_modularity">50</a>]. If the sets are the segments
+<!-- l. 36 --><math display="inline">[a,b)</math> of a contiguous partition,
+the best value with <!-- l. 36 --><math display="inline">K</math>
+segments ending at <!-- l. 36 --><math display="inline">b</math>
+                                                                     
+
+                                                                     
+obeys </p><table class="equation"><tr><td>
+<!-- l. 37 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-59004r3"></mstyle><!-- endlabel --><msub><mrow>F</mrow><mrow>K</mrow></msub>(b) =<msub><mrow> max </mrow><mrow>a≤b−s</mrow></msub>[<msub><mrow>F</mrow><mrow>K−1</mrow></msub>(a) + q(a,b)],<mspace class="qquad" width="2em"></mspace><msub><mrow>F</mrow><mrow>0</mrow></msub>(0) = 0,
+</mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
+<!-- l. 40 --><p class="noindent">with <!-- l. 41 --><math display="inline">q(a,b)</math> the term
+of the segment <!-- l. 41 --><math display="inline">a..b −1</math>
+and <!-- l. 41 --><math display="inline">s</math>
+the minimal segment length. The internal edge counts of all segments ending at
+<!-- l. 41 --><math display="inline">b</math> follow from those
+ending at <!-- l. 41 --><math display="inline">b −1</math> by adding
+the edges of node <!-- l. 41 --><math display="inline">b −1</math>
+to the earlier nodes and taking suffix sums, and the same holds for the expected counts; all
+<!-- l. 41 --><math display="inline">q(⋅,b)</math> are obtained
+in <!-- l. 41 --><math display="inline">O(N)</math>, and the
+whole table for <!-- l. 41 --><math display="inline"><mrow>K ≤<msub><mrow>K</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></math>
+in <!-- l. 41 --><math display="inline"><mrow>O(<msub><mrow>K</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><msup><mrow>N</mrow><mrow>2</mrow></msup>)</mrow></math> time
+and <!-- l. 41 --><math display="inline"><mrow>O(<msub><mrow>K</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>N)</mrow></math>
+memory (algorithm <a href="#x8-59005r1">6.1</a>). The result is the certified optimum for every
+<!-- l. 41 --><math display="inline">K</math>; the
+test suite verifies it against exhaustive enumeration of all contiguous
+partitions.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web4x.svg"/><a id="x8-59005r1"></a><a id="x8-59006r3"></a><a id="x8-59007r1"></a><a id="x8-59008r2"></a><a id="x8-59009r3"></a><a id="x8-59010r4"></a><a id="x8-59011r5"></a><a id="x8-59012r6"></a><a id="x8-59013r7"></a><a id="x8-59014r8"></a>
+<!-- l. 59 --></p><p class="noindent"><span class="paragraphHead" id="null-models"> <a id="x8-60000"></a><span class="ec-lmbx-10x-x-109">Null models.</span></span>
+   With the configuration null model
+<!-- l. 59 --><math display="inline"><mrow>𝔼[<msub><mrow>A</mrow><mrow>ij</mrow></msub>] = <msub><mrow>k</mrow><mrow>i</mrow></msub><msub><mrow>k</mrow><mrow>j</mrow></msub>∕2m</mrow></math>,
+eq. (<a href="#x8-59001r2">6.2</a>) is the Newman–Girvan modularity, and the recursion handles it with
+<!-- l. 59 --><math display="inline"><mrow>𝔼[<msub><mrow>L</mrow><mrow>c</mrow></msub>] = <msubsup><mrow>D</mrow><mrow>c</mrow><mrow>2</mrow></msubsup>∕4m</mrow></math> up to the
+diagonal terms, <!-- l. 59 --><math display="inline"><msub><mrow>D</mrow><mrow>c</mrow></msub></math>
+being the degree sum of the segment. For visibility graphs this
+null model is a poor reference: lines of sight are short, so cutting
+<span class="ec-lmri-10x-x-109">any </span>series into balanced pieces removes few edges and increases
+<!-- l. 59 --><math display="inline">Q</math>, and the
+profile <!-- l. 59 --><math display="inline"><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup></math> keeps
+rising with <!-- l. 59 --><math display="inline">K</math>
+(fig. <a href="#contiguous-modularity-segmentation">6.3</a>). The locality of the edges is part of what every visibility graph looks
+like, and should be part of the null model. Expert et al. [<a id="x8-60001"></a><a id="page.174"></a><a href="#X0-expert_2011_spatial">63</a>] faced the same
+problem in spatial networks and proposed null models in which the probability of
+an edge depends on the distance between its end points. For visibility graphs the
+natural distance is the temporal one, and <span class="ec-lmtt-10x-x-109">modularity_segmentation </span>offers two
+such models: </p><table class="equation"><tr><td>
+<!-- l. 60 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-60002r4"></mstyle><!-- endlabel -->𝔼[<msub><mrow>A</mrow><mrow>ij</mrow></msub>] = f(<mrow><mo fence="true" form="prefix">|</mo><mrow>i −j</mrow><mo fence="true" form="postfix">|</mo></mrow>)<mspace class="quad" width="1em"></mspace>(<mstyle class="text"><mtext class="texttt" mathvariant="monospace">"𝚜𝚙𝚊𝚗"</mtext></mstyle>),<mspace class="qquad" width="2em"></mspace>𝔼[<msub><mrow>A</mrow><mrow>ij</mrow></msub>] = <msub><mrow>k</mrow><mrow>i</mrow></msub><msub><mrow>k</mrow><mrow>j</mrow></msub><mspace class="thinspace" width="0.17em"></mspace>g(<mrow><mo fence="true" form="prefix">|</mo><mrow>i −j</mrow><mo fence="true" form="postfix">|</mo></mrow>)<mspace class="quad" width="1em"></mspace>(<mstyle class="text"><mtext class="texttt" mathvariant="monospace">"𝚜𝚙𝚊𝚝𝚒𝚊𝚕"</mtext></mstyle>),
+</mrow></math></td><td class="eq-no">(6.4)</td></tr></table>
+<!-- l. 63 --><p class="noindent">where <!-- l. 64 --><math display="inline">f(d)</math> is the fraction of
+node pairs at distance <!-- l. 64 --><math display="inline">d</math>
+that are linked and <!-- l. 64 --><math display="inline">g(d)</math>
+the degree-corrected (gravity-type) version, both estimated from the graph itself.
+Under the span null model a segment gains only if its observations see each other
+more often than observations at the same distances elsewhere in the series; a
+stationary series has no such segments.
+   
+</p>
+<!-- l. 66 --><p class="noindent"><span class="paragraphHead" id="the-number-of-segments"> <a id="x8-61000"></a><span class="ec-lmbx-10x-x-109">The number of segments.</span></span>
+   Even with a good null model the optimum adapts to noise, so
+<!-- l. 66 --><math display="inline"><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup></math> increases
+slowly with <!-- l. 66 --><math display="inline">K</math>.
+<span class="ec-lmtt-10x-x-109">n_segments="auto" </span>adds segments while the gain
+<!-- l. 66 --><math display="inline"><mrow><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup>−<msubsup><mrow>Q</mrow><mrow>K−1</mrow><mrow>∗</mrow></msubsup></mrow></math>
+exceeds the 95% quantile of the gains obtained for surrogate series (section <a href="04-measuring-visibility-graphs.html#surrogate-tests">4.6</a>):
+shuffled surrogates represent an uncorrelated stationary series, IAAFT surrogates
+a stationary linear process with the same spectrum and values. The IAAFT rule
+is conservative — it correctly returns a single segment for stationary
+AR(1), noise and logistic-map series in our tests — the shuffle rule more
+sensitive.
+</p>
+<figure class="figure">
+<!-- l. 68 --><p class="noindent" id="contiguous-modularity-segmentation"><img alt="Figure 6.3" class="exfig" src="figures/05_segmentation/plot_03_modularity_dp_1.png"/> <a id="x8-61001r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.3.   </span></span><span class="content"><span class="ec-lmr-10">Top:   optimal   contiguous   segmentation   of   the   NVG  of   four
+standardized regimes under the span null model, with the surrogate stopping rule.
+Bottom:  normalized  modularity  profiles  under  the  configuration  and  span  null
+models;  visibility  matrix  with  the  segments;  Louvain  communities  of  the  same
+graph.</span> </span></figcaption><!-- tex4ht:label?: x8-61001r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/05_segmentation/plot_03_modularity_dp.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_segmentation/plot_03_modularity_dp.html" target="_blank" rel="noopener">Example <code>plot_03_modularity_dp.py</code> in the gallery</a></p></figure>
+<!-- l. 70 --><p class="noindent"><span class="paragraphHead" id="what-modularity-sees"> <a id="x8-62000"></a><span class="ec-lmbx-10x-x-109">What modularity sees.</span></span>
+   Contiguous modularity rewards stretches whose observations see each
+other more than expected; it is sensitive to changes of level — the high
+observations of one segment then see each other over the low ones of the next
+less often — and to strong changes of the visibility range, and less to
+changes of temporal organization at constant level and variance. On the
+standardized four-regime series of fig. <a href="#contiguous-modularity-segmentation">6.3</a> it places two boundaries, at 196
+and 477, of which only the second lies within the tolerance of a true
+change point (500); Louvain finds 18 communities, almost all contiguous,
+with a higher unconstrained modularity but no correspondence to the
+regimes.
+   
+</p>
+<h3 class="sectionHead" id="comparison"><span class="titlemark">6.4   </span> <a id="x8-630006.4"></a>Comparison</h3>
+<!-- l. 74 --><p class="noindent">Figure <a href="#comparison-of-segmentation-methods">6.4</a> compares four methods on twenty random series of four standardized
+regimes chosen from seven dynamics (lengths 200–400 each), with the F1 score of
+the change points at a tolerance of 25 samples and the covering of the true
+segmentation [<a id="x8-63001"></a><a id="page.178"></a><a href="#X0-vandenburg_2020_evaluation">64</a>]. PELT on HVG window features is clearly the best (mean F1
+0.69, covering 0.78). The NVG divergence peaks detect many changes, most of
+them false at the chosen prominence (F1 0.31). The contiguous modularity
+segmentation with the span null model and the surrogate rule is conservative on
+this task (F1 0.11, covering 0.50), and the Louvain baseline over-segments (on
+average 20 boundaries; F1 0.20, covering 0.27). The task is deliberately hard for
+modularity: every segment has the same level and variance. On series
+whose regimes differ in level the picture changes, as the next section
+shows.
+</p>
+<figure class="figure">
+<!-- l. 76 --><p class="noindent" id="comparison-of-segmentation-methods"><img alt="Figure 6.4" class="exfig" src="figures/05_segmentation/plot_04_comparison_1.png"/> <a id="x8-63002r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.4. </span></span><span class="content"><span class="ec-lmr-10">F1 of the change points (left) and covering of the true segmentation
+(right) of four methods on twenty random series of four standardized regimes.</span> </span></figcaption><!-- tex4ht:label?: x8-63002r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/05_segmentation/plot_04_comparison.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_segmentation/plot_04_comparison.html" target="_blank" rel="noopener">Example <code>plot_04_comparison.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="the-nile"><span class="titlemark">6.5   </span> <a id="x8-640006.5"></a>The Nile</h3>
+<!-- l. 80 --><p class="noindent">The annual flow of the Nile at Aswan from 1871 to 1970 [<a id="x8-64001"></a><a id="page.181"></a><a href="#X0-cobb_1978_nile">65</a>, <a id="x8-64002"></a><a href="#X0-durbin_2001_statespace">66</a>] drops markedly
+around 1898 and is the standard test case of change in level. In the natural
+visibility graph the high years before the change see each other over the low years
+after it far less often, and the visibility matrix splits into two blocks (fig. <a href="#the-nile1">6.5</a>).
+With the span null model the best two-segment cut starts the second segment in
+1895, and the shuffle-calibrated stopping rule selects exactly two segments; the
+configuration null model prefers a balanced cut in 1917 — the bias discussed
+above. The HVG, which ignores levels as such, gives 1896 with the span null
+model.
+</p>
+<figure class="figure">
+<!-- l. 82 --><p class="noindent" id="the-nile1"><img alt="Figure 6.5" class="exfig" src="figures/05_segmentation/plot_06_nile_1.png"/> <a id="x8-64003r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.5.  </span></span><span class="content"><span class="ec-lmr-10">Nile  flow  1871–1970  with  the  best  two-segment  NVG  cut  under
+the span null model (shading) and the commonly cited change in 1898 (dashed);
+visibility matrix with the two segments.</span> </span></figcaption><!-- tex4ht:label?: x8-64003r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/05_segmentation/plot_06_nile.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_segmentation/plot_06_nile.html" target="_blank" rel="noopener">Example <code>plot_06_nile.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="the-visibility-scalogram"><span class="titlemark">6.6   </span> <a id="x8-650006.6"></a>The visibility scalogram</h3>
+<!-- l. 86 --><p class="noindent">Every window statistic depends on the window width.
+The <span class="ec-lmri-10x-x-109">visibility scalogram </span>computes a statistic for all widths
+<!-- l. 86 --><math display="inline">m</math> in a
+geometric grid and all window centres and displays the result as an image with
+time on the horizontal and width on a logarithmic vertical axis, like a
+wavelet scalogram. With the HVG tail exponent minus its i.i.d. value,
+<!-- l. 86 --><math display="inline"><mrow>λ −<mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>,
+persistent stretches appear in blue, chaotic or anti-persistent ones in vermilion, at
+the scale on which the behaviour becomes visible; change points appear as
+vertical edges whose sharpness grows with the width (fig. <a href="#visibility-scalogram">6.6</a>). Other statistics
+— mean degree (periodicity), irreversibility, mean span — give complementary
+pictures.
+</p>
+<figure class="figure">
+<!-- l. 88 --><p class="noindent" id="visibility-scalogram"><img alt="Figure 6.6" class="exfig" src="figures/05_segmentation/plot_05_scalogram_1.png"/> <a id="x8-65001r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.6.  </span></span><span class="content"><span class="ec-lmr-10">A  series  of  four  regimes  (noise,  fractional  Gaussian  noise  with</span>
+<!-- l. 88 --><math display="inline">H = 0.85</math><span class="ec-lmr-10">,
+logistic map, AR(1)) and its HVG tail-exponent scalogram; dashed: true change
+points.</span> </span></figcaption><!-- tex4ht:label?: x8-65001r6  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/05_segmentation/plot_05_scalogram.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_segmentation/plot_05_scalogram.html" target="_blank" rel="noopener">Example <code>plot_05_scalogram.py</code> in the gallery</a></p></figure>
+<div class="box summarybox">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Segmentation</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Window  features  +  PELT</span>:  the  paper’s  pipeline  with  an  optimal
+   change-point method; best on changes of dynamics.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Divergence profile</span>: JSD of degree or motif distributions before and
+   after each point; HVG ignores level shifts, NVG sees them.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Contiguous modularity</span>: exact <!-- l. 94 --><math display="inline"><mrow>O(<msub><mrow>K</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><msup><mrow>N</mrow><mrow>2</mrow></msup>)</mrow></math>
+   dynamic program; span and spatial null models remove the locality bias;
+   surrogate-calibrated <!-- l. 94 --><math display="inline">K</math>;
+   strong on level changes.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Scalogram</span>: a statistic over all widths and positions.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Evaluation</span>: F1 with tolerance, covering, adjusted Rand index, Hausdorff
+   distance.</li></ul>
+</div>
+<h3 class="sectionHead" id="using-it-in-visibgraph4"><span class="titlemark">6.7   </span> <a id="x8-660006.7"></a>Using it in visibgraph</h3>
+<!-- l. 102 --><p class="noindent"><span class="ec-lmtt-10x-x-109">window_features</span>, <span class="ec-lmtt-10x-x-109">divergence_profile</span>, <span class="ec-lmtt-10x-x-109">pelt</span>, <span class="ec-lmtt-10x-x-109">binary_segmentation</span>,
+<span class="ec-lmtt-10x-x-109">modularity_segmentation</span>, <span class="ec-lmtt-10x-x-109">community_segmentation</span>, <span class="ec-lmtt-10x-x-109">scalogram</span>
+and <span class="ec-lmtt-10x-x-109">segmentation_scores </span>are in <span class="ec-lmtt-10x-x-109">visibgraph.segment</span>; the result of
+<span class="ec-lmtt-10x-x-109">modularity_segmentation </span>holds the optimal boundaries, the profile
+<!-- l. 102 --><math display="inline"><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup></math> and the optimal
+segmentation for every <!-- l. 102 --><math display="inline">K</math>.
+</p>
+<!-- l. 104 --><pre class="lstinputlisting" id="listing-10"><span class="label"><a id="x8-66001r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">true = vg.datasets.regime_switching((300, 300, 300, 300), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">noise</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ar</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">chaos</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">periodic</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">random_state=1)</span> 
+</span><span class="label"><a id="x8-66002r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">wf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.window_features(y, width=50, step=5, kind=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hvg</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">features=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">all</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">align=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">center</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-66003r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">average_degree</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">average_clustering</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">assortativity</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lambda</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean_span</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">irreversibility</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">modularity</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">diameter</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x8-66004r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bps_rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.pelt(wf[cols], min_size=6)</span> 
+</span><span class="label"><a id="x8-66005r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bps</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">wf</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">iloc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">b</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">bps_rows]</span> 
+</span><span class="label"><a id="x8-66006r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">true,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">detected:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">bps)</span> 
+</span><span class="label"><a id="x8-66007r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">vg</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">segmentation_scores</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">true</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">bps,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">margin=25))</span></span>
+   </pre>
+<!-- l. 105 --><pre class="lstinputlisting" id="listing-11"><span class="label"><a id="x8-66010r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">nile</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.datasets.load_nile()</span> 
+</span><span class="label"><a id="x8-66011r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">G</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nile.vg.nvg()</span>                                   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">time stamps = years</span> 
+</span><span class="label"><a id="x8-66012r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.modularity_segmentation(G,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">auto</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">max_segments=5, min_size=10, surrogate=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">shuffle</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-66013r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">first year of each new segment:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">nile</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">b</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">res.boundaries])</span> 
+</span><span class="label"><a id="x8-66014r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">r2</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.modularity_segmentation(G, 2, min_size=10)</span> 
+</span><span class="label"><a id="x8-66015r28"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">best</span></span><span style="color:#008662"> <span class="ec-lmtt-9">two-segment cut (span null): first year"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">nile</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">r2</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">boundaries</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0]])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch6.html"></a> </p>
+<nav class='pager'><a class='prev' href='05-labelled-visibility-graphs-and-statistical.html'><small>Previous</small>Labelled visibility graphs and statistical process control</a><a class='next' href='07-visualization.html'><small>Next</small>Visualization</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x8-560006.1'>6.1 Window features and change points</a></li><li><a href='#x8-570006.2'>6.2 Divergence profile</a></li><li><a href='#x8-580006.3'>6.3 Optimal contiguous modularity</a></li><li><a href='#x8-630006.4'>6.4 Comparison</a></li><li><a href='#x8-640006.5'>6.5 The Nile</a></li><li><a href='#x8-650006.6'>6.6 The visibility scalogram</a></li><li><a href='#x8-660006.7'>6.7 Using it in visibgraph</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Martin Ferenczi, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../visibgraph-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">visibgraph</a> (MIT) · <code>pip install visibgraph</code></footer>
+</body>
+</html>

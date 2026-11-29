@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.inject\_shift
+=================================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: inject_shift
+
+.. include:: visibgraph.datasets.inject_shift.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

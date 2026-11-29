@@ -1,0 +1,12 @@
+﻿visibgraph.interactive.plotly\_visibility
+=========================================
+
+.. currentmodule:: visibgraph.interactive
+
+.. autofunction:: plotly_visibility
+
+.. include:: visibgraph.interactive.plotly_visibility.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

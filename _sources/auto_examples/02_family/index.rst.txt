@@ -1,0 +1,156 @@
+
+
+.. _sphx_glr_auto_examples_02_family:
+
+The visibility graph family
+---------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Reading the edges in the direction of time splits the degree of an observation into links to the past (in-degree) and to the future (out-degree). For a time-reversible process the two distributions coincide; their divergence measures irreversibility (Lacasa et al., 2012). Edge weights add geometry: the span t_j-t_i (how long two observations see each other, the edge weight of Ferenczi, Kummer and Abonyi, 2026), the angle of the line of sight, its Euclidean length, the absolute difference of the values.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_family/images/thumb/sphx_glr_plot_01_directed_weighted_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_family/plot_01_directed_weighted`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Directed and weighted visibility graphs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The limited penetrable variants tolerate up to \rho blocking observations between two nodes. They link observations over longer horizons and are less sensitive to isolated spikes. For uncorrelated series the horizontal version has the exponential degree distribution P(k)=\frac{1}{2\rho+3}(\frac{2\rho+2}{2\rho+3})^{k-2\rho-2}, k\ge2\rho+2, and the mean degree 4(\rho+1) (Wang et al., 2018).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_family/images/thumb/sphx_glr_plot_02_penetrable_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_family/plot_02_penetrable`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Limited penetrable visibility graphs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The parametric natural visibility graph PNVG(\alpha) of Bezsudnov and Snarskii (2014) keeps only those natural visibility edges whose view angle — the angle between the line of sight, oriented in the direction of time, and the downward vertical — is smaller than \alpha. At \alpha=\pi all edges survive, at \alpha=\pi/2 only the descending lines of sight. The graph falls apart into components as \alpha decreases; how fast depends on the dynamics.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_family/images/thumb/sphx_glr_plot_03_parametric_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_family/plot_03_parametric`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Parametric visibility graphs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Three derived graphs refine what a visibility graph sees:">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_family/images/thumb/sphx_glr_plot_04_difference_dual_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_family/plot_04_difference_dual`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Difference, bottom and dual-perspective graphs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An M-variate series maps to an M-layer multiplex network on the common time axis (Lacasa, Nicosia and Latora, 2015): layer \alpha is the visibility graph of component \alpha. The average edge overlap \omega is the expected fraction of layers that contain an edge present in any layer; the interlayer mutual information of the degree sequences measures how strongly two components co-structure. Both grow with the coupling of the components.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_family/images/thumb/sphx_glr_plot_05_multiplex_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_family/plot_05_multiplex`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Multiplex visibility graphs of multivariate series</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A two-dimensional field maps to a graph on its pixels: two pixels on the same row or column (and optionally diagonal) are linked if they see each other along that line (Lacasa and Iacovacci, 2017). Every line is an ordinary series, so an uncorrelated field has mean degree close to 8 with rows and columns (\mathrm{IHVG}_4) and 16 with diagonals (\mathrm{IHVG}_8). Smooth fields have fewer long lines of sight; edges and textures show up in the degree image.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_family/images/thumb/sphx_glr_plot_06_image_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_family/plot_06_image`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Visibility graphs of images and spatial fields</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Visibility graphs are one of several ways to turn a series into a network. Three other widely used constructions make useful comparisons:">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_family/images/thumb/sphx_glr_plot_07_other_networks_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_family/plot_07_other_networks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Other routes from series to networks</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_family/plot_01_directed_weighted
+   /auto_examples/02_family/plot_02_penetrable
+   /auto_examples/02_family/plot_03_parametric
+   /auto_examples/02_family/plot_04_difference_dual
+   /auto_examples/02_family/plot_05_multiplex
+   /auto_examples/02_family/plot_06_image
+   /auto_examples/02_family/plot_07_other_networks
+

@@ -1,0 +1,52 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_03_measures_sg_execution_times:
+
+
+Computation times
+=================
+**00:57.285** total execution time for 6 files **from auto_examples/03_measures**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_06_series_distance.py` (``plot_06_series_distance.py``)
+     - 00:21.122
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_02_hurst.py` (``plot_02_hurst.py``)
+     - 00:20.306
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_03_irreversibility.py` (``plot_03_irreversibility.py``)
+     - 00:07.264
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_05_features.py` (``plot_05_features.py``)
+     - 00:07.105
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_01_chaos_vs_noise.py` (``plot_01_chaos_vs_noise.py``)
+     - 00:00.896
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_04_motifs.py` (``plot_04_motifs.py``)
+     - 00:00.592
+     - 0.0

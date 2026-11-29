@@ -1,0 +1,12 @@
+﻿visibgraph.ml.rule\_label
+=========================
+
+.. currentmodule:: visibgraph.ml
+
+.. autofunction:: rule_label
+
+.. include:: visibgraph.ml.rule_label.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

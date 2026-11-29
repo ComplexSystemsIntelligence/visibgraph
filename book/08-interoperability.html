@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>8 Interoperability · Visibility Graphs of Time Series in Python</title>
+<meta name="description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<meta name="author" content="János Abonyi, Martin Ferenczi, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/visibgraph/book/08-interoperability.html" />
+<meta property="og:title" content="8 Interoperability · Visibility Graphs of Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/visibgraph/book/08-interoperability.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/visibgraph/book/cover.png" />
+<meta property="og:description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Visibility Graphs of Time Series in Python</b><small>The visibgraph toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../visibgraph-book.pdf'>PDF</a><a href='../visibgraph-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-the-visibility-graph-family.html'><span class='num'>3</span>The visibility graph family</a></li><li><a href='04-measuring-visibility-graphs.html'><span class='num'>4</span>Measuring visibility graphs</a></li><li><a href='05-labelled-visibility-graphs-and-statistical.html'><span class='num'>5</span>Labelled visibility graphs and statistical process control</a></li><li><a href='06-segmentation-and-change-detection.html'><span class='num'>6</span>Segmentation and change detection</a></li><li><a href='07-visualization.html'><span class='num'>7</span>Visualization</a></li><li class='current'><a href='08-interoperability.html'><span class='num'>8</span>Interoperability</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-published-scripts-to.html'><span class='num'>B</span>From the published scripts to visibgraph</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="interoperability"><span class="titlemark">Chapter 8</span><br/> <a id="x10-760008"></a>Interoperability</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A toolbox is useful only if its results flow into the rest of an analysis. This
+chapter describes how <span class="ec-lmtt-10x-x-109">visibgraph </span>connects to the Python ecosystem: the data
+model, pandas input and the <span class="ec-lmtt-10x-x-109">series.vg </span>accessor, conversion to and from
+NetworkX, igraph and <span class="ec-lmtt-10x-x-109">ts2vg</span>, graph files for Gephi, Cytoscape and yEd,
+scikit-learn transformers and classifiers, and change-point libraries.
+</p>
+</div>
+<h3 class="sectionHead" id="data-model"><span class="titlemark">8.1   </span> <a id="x10-770008.1"></a>Data model</h3>
+<!-- l. 8 --><p class="noindent">A <span class="ec-lmtt-10x-x-109">VisibilityGraph </span>is deliberately thin: two float arrays (values and time
+stamps), an integer edge array, optional integer labels with names, and
+a dictionary of parameters. Everything else is derived. The arrays are
+NumPy arrays [<a id="x10-77001"></a><a id="page.217"></a><a href="#X0-harris_2020_numpy">29</a>], sparse matrices are SciPy CSR matrices [<a id="x10-77002"></a><a href="#X0-virtanen_2020_scipy">70</a>], and
+tables are pandas DataFrames [<a id="x10-77003"></a><a href="#X0-mckinney_2010_pandas">24</a>]. Exported graphs carry only plain
+Python scalars as attributes, so that no information is lost in any file
+format.
+   
+</p>
+<h3 class="sectionHead" id="pandas"><span class="titlemark">8.2   </span> <a id="x10-780008.2"></a>pandas</h3>
+<!-- l. 12 --><p class="noindent">Every builder accepts a <span class="ec-lmtt-10x-x-109">pandas.Series</span>. A numeric index becomes the time axis;
+a <span class="ec-lmtt-10x-x-109">DatetimeIndex </span>is converted to seconds since the first observation, so that
+spans and natural visibility use physical time. Importing <span class="ec-lmtt-10x-x-109">visibgraph </span>registers
+the accessor <span class="ec-lmtt-10x-x-109">series.vg </span>with the methods <span class="ec-lmtt-10x-x-109">graph</span>, <span class="ec-lmtt-10x-x-109">nvg</span>, <span class="ec-lmtt-10x-x-109">hvg</span>, <span class="ec-lmtt-10x-x-109">degree </span>(a Series with
+the original index), <span class="ec-lmtt-10x-x-109">features</span>, <span class="ec-lmtt-10x-x-109">zones </span>(a categorical Series of SPC zones) and
+<span class="ec-lmtt-10x-x-109">window_features </span>(indexed by the timestamp of the last observation of each
+window); the listing of section <a href="02-foundations.html#using-it-in-visibgraph">2.6</a> shows them. Node and edge tables are
+available as <span class="ec-lmtt-10x-x-109">G.node_frame() </span>and <span class="ec-lmtt-10x-x-109">G.edge_frame()</span>.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="graph-libraries-and-files"><span class="titlemark">8.3   </span> <a id="x10-790008.3"></a>Graph libraries and files</h3>
+<!-- l. 16 --><p class="noindent"><span class="ec-lmtt-10x-x-109">G.to_networkx() </span>returns a NetworkX graph [<a id="x10-79001"></a><a id="page.218"></a><a href="#X0-hagberg_2008_networkx">22</a>] — directed for directed
+visibility graphs — whose nodes carry <span class="ec-lmtt-10x-x-109">time</span>, <span class="ec-lmtt-10x-x-109">value</span>, <span class="ec-lmtt-10x-x-109">degree </span>and <span class="ec-lmtt-10x-x-109">label </span>and whose
+edges carry the requested weights; <span class="ec-lmtt-10x-x-109">io.from_networkx </span>reverses the conversion.
+<span class="ec-lmtt-10x-x-109">io.to_igraph </span>and <span class="ec-lmtt-10x-x-109">io.from_igraph </span>do the same for igraph [<a id="x10-79002"></a><a href="#X0-csardi_2006_igraph">23</a>], whose
+community detection and layout algorithms are fast on large graphs, and
+<span class="ec-lmtt-10x-x-109">io.from_ts2vg </span>converts the graphs of the <span class="ec-lmtt-10x-x-109">ts2vg </span>package [<a id="x10-79003"></a><a href="#X0-bergillos_ts2vg">30</a>]. <span class="ec-lmtt-10x-x-109">io.write_graph</span>
+and <span class="ec-lmtt-10x-x-109">io.read_graph </span>handle GraphML, GEXF (Gephi), GML, Pajek, node-link
+JSON and CSV edge lists with a node table; round trips preserve the series, the
+edges and the labels.
+</p>
+<!-- l. 18 --><pre class="lstinputlisting" id="listing-13"><span class="label"><a id="x10-79004r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.datasets.logistic_map(200, random_state=0)</span> 
+</span><span class="label"><a id="x10-79005r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">G</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.hvg(y, labels=vg.spc_zones(y), label_names=vg.SPC_ZONES.names)</span> 
+</span><span class="label"><a id="x10-79006r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">nodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">edges = vg.io.to_frames(G)</span> 
+</span><span class="label"><a id="x10-79007r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">nodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">head</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">edges.head(3), sep=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">\</span></span><span style="color:#008662"><span class="ec-lmtt-9">n</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-79008r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= G.to_networkx(weights=(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">span</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">angle</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-79009r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tmp</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pathlib.Path(tempfile.mkdtemp())</span> 
+</span><span class="label"><a id="x10-79010r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ext</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">graphml</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">gexf</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">json</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">csv</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x10-79011r30"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">path = vg.io.write_graph(G, tmp / f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">logistic</span></span><span style="color:#008662"><span class="ec-lmtt-9">.{</span></span><span style="color:#008662"><span class="ec-lmtt-9">ext</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-79012r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">back = vg.io.read_graph(path)</span> 
+</span><span class="label"><a id="x10-79013r32"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ext</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">round</span></span><span style="color:#008662"> <span class="ec-lmtt-9">trip identical:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.array_equal(back.edges, G.edges)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">and</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.allclose(back.y, G.y))</span></span>
+   </pre>
+<h3 class="sectionHead" id="scikitlearn"><span class="titlemark">8.4   </span> <a id="x10-800008.4"></a>scikit-learn</h3>
+<!-- l. 22 --><p class="noindent"><span class="ec-lmtt-10x-x-109">visibgraph.ml.VisibilityFeatures </span>is a scikit-learn transformer [<a id="x10-80001"></a><a href="#X0-pedregosa_2011_sklearn">25</a>]: it maps
+every row of an array — a series or a window — to a vector of visibility features.
+Its parameters select the visibility criterion, the structural features (<span class="ec-lmtt-10x-x-109">"paper"</span>,
+<span class="ec-lmtt-10x-x-109">"all" </span>or a list), SPC labels with a baseline estimated per series or fixed, the
+label-aware blocks (counts, zone visibility, transitions) and the motif profile;
+<span class="ec-lmtt-10x-x-109">get_feature_names_out </span>returns the column names. Because it follows the
+estimator conventions, it can be placed in pipelines, tuned by grid search
+and evaluated by cross-validation without leakage. <span class="ec-lmtt-10x-x-109">WERuleClassifier</span>
+wraps the Western Electric rule engine as a classifier, the natural baseline
+for learned detectors (section <a href="05-labelled-visibility-graphs-and-statistical.html#the-classification-study-revisited">5.7</a>). An example of a pipeline is given in
+section <a href="09-applications.html#visibility-features-in-a-pipeline">9.3</a>.
+   
+</p>
+<h3 class="sectionHead" id="changepoint-libraries"><span class="titlemark">8.5   </span> <a id="x10-810008.5"></a>Change-point libraries</h3>
+<!-- l. 26 --><p class="noindent">The feature tables of <span class="ec-lmtt-10x-x-109">window_features </span>are ordinary numeric arrays, so any
+change-point library can segment them. <span class="ec-lmtt-10x-x-109">visibgraph </span>contains PELT and binary
+segmentation with the squared-error cost, enough for the analyses of this book; the
+<span class="ec-lmtt-10x-x-109">ruptures </span>package [<a id="x10-81001"></a><a href="#X0-truong_2020_review">58</a>, <a id="x10-81002"></a><a href="#X0-truong_ruptures">60</a>] adds further costs and search methods and accepts the
+same tables (<span class="ec-lmtt-10x-x-109">ruptures.Pelt(model="l2").fit(table).predict(pen=...)</span>).
+</p>
+<div class="box summarybox">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Interoperability</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">pandas</span>: Series input with time from the index; <span class="ec-lmtt-10x-x-109">series.vg</span>accessor; node
+   and edge tables.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Graphs</span>:  NetworkX,  igraph  and  ts2vg  in  both  directions;  GraphML,
+   GEXF, GML, Pajek, JSON, CSV.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Learning</span>: <span class="ec-lmtt-10x-x-109">VisibilityFeatures </span>transformer and <span class="ec-lmtt-10x-x-109">WERuleClassifier </span>in
+   scikit-learn pipelines.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Change points</span>: built-in PELT and binary segmentation; tables ready
+   for <span class="ec-lmtt-10x-x-109">ruptures</span>.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch8.html"></a> </p>
+<nav class='pager'><a class='prev' href='07-visualization.html'><small>Previous</small>Visualization</a><a class='next' href='09-applications.html'><small>Next</small>Applications</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x10-770008.1'>8.1 Data model</a></li><li><a href='#x10-780008.2'>8.2 pandas</a></li><li><a href='#x10-790008.3'>8.3 Graph libraries and files</a></li><li><a href='#x10-800008.4'>8.4 scikit-learn</a></li><li><a href='#x10-810008.5'>8.5 Change-point libraries</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Martin Ferenczi, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../visibgraph-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">visibgraph</a> (MIT) · <code>pip install visibgraph</code></footer>
+</body>
+</html>

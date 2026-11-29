@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.ar1
+=======================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: ar1
+
+.. include:: visibgraph.datasets.ar1.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

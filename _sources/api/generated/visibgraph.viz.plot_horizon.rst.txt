@@ -1,0 +1,12 @@
+﻿visibgraph.viz.plot\_horizon
+============================
+
+.. currentmodule:: visibgraph.viz
+
+.. autofunction:: plot_horizon
+
+.. include:: visibgraph.viz.plot_horizon.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

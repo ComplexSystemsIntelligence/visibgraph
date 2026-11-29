@@ -1,0 +1,138 @@
+
+
+.. _sphx_glr_auto_examples_06_visualization:
+
+Visualization
+-------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The most direct picture of a visibility graph draws the series and every line of sight: straight lines between the tops of the observations for natural visibility, horizontal lines at the height of the lower end point for horizontal visibility, lines from below for the bottom graph. Colour encodes the span of an edge (light = short, dark = long), so the long-range structure stands out from the dense band of short edges. style chooses bars, stems or a line, color_by colours the observations by degree or label, highlight emphasizes the lines of sight of chosen observations.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visualization/images/thumb/sphx_glr_plot_01_sight_lines_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visualization/plot_01_sight_lines`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Lines of sight</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An arc diagram places the observations on the time axis and draws every edge as an arc whose height grows with its span; the series above the axis lets peaks and their reach be matched. The visibility matrix puts a dot at (t_i,t_j) for every edge — the visibility analogue of a recurrence plot: blocks along the diagonal are stretches whose observations see each other, long lines are hubs, white crosses are barriers. Arcs can be coloured by span, by the slope of the line of sight, or by the labels of the end points.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visualization/images/thumb/sphx_glr_plot_02_arcs_and_matrices_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visualization/plot_02_arcs_and_matrices`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Arc diagrams and visibility matrices</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two new condensed views summarize the reach of every observation:">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visualization/images/thumb/sphx_glr_plot_03_horizons_and_barriers_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visualization/plot_03_horizons_and_barriers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Horizons and barriers</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Drawn as a network, a visibility graph loses the time axis but shows its topology: hubs, communities, the long-range links. Force-directed layouts (Kamada–Kawai, spring) cluster the stretches of the series that see each other; the circular layout keeps the time order around the circle; the time layout puts every node at (time, value), so that the series itself is the drawing. Colour by time, degree or label.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visualization/images/thumb/sphx_glr_plot_04_networks_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visualization/plot_04_networks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The graph as a network</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="viz.plot_dashboard collects six views of one series in one figure: the lines of sight, the arc diagram, the visibility matrix, the degree distribution with its fitted tail exponent and the i.i.d. reference, the motif profile against the exact i.i.d. profile, and the relation of value and horizon. The Canadian lynx trappings (1821–1934), a classic cyclic series, show a strongly non-random motif profile and a steep degree tail.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visualization/images/thumb/sphx_glr_plot_05_dashboard_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visualization/plot_05_dashboard`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A visibility dashboard</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="With plotly installed, visibgraph.interactive draws the series with its lines of sight as an interactive figure: zoom into a stretch, hover an observation to see its degree, label and horizons. write_html stores the figure as a self-contained page that can be shared or embedded. (In the book the figure is shown as a static picture.)">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_visualization/images/thumb/sphx_glr_plot_06_interactive_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_visualization/plot_06_interactive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Interactive figures</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/06_visualization/plot_01_sight_lines
+   /auto_examples/06_visualization/plot_02_arcs_and_matrices
+   /auto_examples/06_visualization/plot_03_horizons_and_barriers
+   /auto_examples/06_visualization/plot_04_networks
+   /auto_examples/06_visualization/plot_05_dashboard
+   /auto_examples/06_visualization/plot_06_interactive
+

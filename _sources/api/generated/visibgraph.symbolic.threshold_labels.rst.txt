@@ -1,0 +1,12 @@
+﻿visibgraph.symbolic.threshold\_labels
+=====================================
+
+.. currentmodule:: visibgraph.symbolic
+
+.. autofunction:: threshold_labels
+
+.. include:: visibgraph.symbolic.threshold_labels.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

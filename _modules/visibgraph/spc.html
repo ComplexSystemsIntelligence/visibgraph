@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>visibgraph.spc &#8212; visibgraph</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=b60d211e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/visibgraph/spc';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">visibgraph</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../migration.html">
+    From the published scripts
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/visibgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration.html">
+    From the published scripts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/visibgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">visibgraph.spc</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for visibgraph.spc</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Run rules of statistical process control and their link to visibility.</span>
+
+<span class="sd">The Western Electric (WE) rules flag non-random patterns on a Shewhart chart.</span>
+<span class="sd">Ferenczi, Kummer and Abonyi (2026) split each of the four WE rules into an</span>
+<span class="sd">upward and a downward variant (eight checks) and read them against the</span>
+<span class="sd">structure of SPC-labelled horizontal visibility graphs. This module provides</span>
+<span class="sd">the direction-aware WE rules, the eight Nelson (1984) rules, the per-series</span>
+<span class="sd">classification used in the paper's benchmark, and a result that ties the</span>
+<span class="sd">average run length (ARL) of a control limit to the spans of visibility edges</span>
+<span class="sd">(:func:`visibility_run_lengths`).</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">VisibilityGraph</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.symbolic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Baseline</span><span class="p">,</span> <span class="n">estimate_baseline</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"WE_RULES"</span><span class="p">,</span>
+    <span class="s2">"NELSON_RULES"</span><span class="p">,</span>
+    <span class="s2">"western_electric"</span><span class="p">,</span>
+    <span class="s2">"nelson_rules"</span><span class="p">,</span>
+    <span class="s2">"classify_we"</span><span class="p">,</span>
+    <span class="s2">"violation_mask"</span><span class="p">,</span>
+    <span class="s2">"run_lengths"</span><span class="p">,</span>
+    <span class="s2">"visibility_run_lengths"</span><span class="p">,</span>
+    <span class="s2">"arl_normal"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1">#: description of the four Western Electric rules (each with an up and a down variant)</span>
+<span class="n">WE_RULES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="mi">1</span><span class="p">:</span> <span class="s2">"one point beyond 3 sigma"</span><span class="p">,</span>
+    <span class="mi">2</span><span class="p">:</span> <span class="s2">"2 of 3 consecutive points beyond 2 sigma on the same side"</span><span class="p">,</span>
+    <span class="mi">3</span><span class="p">:</span> <span class="s2">"4 of 5 consecutive points beyond 1 sigma on the same side"</span><span class="p">,</span>
+    <span class="mi">4</span><span class="p">:</span> <span class="s2">"8 consecutive points on the same side of the centre line"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1">#: description of the eight Nelson rules</span>
+<span class="n">NELSON_RULES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="mi">1</span><span class="p">:</span> <span class="s2">"one point beyond 3 sigma"</span><span class="p">,</span>
+    <span class="mi">2</span><span class="p">:</span> <span class="s2">"9 points in a row on the same side of the centre line"</span><span class="p">,</span>
+    <span class="mi">3</span><span class="p">:</span> <span class="s2">"6 points in a row steadily increasing or decreasing"</span><span class="p">,</span>
+    <span class="mi">4</span><span class="p">:</span> <span class="s2">"14 points in a row alternating up and down"</span><span class="p">,</span>
+    <span class="mi">5</span><span class="p">:</span> <span class="s2">"2 of 3 points in a row beyond 2 sigma on the same side"</span><span class="p">,</span>
+    <span class="mi">6</span><span class="p">:</span> <span class="s2">"4 of 5 points in a row beyond 1 sigma on the same side"</span><span class="p">,</span>
+    <span class="mi">7</span><span class="p">:</span> <span class="s2">"15 points in a row within 1 sigma of the centre line"</span><span class="p">,</span>
+    <span class="mi">8</span><span class="p">:</span> <span class="s2">"8 points in a row beyond 1 sigma on either side"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_baseline</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">baseline</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Baseline</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">baseline</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">baseline</span>
+    <span class="k">if</span> <span class="n">mu</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">sigma</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Baseline</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">mu</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">sigma</span><span class="p">),</span> <span class="s2">"given"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">estimate_baseline</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_k_of_m</span><span class="p">(</span><span class="n">flag</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Start indices of windows of length m that contain at least k flagged points."""</span>
+    <span class="k">if</span> <span class="n">flag</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">(</span><span class="n">flag</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"valid"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">c</span> <span class="o">&gt;=</span> <span class="n">k</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_episodes</span><span class="p">(</span><span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">],</span> <span class="n">merge</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"rule"</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">({</span><span class="s2">"rule"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">})</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"rule"</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">])</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">merge</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">df</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">d</span><span class="p">),</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"rule"</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">s0</span><span class="p">,</span> <span class="n">e0</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">g</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="n">s0</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">s0</span><span class="p">,</span> <span class="n">e0</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span>
+            <span class="k">elif</span> <span class="n">s</span> <span class="o">&lt;=</span> <span class="n">e0</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">e0</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">e0</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"rule"</span><span class="p">:</span> <span class="n">r</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="n">s0</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="n">e0</span><span class="p">})</span>
+                <span class="n">s0</span><span class="p">,</span> <span class="n">e0</span> <span class="o">=</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"rule"</span><span class="p">:</span> <span class="n">r</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="n">s0</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">:</span> <span class="n">e0</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"rule"</span><span class="p">])</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="western_electric">
+<a class="viewcode-back" href="../../api/generated/visibgraph.spc.western_electric.html#visibgraph.spc.western_electric">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">western_electric</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">baseline</span><span class="p">:</span> <span class="n">Baseline</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                     <span class="n">rules</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">merge</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Direction-aware Western Electric rules.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    y : array_like</span>
+<span class="sd">        The monitored series.</span>
+<span class="sd">    baseline : Baseline, optional</span>
+<span class="sd">        Frozen Phase-I baseline; otherwise ``mu``/``sigma`` or the statistics of ``y``.</span>
+<span class="sd">    rules : iterable of int</span>
+<span class="sd">        Which of the rules 1–4 to check.</span>
+<span class="sd">    merge : bool</span>
+<span class="sd">        Merge overlapping triggering windows of the same rule and direction into</span>
+<span class="sd">        one episode.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        One row per violation (episode) with columns ``rule`` (1–4),</span>
+<span class="sd">        ``direction`` (``"up"``/``"down"``), ``start`` and ``end`` (inclusive</span>
+<span class="sd">        indices of the triggering window).</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    "Beyond :math:`k\\sigma`" is read inclusively, :math:`|y-\\mu|\\ge k\\sigma`</span>
+<span class="sd">    on the given side, consistent with the SPC zones of :func:`spc_zones`; rule</span>
+<span class="sd">    4 requires values strictly above (below) the centre line.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; western_electric([0, 0.2, 3.5, 0, -0.1], mu=0, sigma=1)</span>
+<span class="sd">       rule direction  start  end</span>
+<span class="sd">    0     1        up      2    2</span>
+<span class="sd">    """</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">_baseline</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">baseline</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">rules</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">sgn</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"up"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"down"</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)):</span>
+        <span class="n">zz</span> <span class="o">=</span> <span class="n">sgn</span> <span class="o">*</span> <span class="n">z</span>
+        <span class="k">if</span> <span class="mi">1</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">zz</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">)[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)})</span>
+        <span class="k">if</span> <span class="mi">2</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">zz</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)})</span>
+        <span class="k">if</span> <span class="mi">3</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">zz</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)})</span>
+        <span class="k">if</span> <span class="mi">4</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">zz</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">):</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">7</span><span class="p">)})</span>
+    <span class="k">return</span> <span class="n">_episodes</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">merge</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="nelson_rules">
+<a class="viewcode-back" href="../../api/generated/visibgraph.spc.nelson_rules.html#visibgraph.spc.nelson_rules">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">nelson_rules</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">baseline</span><span class="p">:</span> <span class="n">Baseline</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">rules</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">)),</span> <span class="n">merge</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The eight Nelson rules (same output as :func:`western_electric`).</span>
+
+<span class="sd">    Rules 3 (trend) carry the direction of the trend; rules 4, 7 and 8 have</span>
+<span class="sd">    direction ``"none"``.</span>
+
+<span class="sd">    References</span>
+<span class="sd">    ----------</span>
+<span class="sd">    Nelson, L. S. (1984). The Shewhart control chart — tests for special causes.</span>
+<span class="sd">    Journal of Quality Technology 16, 237–239.</span>
+<span class="sd">    """</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">_baseline</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">baseline</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">rules</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">sgn</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"up"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="s2">"down"</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">)):</span>
+        <span class="n">zz</span> <span class="o">=</span> <span class="n">sgn</span> <span class="o">*</span> <span class="n">z</span>
+        <span class="k">if</span> <span class="mi">1</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+            <span class="n">rows</span> <span class="o">+=</span> <span class="p">[{</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">zz</span> <span class="o">&gt;=</span> <span class="mi">3</span><span class="p">)[</span><span class="mi">0</span><span class="p">]]</span>
+        <span class="k">if</span> <span class="mi">2</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+            <span class="n">rows</span> <span class="o">+=</span> <span class="p">[{</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">8</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">zz</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="mi">5</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+            <span class="n">rows</span> <span class="o">+=</span> <span class="p">[{</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">zz</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="mi">6</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+            <span class="n">rows</span> <span class="o">+=</span> <span class="p">[{</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">4</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">zz</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+    <span class="n">dz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+    <span class="k">if</span> <span class="mi">3</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">+=</span> <span class="p">[{</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="s2">"up"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">dz</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+        <span class="n">rows</span> <span class="o">+=</span> <span class="p">[{</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="s2">"down"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">dz</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="mi">4</span> <span class="ow">in</span> <span class="n">rules</span> <span class="ow">and</span> <span class="n">dz</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;=</span> <span class="mi">13</span><span class="p">:</span>
+        <span class="n">alt</span> <span class="o">=</span> <span class="p">(</span><span class="n">dz</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">*</span> <span class="n">dz</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mi">0</span>
+        <span class="n">rows</span> <span class="o">+=</span> <span class="p">[{</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">13</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">alt</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="mi">7</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">+=</span> <span class="p">[{</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">14</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="mi">8</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+        <span class="n">rows</span> <span class="o">+=</span> <span class="p">[{</span><span class="s2">"rule"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="s2">"direction"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="s2">"end"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">7</span><span class="p">)}</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">_episodes</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">merge</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="classify_we">
+<a class="viewcode-back" href="../../api/generated/visibgraph.spc.classify_we.html#visibgraph.spc.classify_we">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">classify_we</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">baseline</span><span class="p">:</span> <span class="n">Baseline</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Class of a series under the WE rules with the priority 4 → 3 → 2 → 1 of the reference detector.</span>
+
+<span class="sd">    Returns ``(rule, direction)``, or ``(0, "none")`` if no rule fires. This is</span>
+<span class="sd">    the deterministic rule engine that the graph-based classifiers of</span>
+<span class="sd">    Ferenczi et al. (2026) are compared with (:mod:`visibgraph.ml`).</span>
+<span class="sd">    """</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">_baseline</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">baseline</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">rule</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">thr</span><span class="p">,</span> <span class="n">strict</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="kc">False</span><span class="p">)):</span>
+        <span class="c1"># the reference detector scans the windows left to right and tests up before down</span>
+        <span class="n">up</span> <span class="o">=</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="n">z</span> <span class="o">&gt;</span> <span class="n">thr</span> <span class="k">if</span> <span class="n">strict</span> <span class="k">else</span> <span class="n">z</span> <span class="o">&gt;=</span> <span class="n">thr</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+        <span class="n">dn</span> <span class="o">=</span> <span class="n">_k_of_m</span><span class="p">(</span><span class="o">-</span><span class="n">z</span> <span class="o">&gt;</span> <span class="n">thr</span> <span class="k">if</span> <span class="n">strict</span> <span class="k">else</span> <span class="o">-</span><span class="n">z</span> <span class="o">&gt;=</span> <span class="n">thr</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">up</span><span class="o">.</span><span class="n">size</span> <span class="ow">or</span> <span class="n">dn</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+            <span class="n">fu</span> <span class="o">=</span> <span class="n">up</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">if</span> <span class="n">up</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+            <span class="n">fd</span> <span class="o">=</span> <span class="n">dn</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="k">if</span> <span class="n">dn</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span>
+            <span class="k">return</span> <span class="n">rule</span><span class="p">,</span> <span class="p">(</span><span class="s2">"up"</span> <span class="k">if</span> <span class="n">fu</span> <span class="o">&lt;=</span> <span class="n">fd</span> <span class="k">else</span> <span class="s2">"down"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">size</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"up"</span>
+        <span class="k">if</span> <span class="n">z</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">3</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"down"</span>
+    <span class="k">return</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"none"</span></div>
+
+
+
+<div class="viewcode-block" id="violation_mask">
+<a class="viewcode-back" href="../../api/generated/visibgraph.spc.violation_mask.html#visibgraph.spc.violation_mask">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">violation_mask</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">baseline</span><span class="p">:</span> <span class="n">Baseline</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mu</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sigma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                   <span class="n">rules</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"we"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Boolean mask of the points that belong to at least one triggering window."""</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">_baseline</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">baseline</span><span class="p">,</span> <span class="n">mu</span><span class="p">,</span> <span class="n">sigma</span><span class="p">)</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">western_electric</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">if</span> <span class="n">rules</span> <span class="o">==</span> <span class="s2">"we"</span> <span class="k">else</span> <span class="n">nelson_rules</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"start"</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s2">"end"</span><span class="p">]):</span>
+        <span class="n">m</span><span class="p">[</span><span class="n">s</span> <span class="p">:</span> <span class="n">e</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">m</span></div>
+
+
+
+<div class="viewcode-block" id="run_lengths">
+<a class="viewcode-back" href="../../api/generated/visibgraph.spc.run_lengths.html#visibgraph.spc.run_lengths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run_lengths</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">side</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"up"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Times between consecutive exceedances of ``level`` (``y &gt;= level`` or ``y &lt;= level``)."""</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">y</span> <span class="o">&gt;=</span> <span class="n">level</span> <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"up"</span> <span class="k">else</span> <span class="n">y</span> <span class="o">&lt;=</span> <span class="n">level</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="visibility_run_lengths">
+<a class="viewcode-back" href="../../api/generated/visibgraph.spc.visibility_run_lengths.html#visibgraph.spc.visibility_run_lengths">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">visibility_run_lengths</span><span class="p">(</span><span class="n">G</span><span class="p">:</span> <span class="n">VisibilityGraph</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">side</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"up"</span><span class="p">,</span> <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"index"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Run lengths of a control limit read off the edges of a visibility graph.</span>
+
+<span class="sd">    Two consecutive exceedances of a level :math:`u` — observations</span>
+<span class="sd">    :math:`y_i\\ge u`, :math:`y_j\\ge u` with every observation between them below</span>
+<span class="sd">    :math:`u` — always see each other, horizontally and therefore also</span>
+<span class="sd">    naturally. The spans of these edges are the times between successive alarms</span>
+<span class="sd">    of the limit :math:`u`; their mean is the empirical average run length of the</span>
+<span class="sd">    limit. For ``side="down"`` pass a bottom visibility graph</span>
+<span class="sd">    (:func:`visibgraph.bottom_visibility_graph`).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray</span>
+<span class="sd">        Spans of the edges between consecutive exceedances, in time order.</span>
+<span class="sd">    """</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">y</span>
+    <span class="n">exc</span> <span class="o">=</span> <span class="p">(</span><span class="n">y</span> <span class="o">&gt;=</span> <span class="n">level</span><span class="p">)</span> <span class="k">if</span> <span class="n">side</span> <span class="o">==</span> <span class="s2">"up"</span> <span class="k">else</span> <span class="p">(</span><span class="n">y</span> <span class="o">&lt;=</span> <span class="n">level</span><span class="p">)</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">exc</span><span class="p">)</span>  <span class="c1"># exceedance counter</span>
+    <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">G</span><span class="o">.</span><span class="n">edges</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">sel</span> <span class="o">=</span> <span class="n">exc</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&amp;</span> <span class="n">exc</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">order</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">spans</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">spans</span><span class="p">(</span><span class="n">unit</span><span class="p">)[</span><span class="n">sel</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">spans</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">i</span><span class="p">[</span><span class="n">sel</span><span class="p">])]</span></div>
+
+
+
+<div class="viewcode-block" id="arl_normal">
+<a class="viewcode-back" href="../../api/generated/visibgraph.spc.arl_normal.html#visibgraph.spc.arl_normal">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">arl_normal</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">,</span> <span class="n">two_sided</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""In-control ARL of a :math:`k\\sigma` limit for independent normal data, :math:`1/p`.</span>
+
+<span class="sd">    &gt;&gt;&gt; round(arl_normal(3.0), 1)</span>
+<span class="sd">    370.4</span>
+<span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+
+    <span class="n">p</span> <span class="o">=</span> <span class="n">norm</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="k">if</span> <span class="n">two_sided</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">p</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Martin Ferenczi, Alex Kummer.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

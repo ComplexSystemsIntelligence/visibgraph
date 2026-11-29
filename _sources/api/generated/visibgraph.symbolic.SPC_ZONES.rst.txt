@@ -1,0 +1,6 @@
+﻿visibgraph.symbolic.SPC\_ZONES
+==============================
+
+.. currentmodule:: visibgraph.symbolic
+
+.. autodata:: SPC_ZONES

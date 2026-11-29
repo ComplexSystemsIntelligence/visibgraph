@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Example gallery &#8212; visibgraph</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b60d211e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=f2a433a1"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'auto_examples/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="First steps: building, checking and exporting visibility graphs" href="01_basics/index.html" />
+    <link rel="prev" title="Installation" href="../installation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">visibgraph</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../migration.html">
+    From the published scripts
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/visibgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#" aria-current="page">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../interoperability.html">
+    Interoperability
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration.html">
+    From the published scripts
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/visibgraph" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="01_basics/index.html">First steps: building, checking and exporting visibility graphs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="01_basics/plot_01_first_steps.html">First steps: natural and horizontal visibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_basics/plot_02_algorithms.html">Algorithms and their cost</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_basics/plot_03_exact_results.html">Exact results for uncorrelated and periodic series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_basics/plot_04_time_and_windows.html">Time stamps, pandas and windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="01_basics/plot_05_import_export.html">Import and export</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="02_family/index.html">The visibility graph family</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="02_family/plot_01_directed_weighted.html">Directed and weighted visibility graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_family/plot_02_penetrable.html">Limited penetrable visibility graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_family/plot_03_parametric.html">Parametric visibility graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_family/plot_04_difference_dual.html">Difference, bottom and dual-perspective graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_family/plot_05_multiplex.html">Multiplex visibility graphs of multivariate series</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_family/plot_06_image.html">Visibility graphs of images and spatial fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_family/plot_07_other_networks.html">Other routes from series to networks</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="03_measures/index.html">Measuring visibility graphs</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="03_measures/plot_01_chaos_vs_noise.html">Chaos, noise and correlation in the degree tail</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_measures/plot_02_hurst.html">The Hurst exponent from the natural visibility graph</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_measures/plot_03_irreversibility.html">Time irreversibility and surrogate tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_measures/plot_04_motifs.html">Sequential visibility-graph motifs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_measures/plot_05_features.html">Global and node features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_measures/plot_06_series_distance.html">Comparing series through their graphs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="04_spc/index.html">Labelled visibility graphs and statistical process control</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="04_spc/plot_01_labelled_hvg.html">SPC-labelled horizontal visibility graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_spc/plot_02_run_rules.html">Western Electric and Nelson rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_spc/plot_03_zone_ladders.html">Transition networks and zone ladders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_spc/plot_04_label_enrichment.html">What the graph adds to the labels: visibility enrichment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_spc/plot_05_run_lengths.html">Average run length from visibility spans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_spc/plot_06_benchmark.html">The six-sigma benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_spc/plot_07_reproduction.html">Reproducing and extending the classification study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_spc/plot_08_monitoring.html">Monitoring a stream with labelled visibility graphs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="05_segmentation/index.html">Segmentation and change detection</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="05_segmentation/plot_01_window_features.html">Window features and change points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_segmentation/plot_02_divergence.html">Divergence profile</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_segmentation/plot_03_modularity_dp.html">Optimal contiguous modularity segmentation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_segmentation/plot_04_comparison.html">Comparing the segmentation methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_segmentation/plot_05_scalogram.html">Visibility scalogram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="05_segmentation/plot_06_nile.html">The Nile: a classic change point</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="06_visualization/index.html">Visualization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="06_visualization/plot_01_sight_lines.html">Lines of sight</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_visualization/plot_02_arcs_and_matrices.html">Arc diagrams and visibility matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_visualization/plot_03_horizons_and_barriers.html">Horizons and barriers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_visualization/plot_04_networks.html">The graph as a network</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_visualization/plot_05_dashboard.html">A visibility dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06_visualization/plot_06_interactive.html">Interactive figures</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="07_applications/index.html">Applications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="07_applications/plot_01_bifurcation.html">Visibility along the route to chaos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_applications/plot_02_tennessee_eastman.html">Monitoring the Tennessee Eastman process</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07_applications/plot_03_sklearn_pipeline.html">Visibility features in a scikit-learn pipeline</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Example gallery</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="example-gallery">
+<h1>Example gallery<a class="headerlink" href="#example-gallery" title="Link to this heading">#</a></h1>
+<p>Every example generates or loads its own data, explains the method and what
+the picture shows, and ends with a short study of the main parameter. The
+first sections use small synthetic series with known structure (noise, chaotic
+maps, correlated processes, periodic signals); later sections turn to the
+six-sigma benchmark of Ferenczi, Kummer and Abonyi (2026), to classic real
+series (Nile flow, lynx trappings, sunspot numbers) and to the Tennessee
+Eastman process. The same scripts produce the figures of the book.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"></div><section id="first-steps-building-checking-and-exporting-visibility-graphs">
+<h2>First steps: building, checking and exporting visibility graphs<a class="headerlink" href="#first-steps-building-checking-and-exporting-visibility-graphs" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A visibility graph has one node per observation. In the natural visibility graph (NVG) two observations are linked if the straight line between their tops passes above every observation in between; in the horizontal visibility graph (HVG) the line must be horizontal, so every intermediate observation must be lower than both. The HVG is a subgraph of the NVG. Both graphs always contain the path of consecutive observations, so they are connected."><img alt="" src="../_images/sphx_glr_plot_01_first_steps_thumb.png" />
+<p><a class="reference internal" href="01_basics/plot_01_first_steps.html"><span class="doc">First steps: natural and horizontal visibility</span></a></p>
+  <div class="sphx-glr-thumbnail-title">First steps: natural and horizontal visibility</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The natural visibility graph is computed by divide and conquer (Lan et al., 2015): the maximum of a segment blocks every line of sight across it, so after the visible neighbours of the maximum have been found the two halves are independent. The average cost is O(N\log N), the worst case (a monotone series) O(N^2). A vectorized scan from every node and the brute-force check of the definition are available for comparison. The horizontal visibility graph needs a single pass with a stack, O(N)."><img alt="" src="../_images/sphx_glr_plot_02_algorithms_thumb.png" />
+<p><a class="reference internal" href="01_basics/plot_02_algorithms.html"><span class="doc">Algorithms and their cost</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Algorithms and their cost</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The horizontal visibility graph of a series of independent, identically distributed continuous values has the degree distribution"><img alt="" src="../_images/sphx_glr_plot_03_exact_results_thumb.png" />
+<p><a class="reference internal" href="01_basics/plot_03_exact_results.html"><span class="doc">Exact results for uncorrelated and periodic series</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Exact results for uncorrelated and periodic series</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Real series are often sampled irregularly. The natural visibility criterion uses the time stamps: the line of sight between two observations depends on their temporal distance. The builders accept a t argument or a pandas.Series with a numeric or datetime index; the pandas accessor series.vg builds graphs directly."><img alt="" src="../_images/sphx_glr_plot_04_time_and_windows_thumb.png" />
+<p><a class="reference internal" href="01_basics/plot_04_time_and_windows.html"><span class="doc">Time stamps, pandas and windows</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Time stamps, pandas and windows</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A VisibilityGraph converts to NetworkX and igraph graphs, to pandas tables and to the usual graph file formats (GraphML for yEd and Cytoscape, GEXF for Gephi, GML, Pajek, node-link JSON, CSV edge lists); graphs built with the ts2vg package are converted back. Node and edge attributes are plain numbers and strings, so nothing is lost on the way."><img alt="" src="../_images/sphx_glr_plot_05_import_export_thumb.png" />
+<p><a class="reference internal" href="01_basics/plot_05_import_export.html"><span class="doc">Import and export</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Import and export</div>
+</div></div></section>
+<section id="the-visibility-graph-family">
+<h2>The visibility graph family<a class="headerlink" href="#the-visibility-graph-family" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Reading the edges in the direction of time splits the degree of an observation into links to the past (in-degree) and to the future (out-degree). For a time-reversible process the two distributions coincide; their divergence measures irreversibility (Lacasa et al., 2012). Edge weights add geometry: the span t_j-t_i (how long two observations see each other, the edge weight of Ferenczi, Kummer and Abonyi, 2026), the angle of the line of sight, its Euclidean length, the absolute difference of the values."><img alt="" src="../_images/sphx_glr_plot_01_directed_weighted_thumb.png" />
+<p><a class="reference internal" href="02_family/plot_01_directed_weighted.html"><span class="doc">Directed and weighted visibility graphs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Directed and weighted visibility graphs</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The limited penetrable variants tolerate up to \rho blocking observations between two nodes. They link observations over longer horizons and are less sensitive to isolated spikes. For uncorrelated series the horizontal version has the exponential degree distribution P(k)=\frac{1}{2\rho+3}(\frac{2\rho+2}{2\rho+3})^{k-2\rho-2}, k\ge2\rho+2, and the mean degree 4(\rho+1) (Wang et al., 2018)."><img alt="" src="../_images/sphx_glr_plot_02_penetrable_thumb.png" />
+<p><a class="reference internal" href="02_family/plot_02_penetrable.html"><span class="doc">Limited penetrable visibility graphs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Limited penetrable visibility graphs</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The parametric natural visibility graph PNVG(\alpha) of Bezsudnov and Snarskii (2014) keeps only those natural visibility edges whose view angle — the angle between the line of sight, oriented in the direction of time, and the downward vertical — is smaller than \alpha. At \alpha=\pi all edges survive, at \alpha=\pi/2 only the descending lines of sight. The graph falls apart into components as \alpha decreases; how fast depends on the dynamics."><img alt="" src="../_images/sphx_glr_plot_03_parametric_thumb.png" />
+<p><a class="reference internal" href="02_family/plot_03_parametric.html"><span class="doc">Parametric visibility graphs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Parametric visibility graphs</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Three derived graphs refine what a visibility graph sees:"><img alt="" src="../_images/sphx_glr_plot_04_difference_dual_thumb.png" />
+<p><a class="reference internal" href="02_family/plot_04_difference_dual.html"><span class="doc">Difference, bottom and dual-perspective graphs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Difference, bottom and dual-perspective graphs</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="An M-variate series maps to an M-layer multiplex network on the common time axis (Lacasa, Nicosia and Latora, 2015): layer \alpha is the visibility graph of component \alpha. The average edge overlap \omega is the expected fraction of layers that contain an edge present in any layer; the interlayer mutual information of the degree sequences measures how strongly two components co-structure. Both grow with the coupling of the components."><img alt="" src="../_images/sphx_glr_plot_05_multiplex_thumb.png" />
+<p><a class="reference internal" href="02_family/plot_05_multiplex.html"><span class="doc">Multiplex visibility graphs of multivariate series</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Multiplex visibility graphs of multivariate series</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A two-dimensional field maps to a graph on its pixels: two pixels on the same row or column (and optionally diagonal) are linked if they see each other along that line (Lacasa and Iacovacci, 2017). Every line is an ordinary series, so an uncorrelated field has mean degree close to 8 with rows and columns (\mathrm{IHVG}_4) and 16 with diagonals (\mathrm{IHVG}_8). Smooth fields have fewer long lines of sight; edges and textures show up in the degree image."><img alt="" src="../_images/sphx_glr_plot_06_image_thumb.png" />
+<p><a class="reference internal" href="02_family/plot_06_image.html"><span class="doc">Visibility graphs of images and spatial fields</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Visibility graphs of images and spatial fields</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Visibility graphs are one of several ways to turn a series into a network. Three other widely used constructions make useful comparisons:"><img alt="" src="../_images/sphx_glr_plot_07_other_networks_thumb.png" />
+<p><a class="reference internal" href="02_family/plot_07_other_networks.html"><span class="doc">Other routes from series to networks</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Other routes from series to networks</div>
+</div></div></section>
+<section id="measuring-visibility-graphs">
+<h2>Measuring visibility graphs<a class="headerlink" href="#measuring-visibility-graphs" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The degree distribution of a horizontal visibility graph has an exponential tail P(k)\propto e^{-\lambda k}. Uncorrelated noise gives \lambda=\ln(3/2)\approx0.405; correlated stochastic processes give larger values (their peaks see less far), low-dimensional chaos gives smaller ones (Luque et al., 2009; Lacasa and Toral, 2010). The tail must be fitted above the smallest degrees: because the mean degree of the HVG of every aperiodic series tends to 4, a geometric fit from k=2 returns \ln(3/2) for any dynamics. The parameter study shows this pitfall."><img alt="" src="../_images/sphx_glr_plot_01_chaos_vs_noise_thumb.png" />
+<p><a class="reference internal" href="03_measures/plot_01_chaos_vs_noise.html"><span class="doc">Chaos, noise and correlation in the degree tail</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Chaos, noise and correlation in the degree tail</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Fractional Brownian motion with Hurst exponent H maps to a scale-free natural visibility graph, P(k)\propto k^{-\gamma}, and Lacasa et al. (2009) found the linear relation \gamma=3-2H (for fractional Gaussian noise \gamma=5-2H). The calibration plot checks how well the relation inverts on series of 10^4 points with a tail fitted from k=10: the estimate orders the series correctly but carries a bias, in particular for anti-persistent motion, so it is best used comparatively."><img alt="" src="../_images/sphx_glr_plot_02_hurst_thumb.png" />
+<p><a class="reference internal" href="03_measures/plot_02_hurst.html"><span class="doc">The Hurst exponent from the natural visibility graph</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The Hurst exponent from the natural visibility graph</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A stationary process is time-reversible if its statistics do not change when time runs backwards. Linear Gaussian processes are reversible; dissipative chaos is not. The Kullback–Leibler divergence between the out-degree (future links) and in-degree (past links) distributions of the directed HVG estimates the degree of irreversibility (Lacasa et al., 2012). Whether a value is significant is decided against surrogates: shuffled series (no structure at all) or IAAFT surrogates (same values and spectrum, reversible by construction)."><img alt="" src="../_images/sphx_glr_plot_03_irreversibility_thumb.png" />
+<p><a class="reference internal" href="03_measures/plot_03_irreversibility.html"><span class="doc">Time irreversibility and surrogate tests</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Time irreversibility and surrogate tests</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Every run of n consecutive observations induces a small subgraph that always contains the path of consecutive nodes; the motif is the set of the remaining edges. Its frequency profile along the series (Iacovacci and Lacasa, 2016) is a compact fingerprint. For the HVG the motif probabilities of an uncorrelated series follow from counting orderings: with n=4 there are five admissible motifs with probabilities 1/3,1/4,1/4,1/12,1/12 (the motif with both edges {0,2} and {1,3} is forbidden in any HVG)."><img alt="" src="../_images/sphx_glr_plot_04_motifs_thumb.png" />
+<p><a class="reference internal" href="03_measures/plot_04_motifs.html"><span class="doc">Sequential visibility-graph motifs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Sequential visibility-graph motifs</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Ferenczi, Kummer and Abonyi (2026) describe a visibility graph by eight structural measures: density, average degree, diameter, the number of communities and the modularity of the best partition, average clustering, transitivity and degree assortativity. vg.graph_features(G, &quot;all&quot;) adds further measures (degree spread and entropy, tail exponent, spans, path length, articulation points, irreversibility, horizons, algebraic connectivity). vg.node_features returns a table with one row per observation."><img alt="" src="../_images/sphx_glr_plot_05_features_thumb.png" />
+<p><a class="reference internal" href="03_measures/plot_05_features.html"><span class="doc">Global and node features</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Global and node features</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Two series can be compared through their visibility graphs, independently of their length, level and scale: by the Jensen–Shannon divergence of their degree distributions, of their motif profiles, or both. The distance matrix of the six classic control chart patterns (normal, cyclic, trends, shifts) shows which patterns a graph distinguishes; a multidimensional scaling map places the series in the plane."><img alt="" src="../_images/sphx_glr_plot_06_series_distance_thumb.png" />
+<p><a class="reference internal" href="03_measures/plot_06_series_distance.html"><span class="doc">Comparing series through their graphs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Comparing series through their graphs</div>
+</div></div></section>
+<section id="labelled-visibility-graphs-and-statistical-process-control">
+<h2>Labelled visibility graphs and statistical process control<a class="headerlink" href="#labelled-visibility-graphs-and-statistical-process-control" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Ferenczi, Kummer and Abonyi (2026) label every node of a horizontal visibility graph with the zone of a Shewhart control chart: C (within 1\sigma of the centre line), B (1–2\sigma), A (2–3\sigma) and beyond the limits, on either side of the centre line — eight zones coded LCL, A\ -, ..., A\ +, UCL. The Phase-I baseline (\mu,\sigma) is estimated once and frozen. The labelled graph can then be read against the run rules of statistical process control."><img alt="" src="../_images/sphx_glr_plot_01_labelled_hvg_thumb.png" />
+<p><a class="reference internal" href="04_spc/plot_01_labelled_hvg.html"><span class="doc">SPC-labelled horizontal visibility graphs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">SPC-labelled horizontal visibility graphs</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The Western Electric rules flag four kinds of non-random patterns on a Shewhart chart: (1) a point beyond 3\sigma; (2) two of three consecutive points beyond 2\sigma on the same side; (3) four of five beyond 1\sigma on the same side; (4) eight consecutive points on the same side of the centre line. Ferenczi et al. (2026) split each into an upward and a downward check. Nelson (1984) extended the set to eight rules (trends, alternation, stratification, mixtures)."><img alt="" src="../_images/sphx_glr_plot_02_run_rules_thumb.png" />
+<p><a class="reference internal" href="04_spc/plot_02_run_rules.html"><span class="doc">Western Electric and Nelson rules</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Western Electric and Nelson rules</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Two aggregate networks summarize a labelled series on the level of the zones (Ferenczi et al., 2026): the state transition network links the zones of consecutive observations (self-loops are persistence), the zone-aggregated visibility graph sums the visibility edges between zones. The zone ladder draws both in one frame: zones stacked from LCL to UCL, transitions on the left, visibility on the right. Each rule leaves its own trace: rule 4 a heavy self-loop on one side, rule 1 an isolated limit zone with long lines of sight, rule 2 self-visibility in zone A."><img alt="" src="../_images/sphx_glr_plot_03_zone_ladders_thumb.png" />
+<p><a class="reference internal" href="04_spc/plot_03_zone_ladders.html"><span class="doc">Transition networks and zone ladders</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Transition networks and zone ladders</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Labels and graph are functions of the same values, so part of their agreement is built in: frequent zones are linked often simply because they are frequent. visibgraph.label_enrichment removes this part. It compares the number of edges between two zones with its exact expectation under random relabelling of the nodes (labels permuted, graph fixed), E\,2n_an_b/(N(N-1)), and reports the \log_2 ratio. What remains is structure that the zone frequencies alone do not explain."><img alt="" src="../_images/sphx_glr_plot_04_label_enrichment_thumb.png" />
+<p><a class="reference internal" href="04_spc/plot_04_label_enrichment.html"><span class="doc">What the graph adds to the labels: visibility enrichment</span></a></p>
+  <div class="sphx-glr-thumbnail-title">What the graph adds to the labels: visibility enrichment</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The paper interprets the mean span of the visibility edges between labelled states as an estimate of the average run length (ARL). The following proposition makes this precise. Let u be a control limit. Two consecutive exceedances y_i\ge u, y_j\ge u — every observation between them below u — always see each other horizontally, because all intermediate values are below \min(y_i,y_j). The spans of these edges are therefore exactly the times between successive alarms of the limit, and their mean is the empirical ARL. For an in-control normal process the one-sided ARL of the 3\sigma limit is 1/(1-\Phi(3))\approx740.8."><img alt="" src="../_images/sphx_glr_plot_05_run_lengths_thumb.png" />
+<p><a class="reference internal" href="04_spc/plot_05_run_lengths.html"><span class="doc">Average run length from visibility spans</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Average run length from visibility spans</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The benchmark of Ferenczi, Kummer and Abonyi (2026) consists of 5000 series of 100 standard normal values. Every series has its Phase-I statistics frozen and either no injection (control) or exactly one injected Western Electric violation of rule 1–4, upward or downward, 1000 series per rule. Values of rules 2–4 are kept below 3\sigma so that they do not also trigger rule 1. visibgraph.datasets.load_six_sigma_benchmark regenerates the published file value for value."><img alt="" src="../_images/sphx_glr_plot_06_benchmark_thumb.png" />
+<p><a class="reference internal" href="04_spc/plot_06_benchmark.html"><span class="doc">The six-sigma benchmark</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The six-sigma benchmark</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Ferenczi, Kummer and Abonyi (2026) train a decision tree on the structural measures of SPC-labelled HVGs and the zone counts, and report an overall accuracy of about 85 % on their benchmark, with rule 1 the easiest class and rules 2–3 and 3–4 the main confusions. The split ratio, the tree depth and the exact window protocol are not reported. This example evaluates two protocols on the regenerated benchmark, five classes (rules 0–4, both directions pooled), 70/30 stratified splits repeated with five seeds:"><img alt="" src="../_images/sphx_glr_plot_07_reproduction_thumb.png" />
+<p><a class="reference internal" href="04_spc/plot_07_reproduction.html"><span class="doc">Reproducing and extending the classification study</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Reproducing and extending the classification study</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A classifier trained on labelled windows can watch a stream. Here a random forest learns the label-aware features (zone counts, zone-aggregated visibility, transitions) of 10-point event windows of the benchmark, and then scans a new in-control stream of 2000 points into which eight violations were injected with the benchmark&#x27;s own injector. Each window uses only the current and the nine preceding points, so the monitor is causal; the HVG of the stream is built once and every window graph is cut out of it. The probability of &quot;any rule&quot; is compared with the alarms of the WE rule engine on the same windows."><img alt="" src="../_images/sphx_glr_plot_08_monitoring_thumb.png" />
+<p><a class="reference internal" href="04_spc/plot_08_monitoring.html"><span class="doc">Monitoring a stream with labelled visibility graphs</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Monitoring a stream with labelled visibility graphs</div>
+</div></div></section>
+<section id="segmentation-and-change-detection">
+<h2>Segmentation and change detection<a class="headerlink" href="#segmentation-and-change-detection" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The sliding-window pipeline of Ferenczi, Kummer and Abonyi (2026) turns a series into a multivariate feature series: one visibility graph per window, one row of structural measures per graph. Any change-point method can then segment the feature series; here PELT (Killick et al., 2012) with a squared error cost. The test series switches between four regimes — noise, AR(1), chaos, a noisy cycle — each standardized to zero mean and unit variance, so that the regimes differ in temporal organization only: a detector of level or variance changes would see nothing."><img alt="" src="../_images/sphx_glr_plot_01_window_features_thumb.png" />
+<p><a class="reference internal" href="05_segmentation/plot_01_window_features.html"><span class="doc">Window features and change points</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Window features and change points</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="For every time point the graphs of the windows just before and just after it are compared through their degree distributions with the Jensen–Shannon divergence. Under one regime the two windows are exchangeable and the divergence stays at a low noise level; at a change of dynamics it peaks. Because the horizontal visibility graph depends only on the order of the values, its profile ignores pure changes of level or scale and reacts to changes of temporal structure. The natural visibility graph sees level shifts as well."><img alt="" src="../_images/sphx_glr_plot_02_divergence_thumb.png" />
+<p><a class="reference internal" href="05_segmentation/plot_02_divergence.html"><span class="doc">Divergence profile</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Divergence profile</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Communities of a visibility graph tend to be stretches of time, which earlier studies exploited with heuristic community detection (Louvain, particle swarm optimization) followed by repair of non-contiguous communities. Restricting the communities to runs of consecutive nodes makes the problem exactly solvable. Modularity is a sum over communities, so the best segmentation into K contiguous blocks obeys a Bellman recursion; with the internal edge counts of all blocks ending at b updated incrementally, the whole table for K=1..K_{\max} costs O(K_{\max}N^2) and returns the certified optimum for every K."><img alt="" src="../_images/sphx_glr_plot_03_modularity_dp_thumb.png" />
+<p><a class="reference internal" href="05_segmentation/plot_03_modularity_dp.html"><span class="doc">Optimal contiguous modularity segmentation</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Optimal contiguous modularity segmentation</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Twenty random series of four standardized regimes (drawn from noise, AR(1), anti-correlated AR(1), logistic and Hénon maps, a noisy cycle, fractional noise; 200–400 points each) are segmented by four methods:"><img alt="" src="../_images/sphx_glr_plot_04_comparison_thumb.png" />
+<p><a class="reference internal" href="05_segmentation/plot_04_comparison.html"><span class="doc">Comparing the segmentation methods</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Comparing the segmentation methods</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="A window statistic computed for every window width and every position gives a two-dimensional picture of the series, the visibility analogue of a wavelet scalogram. With the HVG tail exponent \lambda minus its i.i.d. value \ln(3/2), blue marks correlated (persistent) and vermilion chaotic or anti-persistent stretches, at the scale on which the behaviour is visible. Change points appear as vertical edges whose sharpness grows with the width."><img alt="" src="../_images/sphx_glr_plot_05_scalogram_thumb.png" />
+<p><a class="reference internal" href="05_segmentation/plot_05_scalogram.html"><span class="doc">Visibility scalogram</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Visibility scalogram</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The annual flow of the Nile at Aswan from 1871 to 1970 drops around 1898; the series is the standard example of a change in level (Cobb, 1978). The natural visibility graph sees the level change: the high years before the change see each other across the low years after it far less often. With the span null model the contiguous modularity segmentation cuts the series in 1895, three years before the commonly cited change; the configuration null model prefers a balanced cut in 1917, an example of its bias."><img alt="" src="../_images/sphx_glr_plot_06_nile_thumb.png" />
+<p><a class="reference internal" href="05_segmentation/plot_06_nile.html"><span class="doc">The Nile: a classic change point</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The Nile: a classic change point</div>
+</div></div></section>
+<section id="visualization">
+<h2>Visualization<a class="headerlink" href="#visualization" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The most direct picture of a visibility graph draws the series and every line of sight: straight lines between the tops of the observations for natural visibility, horizontal lines at the height of the lower end point for horizontal visibility, lines from below for the bottom graph. Colour encodes the span of an edge (light = short, dark = long), so the long-range structure stands out from the dense band of short edges. style chooses bars, stems or a line, color_by colours the observations by degree or label, highlight emphasizes the lines of sight of chosen observations."><img alt="" src="../_images/sphx_glr_plot_01_sight_lines_thumb.png" />
+<p><a class="reference internal" href="06_visualization/plot_01_sight_lines.html"><span class="doc">Lines of sight</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Lines of sight</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="An arc diagram places the observations on the time axis and draws every edge as an arc whose height grows with its span; the series above the axis lets peaks and their reach be matched. The visibility matrix puts a dot at (t_i,t_j) for every edge — the visibility analogue of a recurrence plot: blocks along the diagonal are stretches whose observations see each other, long lines are hubs, white crosses are barriers. Arcs can be coloured by span, by the slope of the line of sight, or by the labels of the end points."><img alt="" src="../_images/sphx_glr_plot_02_arcs_and_matrices_thumb.png" />
+<p><a class="reference internal" href="06_visualization/plot_02_arcs_and_matrices.html"><span class="doc">Arc diagrams and visibility matrices</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Arc diagrams and visibility matrices</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Two new condensed views summarize the reach of every observation:"><img alt="" src="../_images/sphx_glr_plot_03_horizons_and_barriers_thumb.png" />
+<p><a class="reference internal" href="06_visualization/plot_03_horizons_and_barriers.html"><span class="doc">Horizons and barriers</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Horizons and barriers</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Drawn as a network, a visibility graph loses the time axis but shows its topology: hubs, communities, the long-range links. Force-directed layouts (Kamada–Kawai, spring) cluster the stretches of the series that see each other; the circular layout keeps the time order around the circle; the time layout puts every node at (time, value), so that the series itself is the drawing. Colour by time, degree or label."><img alt="" src="../_images/sphx_glr_plot_04_networks_thumb.png" />
+<p><a class="reference internal" href="06_visualization/plot_04_networks.html"><span class="doc">The graph as a network</span></a></p>
+  <div class="sphx-glr-thumbnail-title">The graph as a network</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="viz.plot_dashboard collects six views of one series in one figure: the lines of sight, the arc diagram, the visibility matrix, the degree distribution with its fitted tail exponent and the i.i.d. reference, the motif profile against the exact i.i.d. profile, and the relation of value and horizon. The Canadian lynx trappings (1821–1934), a classic cyclic series, show a strongly non-random motif profile and a steep degree tail."><img alt="" src="../_images/sphx_glr_plot_05_dashboard_thumb.png" />
+<p><a class="reference internal" href="06_visualization/plot_05_dashboard.html"><span class="doc">A visibility dashboard</span></a></p>
+  <div class="sphx-glr-thumbnail-title">A visibility dashboard</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="With plotly installed, visibgraph.interactive draws the series with its lines of sight as an interactive figure: zoom into a stretch, hover an observation to see its degree, label and horizons. write_html stores the figure as a self-contained page that can be shared or embedded. (In the book the figure is shown as a static picture.)"><img alt="" src="../_images/sphx_glr_plot_06_interactive_thumb.png" />
+<p><a class="reference internal" href="06_visualization/plot_06_interactive.html"><span class="doc">Interactive figures</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Interactive figures</div>
+</div></div></section>
+<section id="applications">
+<h2>Applications<a class="headerlink" href="#applications" title="Link to this heading">#</a></h2>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="The logistic map x_{t+1}=rx_t(1-x_t) passes through period doubling to chaos as r grows, with periodic windows inside the chaotic band. The mean degree of the horizontal visibility graph follows the period through \bar k=4(1-1/(2T)) and approaches 4 in the chaotic region; the tail exponent \lambda stays below the i.i.d. value \ln(3/2) for chaos. The picture recovers the bifurcation structure from the graphs alone (compare the &quot;Feigenbaum graphs&quot; of Luque et al., 2011)."><img alt="" src="../_images/sphx_glr_plot_01_bifurcation_thumb.png" />
+<p><a class="reference internal" href="07_applications/plot_01_bifurcation.html"><span class="doc">Visibility along the route to chaos</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Visibility along the route to chaos</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="The Tennessee Eastman process (Downs and Vogel, 1993) is a standard benchmark of industrial process monitoring: 52 variables sampled every three minutes, a fault introduced after eight hours (sample 160) in each test run. This example monitors a run with fault 1 (a step in the A/C feed ratio) with SPC-labelled visibility graphs:"><img alt="" src="../_images/sphx_glr_plot_02_tennessee_eastman_thumb.png" />
+<p><a class="reference internal" href="07_applications/plot_02_tennessee_eastman.html"><span class="doc">Monitoring the Tennessee Eastman process</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Monitoring the Tennessee Eastman process</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="visibgraph.ml.VisibilityFeatures is a scikit-learn transformer: it maps each row of an array (a series) to visibility-graph features and SPC label counts, so graph features can be scaled, selected, combined with other features and cross-validated like any other. Here it classifies the six control chart patterns (normal, cyclic, up and down trends, up and down shifts). The parameter study makes the central point of the six-sigma approach visible: the structure of the graph alone hardly separates trends and shifts — they change the level, not the order of the values — but SPC labels computed with the frozen Phase-I baseline (here the known in-control mean 30 and standard deviation 2) make the task almost trivial, and the label-aware visibility and transition counts add the last bit."><img alt="" src="../_images/sphx_glr_plot_03_sklearn_pipeline_thumb.png" />
+<p><a class="reference internal" href="07_applications/plot_03_sklearn_pipeline.html"><span class="doc">Visibility features in a scikit-learn pipeline</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Visibility features in a scikit-learn pipeline</div>
+</div></div><div class="toctree-wrapper compound">
+</div>
+<div class="sphx-glr-footer sphx-glr-footer-gallery docutils container">
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/07fcc19ba03226cd3d83d4e40ec44385/auto_examples_python.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">all</span> <span class="pre">examples</span> <span class="pre">in</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">auto_examples_python.zip</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../_downloads/6f1e7a639e0699d6164445b55e6c116d/auto_examples_jupyter.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">all</span> <span class="pre">examples</span> <span class="pre">in</span> <span class="pre">Jupyter</span> <span class="pre">notebooks:</span> <span class="pre">auto_examples_jupyter.zip</span></code></a></p>
+</div>
+</div>
+<p class="sphx-glr-signature"><a class="reference external" href="https://sphinx-gallery.github.io">Gallery generated by Sphinx-Gallery</a></p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../installation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Installation</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="01_basics/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">First steps: building, checking and exporting visibility graphs</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#first-steps-building-checking-and-exporting-visibility-graphs">First steps: building, checking and exporting visibility graphs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-visibility-graph-family">The visibility graph family</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#measuring-visibility-graphs">Measuring visibility graphs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#labelled-visibility-graphs-and-statistical-process-control">Labelled visibility graphs and statistical process control</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#segmentation-and-change-detection">Segmentation and change detection</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualization">Visualization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#applications">Applications</a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/auto_examples/index.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Martin Ferenczi, Alex Kummer.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+﻿visibgraph.construct.hvg\_edges
+===============================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: hvg_edges
+
+.. include:: visibgraph.construct.hvg_edges.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

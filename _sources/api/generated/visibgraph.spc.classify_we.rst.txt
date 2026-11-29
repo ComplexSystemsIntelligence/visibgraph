@@ -1,0 +1,12 @@
+﻿visibgraph.spc.classify\_we
+===========================
+
+.. currentmodule:: visibgraph.spc
+
+.. autofunction:: classify_we
+
+.. include:: visibgraph.spc.classify_we.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.labelled.label\_features
+===================================
+
+.. currentmodule:: visibgraph.labelled
+
+.. autofunction:: label_features
+
+.. include:: visibgraph.labelled.label_features.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

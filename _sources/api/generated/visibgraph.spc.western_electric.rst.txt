@@ -1,0 +1,12 @@
+﻿visibgraph.spc.western\_electric
+================================
+
+.. currentmodule:: visibgraph.spc
+
+.. autofunction:: western_electric
+
+.. include:: visibgraph.spc.western_electric.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

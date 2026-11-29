@@ -1,0 +1,6 @@
+﻿visibgraph.viz.OKABE\_ITO
+=========================
+
+.. currentmodule:: visibgraph.viz
+
+.. autodata:: OKABE_ITO

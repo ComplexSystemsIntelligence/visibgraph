@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.inject\_we\_violation
+=========================================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: inject_we_violation
+
+.. include:: visibgraph.datasets.inject_we_violation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

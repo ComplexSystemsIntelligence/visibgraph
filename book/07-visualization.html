@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 Visualization · Visibility Graphs of Time Series in Python</title>
+<meta name="description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<meta name="author" content="János Abonyi, Martin Ferenczi, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/visibgraph/book/07-visualization.html" />
+<meta property="og:title" content="7 Visualization · Visibility Graphs of Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/visibgraph/book/07-visualization.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/visibgraph/book/cover.png" />
+<meta property="og:description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Visibility Graphs of Time Series in Python</b><small>The visibgraph toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../visibgraph-book.pdf'>PDF</a><a href='../visibgraph-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-the-visibility-graph-family.html'><span class='num'>3</span>The visibility graph family</a></li><li><a href='04-measuring-visibility-graphs.html'><span class='num'>4</span>Measuring visibility graphs</a></li><li><a href='05-labelled-visibility-graphs-and-statistical.html'><span class='num'>5</span>Labelled visibility graphs and statistical process control</a></li><li><a href='06-segmentation-and-change-detection.html'><span class='num'>6</span>Segmentation and change detection</a></li><li class='current'><a href='07-visualization.html'><span class='num'>7</span>Visualization</a></li><li><a href='08-interoperability.html'><span class='num'>8</span>Interoperability</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-from-the-published-scripts-to.html'><span class='num'>B</span>From the published scripts to visibgraph</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="visualization"><span class="titlemark">Chapter 7</span><br/> <a id="x9-670007"></a>Visualization</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   A visibility graph is a picture before it is a set of numbers, and good pictures
+make its findings convincing to others. This chapter states the design principles
+of the visualization module and walks through its views: the series with its lines
+of sight, arc diagrams and visibility matrices, two new condensed views (horizon
+charts and barrier profiles), control charts with SPC zones, zone ladders and
+label matrices, network drawings, distributions and profiles, window and
+segmentation views, multiplex and image views, the dashboard and interactive
+figures.
+</p>
+</div>
+<h3 class="sectionHead" id="design-principles"><span class="titlemark">7.1   </span> <a id="x9-680007.1"></a>Design principles</h3>
+<!-- l. 8 --><p class="noindent">Four principles guide the views of <span class="ec-lmtt-10x-x-109">visibgraph.viz</span>.
+     </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">Keep the time axis. </span>A visibility graph has one node per observation;
+     most views draw the nodes at their time stamps, so that every feature
+     of the graph can be traced back to the series. Network layouts that
+     discard time are offered, but as one view among several.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">Encode the span. </span>The length of a line of sight is its most informative
+     attribute:  short  edges  form  the  dense  local  band  that  every  series
+     has, long edges carry the global structure. Edges are coloured on a
+     light-to-dark blue scale by the logarithm of their span, and long edges
+     are drawn last, on top.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">One                             palette                             everywhere.</span>
+     Pannon blue for structure, the colour-blind-safe Okabe–Ito colours for
+     categories, gray for context; the eight SPC zones have a fixed severity
+     scale — C green, B amber, A vermilion, beyond the limits wine red
+     — that is the same on both sides of the centre line, lighter below than
+     above.
+     </dd><dt class="enumerate-enumitem">
+                                                                     
+
+                                                                     
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">Scale gracefully. </span>Every  view  that  draws  edges  accepts  a  maximum
+     number  of  edges  and  keeps  the  longest  ones;  condensed  views
+     (horizons,  barriers,  matrices,  scalograms)  replace  the  edges  by
+     <!-- l. 13 --><math display="inline">O(N)</math>
+     summaries for long series.</dd></dl>
+<!-- l. 15 --><p class="noindent">Every plotting function accepts an <span class="ec-lmtt-10x-x-109">ax </span>argument, returns the axes (or the figure for
+multi-panel views) and never calls <span class="ec-lmtt-10x-x-109">plt.show()</span>, so the views can be combined
+freely [<a id="x9-68005"></a><a id="page.190"></a><a href="#X0-hunter_2007_matplotlib">26</a>].
+   
+</p>
+<h3 class="sectionHead" id="lines-of-sight"><span class="titlemark">7.2   </span> <a id="x9-690007.2"></a>Lines of sight</h3>
+<!-- l. 19 --><p class="noindent">The most direct picture draws the series and every line of sight: straight lines
+between the tops of the observations for natural visibility, horizontal lines
+at the height of the lower end point for horizontal visibility, the same
+from below for bottom graphs (fig. <a href="#lines-of-sight-of-four-graphs">7.1</a>). <span class="ec-lmtt-10x-x-109">plot_visibility </span>draws the
+observations as bars, stems or a line depending on the length, colours
+them by degree or label on request, and highlights the lines of sight of
+chosen observations. For long series only the longest lines are drawn
+(fig. <a href="#lines-of-sight-of-a-long-series">7.2</a>).
+</p>
+<figure class="figure">
+<!-- l. 21 --><p class="noindent" id="lines-of-sight-of-four-graphs"><img alt="Figure 7.1" class="exfig" src="figures/06_visualization/plot_01_sight_lines_1.png"/> <a id="x9-69001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.1. </span></span><span class="content"><span class="ec-lmr-10">Lines of sight of four graphs of one series: NVG with observations
+coloured by degree; HVG with the lines of sight of the maximum; LPHVG; bottom
+HVG with the lines of sight of the minimum.</span> </span></figcaption><!-- tex4ht:label?: x9-69001r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/06_visualization/plot_01_sight_lines.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visualization/plot_01_sight_lines.html" target="_blank" rel="noopener">Example <code>plot_01_sight_lines.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 23 --><p class="noindent" id="lines-of-sight-of-a-long-series"><img alt="Figure 7.2" class="exfig" src="figures/06_visualization/plot_01_sight_lines_2.png"/> <a id="x9-69002r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2. </span></span><span class="content"><span class="ec-lmr-10">The 800 longest lines of sight of the NVG of 1500 values of the Lorenz</span>
+<!-- l. 23 --><math display="inline">x</math>
+<span class="ec-lmr-10">component.</span> </span></figcaption><!-- tex4ht:label?: x9-69002r2  -->
+</figure>
+<h3 class="sectionHead" id="arc-diagrams-and-visibility-matrices"><span class="titlemark">7.3   </span> <a id="x9-700007.3"></a>Arc diagrams and visibility matrices</h3>
+<!-- l. 27 --><p class="noindent">An <span class="ec-lmri-10x-x-109">arc diagram </span>places the nodes on the time axis and draws every edge as a half
+circle whose height grows with the square root of its span; with the series drawn
+above the axis and the arcs below, peaks and their reach can be matched by eye
+(fig. <a href="#arc-diagrams">7.3</a>). Arcs can be coloured by span, by the slope of the line of sight (falling
+vermilion, rising blue), or by the labels of the end points — solid when both ends
+are in the same zone, light otherwise — which turns self-visibility into a visible
+pattern.
+</p>
+<figure class="figure">
+<!-- l. 29 --><p class="noindent" id="arc-diagrams"><img alt="Figure 7.3" class="exfig" src="figures/06_visualization/plot_02_arcs_and_matrices_1.png"/> <a id="x9-70001r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.3. </span></span><span class="content"><span class="ec-lmr-10">Arc diagrams of the NVG of a series that switches from the logistic
+map to an AR(1) process, coloured by span, by slope and by SPC zone.</span> </span></figcaption><!-- tex4ht:label?: x9-70001r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/06_visualization/plot_02_arcs_and_matrices.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visualization/plot_02_arcs_and_matrices.html" target="_blank" rel="noopener">Example <code>plot_02_arcs_and_matrices.py</code> in the gallery</a></p></figure>
+<!-- l. 31 --><p class="indent">   The <span class="ec-lmri-10x-x-109">visibility matrix  </span>puts a dot at
+<!-- l. 31 --><math display="inline"><mrow>(<msub><mrow>t</mrow><mrow>i</mrow></msub>,<msub><mrow>t</mrow><mrow>j</mrow></msub>)</mrow></math> and
+<!-- l. 31 --><math display="inline"><mrow>(<msub><mrow>t</mrow><mrow>j</mrow></msub>,<msub><mrow>t</mrow><mrow>i</mrow></msub>)</mrow></math> for
+every edge (fig. <a href="#visibility-matrices">7.4</a>). It is the visibility analogue of a recurrence plot: blocks
+along the diagonal are stretches whose observations see each other, long
+horizontal and vertical lines are hubs, white crosses are barriers, and the
+segments of a segmentation can be overlaid as squares (figs. <a href="06-segmentation-and-change-detection.html#contiguous-modularity-segmentation">6.3</a> and <a href="06-segmentation-and-change-detection.html#the-nile1">6.5</a>). Noise
+gives a narrow diagonal band, chaos a band with long-range spikes, a random
+walk large blocks.
+</p>
+<figure class="figure">
+<!-- l. 33 --><p class="noindent" id="visibility-matrices"><img alt="Figure 7.4" class="exfig" src="figures/06_visualization/plot_02_arcs_and_matrices_2.png"/> <a id="x9-70002r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4. </span></span><span class="content"><span class="ec-lmr-10">Visibility matrices of the NVG of white noise, the logistic map and a
+random walk (300 values each).</span> </span></figcaption><!-- tex4ht:label?: x9-70002r4  -->
+</figure>
+<h3 class="sectionHead" id="horizons-and-barriers"><span class="titlemark">7.4   </span> <a id="x9-710007.4"></a>Horizons and barriers</h3>
+<!-- l. 37 --><p class="noindent">Two new views condense the edge set into
+<!-- l. 37 --><math display="inline">N</math> numbers
+per series. The <span class="ec-lmri-10x-x-109">horizon chart </span>draws, for every observation, a horizontal bar at its
+height from its farthest visible neighbour in the past to the farthest in the future,
+<!-- l. 37 --><math display="inline"><mrow>[<msub><mrow>t</mrow><mrow>i</mrow></msub> −h<msub><mrow>←</mrow><mrow>i</mrow></msub>,<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>t</mrow><mrow>i</mrow></msub> + h<msub><mrow>→</mrow><mrow>i</mrow></msub>]</mrow></math> in
+time units, coloured by the total horizon; dominant peaks show as long dark
+bars, observations in valleys as short light ones. The <span class="ec-lmri-10x-x-109">barrier chart </span>plots the
+barrier profile eq. (<a href="04-measuring-visibility-graphs.html#x6-38001r3">4.3</a>) of the top graph upwards and that of the bottom graph
+downwards: dips mark the observations that block the view, peaks in the top
+profile, troughs in the bottom one. Figures <a href="#horizon-chart">7.5</a> and <a href="#barrier-chart">7.6</a> show both for the yearly
+sunspot numbers 1700–1988 [<a id="x9-71001"></a><a id="page.202"></a><a href="#X0-tong_1996_nonlinear">67</a>]: the strongest solar maxima are barriers that
+divide the record into epochs.
+</p>
+<figure class="figure">
+<!-- l. 39 --><p class="noindent" id="horizon-chart"><img alt="Figure 7.5" class="exfig" src="figures/06_visualization/plot_03_horizons_and_barriers_1.png"/> <a id="x9-71002r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.5. </span></span><span class="content"><span class="ec-lmr-10">Visibility horizons of the yearly sunspot numbers (NVG).</span> </span></figcaption><!-- tex4ht:label?: x9-71002r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/06_visualization/plot_03_horizons_and_barriers.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visualization/plot_03_horizons_and_barriers.html" target="_blank" rel="noopener">Example <code>plot_03_horizons_and_barriers.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 41 --><p class="noindent" id="barrier-chart"><img alt="Figure 7.6" class="exfig" src="figures/06_visualization/plot_03_horizons_and_barriers_2.png"/> <a id="x9-71003r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.6. </span></span><span class="content"><span class="ec-lmr-10">Sunspot numbers and their barrier profiles: lines of sight crossing
+each gap in the top NVG (blue, upwards) and in the bottom NVG (vermilion,
+downwards).</span> </span></figcaption><!-- tex4ht:label?: x9-71003r6  -->
+</figure>
+<h3 class="sectionHead" id="labelled-views"><span class="titlemark">7.5   </span> <a id="x9-720007.5"></a>Labelled views</h3>
+<!-- l. 45 --><p class="noindent">Three views are designed for labelled graphs. <span class="ec-lmtt-10x-x-109">plot_control_chart </span>draws a
+Shewhart chart with the zones as coloured bands, the points coloured by zone,
+marker areas proportional to the visibility degree (hubs of the graph stand out on
+the chart), and rule violations as shaded windows (figs. <a href="05-labelled-visibility-graphs-and-statistical.html#nelson-rules-on-a-control-chart">5.1</a> and <a href="05-labelled-visibility-graphs-and-statistical.html#a-rule-window-as-a-labelled-hvg">5.3</a>).
+<span class="ec-lmtt-10x-x-109">plot_zone_ladder </span>(fig. <a href="05-labelled-visibility-graphs-and-statistical.html#zone-ladders">5.4</a>) puts the state transition network and the
+zone-aggregated visibility graph side by side on the ordered alphabet.
+<span class="ec-lmtt-10x-x-109">plot_label_matrix </span>shows a label visibility matrix — counts, densities, mean spans
+— or the <!-- l. 45 --><math display="inline"><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub></math>
+enrichment of section <a href="05-labelled-visibility-graphs-and-statistical.html#what-the-graph-adds-visibility-enrichment">5.4</a> on a diverging scale.
+   
+</p>
+<h3 class="sectionHead" id="the-graph-as-a-network"><span class="titlemark">7.6   </span> <a id="x9-730007.6"></a>The graph as a network</h3>
+<!-- l. 49 --><p class="noindent">Drawn as a network, a visibility graph loses the time axis but shows its topology
+(fig. <a href="#network-layouts">7.7</a>). Force-directed layouts cluster the stretches of the series that see each
+other; the circular layout keeps the time order around the circle; the
+time layout places every node at (time, value), so that the series itself
+becomes the drawing. Nodes can be coloured by time, degree or label and
+sized by degree. <span class="ec-lmtt-10x-x-109">plot_network </span>draws the small weighted graphs of the
+package: layer graphs of multiplexes, transition networks, ordinal partition
+networks.
+</p>
+<figure class="figure">
+<!-- l. 51 --><p class="noindent" id="network-layouts"><img alt="Figure 7.7" class="exfig" src="figures/06_visualization/plot_04_networks_1.png"/> <a id="x9-73001r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.7.  </span></span><span class="content"><span class="ec-lmr-10">The  NVG  of  eighty  values  of  the  logistic  map  in  three  layouts:
+Kamada–Kawai coloured by time, circular coloured by degree, and time layout
+coloured by SPC zone.</span> </span></figcaption><!-- tex4ht:label?: x9-73001r7  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/06_visualization/plot_04_networks.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visualization/plot_04_networks.html" target="_blank" rel="noopener">Example <code>plot_04_networks.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="distributions-windows-and-scales"><span class="titlemark">7.7   </span> <a id="x9-740007.7"></a>Distributions, windows and scales</h3>
+<!-- l. 55 --><p class="noindent"><span class="ec-lmtt-10x-x-109">plot_degree_distribution </span>draws degree distributions on a semi-logarithmic
+scale, where exponential tails are straight lines, with the i.i.d. reference
+and optionally the fitted tail exponents (fig. <a href="04-measuring-visibility-graphs.html#tail-exponents-of-five-processes">4.1</a>); <span class="ec-lmtt-10x-x-109">plot_motif_profile</span>
+draws motif profiles as grouped bars against the exact i.i.d. profile
+(fig. <a href="04-measuring-visibility-graphs.html#sequential-motif-profiles">4.4</a>). For windowed analyses, <span class="ec-lmtt-10x-x-109">plot_feature_timeline </span>shows the
+standardized window features as a heatmap with detected and true change
+points, <span class="ec-lmtt-10x-x-109">plot_divergence </span>a divergence profile, <span class="ec-lmtt-10x-x-109">plot_segmentation </span>a
+series with its segments shaded, <span class="ec-lmtt-10x-x-109">plot_modularity_profile </span>the profile
+<!-- l. 55 --><math display="inline"><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup></math>, and
+<span class="ec-lmtt-10x-x-109">plot_scalogram </span>a visibility scalogram (chapter <a href="06-segmentation-and-change-detection.html#segmentation-and-change-detection">6</a>). <span class="ec-lmtt-10x-x-109">plot_multiplex </span>stacks the
+arc diagrams of the layers of a multiplex next to their mutual information matrix
+(fig. <a href="03-the-visibility-graph-family.html#multiplex-visibility-graph">3.6</a>), and <span class="ec-lmtt-10x-x-109">plot_degree_image </span>shows a field with its degree image
+(fig. <a href="03-the-visibility-graph-family.html#image-visibility-graph">3.8</a>).
+   
+</p>
+<h3 class="sectionHead" id="dashboard-and-interactive-figures"><span class="titlemark">7.8   </span> <a id="x9-750007.8"></a>Dashboard and interactive figures</h3>
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-10x-x-109">plot_dashboard </span>collects six views of one series: lines of sight, arc diagram,
+visibility matrix, degree distribution with the fitted tail exponent and the
+i.i.d. reference, motif profile against the exact i.i.d. profile, and the relation
+between value and horizon. Figure <a href="#dashboard-of-the-lynx-series">7.8</a> shows it for the Canadian lynx trappings
+1821–1934 [<a id="x9-75001"></a><a id="page.211"></a><a href="#X0-campbell_1977_lynx">68</a>, <a id="x9-75002"></a><a href="#X0-brockwell_1991_timeseries">69</a>]: a strongly non-random motif profile, a degree tail
+steeper than the i.i.d. reference, and the peaks of the population cycle as
+hubs.
+</p>
+<figure class="figure">
+<!-- l. 61 --><p class="noindent" id="dashboard-of-the-lynx-series"><img alt="Figure 7.8" class="exfig" src="figures/06_visualization/plot_05_dashboard_1.png"/> <a id="x9-75003r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.8. </span></span><span class="content"><span class="ec-lmr-10">HVG dashboard of the Canadian lynx trappings 1821–1934.</span> </span></figcaption><!-- tex4ht:label?: x9-75003r8  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/06_visualization/plot_05_dashboard.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visualization/plot_05_dashboard.html" target="_blank" rel="noopener">Example <code>plot_05_dashboard.py</code> in the gallery</a></p></figure>
+<!-- l. 63 --><p class="indent">   With plotly installed, <span class="ec-lmtt-10x-x-109">visibgraph.interactive </span>draws the series with its
+lines of sight as an interactive figure — zoom into a stretch, hover an observation
+to see its degree, label and horizons — and the arc diagram; <span class="ec-lmtt-10x-x-109">write_html </span>stores a
+figure as a self-contained page.
+</p>
+<!-- l. 65 --><pre class="lstinputlisting" id="listing-12"><span class="label"><a id="x9-75004r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.datasets.henon_map(300, random_state=1)</span> 
+</span><span class="label"><a id="x9-75005r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">G</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.hvg(y, labels=vg.spc_zones(y), label_names=vg.SPC_ZONES.names)</span> 
+</span><span class="label"><a id="x9-75006r23"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">try</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x9-75007r24"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">visibgraph</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">interactive</span> 
+</span><span class="label"><a id="x9-75008r25"></a></span> 
+<span class="label"><a id="x9-75009r26"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">fig = interactive.plotly_visibility(G, title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">H</span></span><span style="color:#008662"><span class="ec-lmtt-9">é</span></span><span style="color:#008662"><span class="ec-lmtt-9">non</span></span><span style="color:#008662"> <span class="ec-lmtt-9">map: HVG (hover a point)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-75010r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">fig_arcs = interactive.plotly_arcs(G)</span> 
+</span><span class="label"><a id="x9-75011r28"></a></span><span style="color:#000000">    </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">interactive.write_html(fig, "henon_hvg.html")</span> 
+</span><span class="label"><a id="x9-75012r29"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">type</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">__name__</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">with</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">data</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">traces</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-75013r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">except</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ImportError:</span> 
+</span><span class="label"><a id="x9-75014r31"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">plotly</span></span><span style="color:#008662"> <span class="ec-lmtt-9">is not installed"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<div class="box summarybox">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Visualization</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Time-axis views</span>: lines of sight, arc diagrams, horizon charts, barrier
+   charts, control charts.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Matrices</span>:   visibility   matrix   with   segments;   label   matrices   and
+   enrichment.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Aggregates</span>: zone ladder, transition and layer networks.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Distributions  and  scales</span>:  degree  and  motif  profiles  with  exact
+   references; feature timelines, divergence profiles, scalograms.
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Overview</span>: dashboard; interactive plotly figures.</li></ul>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch7.html"></a> </p>
+<nav class='pager'><a class='prev' href='06-segmentation-and-change-detection.html'><small>Previous</small>Segmentation and change detection</a><a class='next' href='08-interoperability.html'><small>Next</small>Interoperability</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x9-680007.1'>7.1 Design principles</a></li><li><a href='#x9-690007.2'>7.2 Lines of sight</a></li><li><a href='#x9-700007.3'>7.3 Arc diagrams and visibility matrices</a></li><li><a href='#x9-710007.4'>7.4 Horizons and barriers</a></li><li><a href='#x9-720007.5'>7.5 Labelled views</a></li><li><a href='#x9-730007.6'>7.6 The graph as a network</a></li><li><a href='#x9-740007.7'>7.7 Distributions, windows and scales</a></li><li><a href='#x9-750007.8'>7.8 Dashboard and interactive figures</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Martin Ferenczi, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../visibgraph-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">visibgraph</a> (MIT) · <code>pip install visibgraph</code></footer>
+</body>
+</html>

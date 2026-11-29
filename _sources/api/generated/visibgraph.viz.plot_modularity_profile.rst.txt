@@ -1,0 +1,12 @@
+﻿visibgraph.viz.plot\_modularity\_profile
+========================================
+
+.. currentmodule:: visibgraph.viz
+
+.. autofunction:: plot_modularity_profile
+
+.. include:: visibgraph.viz.plot_modularity_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

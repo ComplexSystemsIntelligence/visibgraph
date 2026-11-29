@@ -1,0 +1,12 @@
+﻿visibgraph.measures.exponential\_fit
+====================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: exponential_fit
+
+.. include:: visibgraph.measures.exponential_fit.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

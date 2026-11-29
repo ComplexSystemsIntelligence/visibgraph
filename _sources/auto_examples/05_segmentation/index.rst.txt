@@ -1,0 +1,138 @@
+
+
+.. _sphx_glr_auto_examples_05_segmentation:
+
+Segmentation and change detection
+---------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The sliding-window pipeline of Ferenczi, Kummer and Abonyi (2026) turns a series into a multivariate feature series: one visibility graph per window, one row of structural measures per graph. Any change-point method can then segment the feature series; here PELT (Killick et al., 2012) with a squared error cost. The test series switches between four regimes — noise, AR(1), chaos, a noisy cycle — each standardized to zero mean and unit variance, so that the regimes differ in temporal organization only: a detector of level or variance changes would see nothing.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_segmentation/images/thumb/sphx_glr_plot_01_window_features_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_segmentation/plot_01_window_features`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Window features and change points</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="For every time point the graphs of the windows just before and just after it are compared through their degree distributions with the Jensen–Shannon divergence. Under one regime the two windows are exchangeable and the divergence stays at a low noise level; at a change of dynamics it peaks. Because the horizontal visibility graph depends only on the order of the values, its profile ignores pure changes of level or scale and reacts to changes of temporal structure. The natural visibility graph sees level shifts as well.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_segmentation/images/thumb/sphx_glr_plot_02_divergence_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_segmentation/plot_02_divergence`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Divergence profile</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Communities of a visibility graph tend to be stretches of time, which earlier studies exploited with heuristic community detection (Louvain, particle swarm optimization) followed by repair of non-contiguous communities. Restricting the communities to runs of consecutive nodes makes the problem exactly solvable. Modularity is a sum over communities, so the best segmentation into K contiguous blocks obeys a Bellman recursion; with the internal edge counts of all blocks ending at b updated incrementally, the whole table for K=1..K_{\max} costs O(K_{\max}N^2) and returns the certified optimum for every K.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_segmentation/images/thumb/sphx_glr_plot_03_modularity_dp_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_segmentation/plot_03_modularity_dp`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Optimal contiguous modularity segmentation</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Twenty random series of four standardized regimes (drawn from noise, AR(1), anti-correlated AR(1), logistic and Hénon maps, a noisy cycle, fractional noise; 200–400 points each) are segmented by four methods:">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_segmentation/images/thumb/sphx_glr_plot_04_comparison_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_segmentation/plot_04_comparison`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing the segmentation methods</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A window statistic computed for every window width and every position gives a two-dimensional picture of the series, the visibility analogue of a wavelet scalogram. With the HVG tail exponent \lambda minus its i.i.d. value \ln(3/2), blue marks correlated (persistent) and vermilion chaotic or anti-persistent stretches, at the scale on which the behaviour is visible. Change points appear as vertical edges whose sharpness grows with the width.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_segmentation/images/thumb/sphx_glr_plot_05_scalogram_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_segmentation/plot_05_scalogram`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Visibility scalogram</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The annual flow of the Nile at Aswan from 1871 to 1970 drops around 1898; the series is the standard example of a change in level (Cobb, 1978). The natural visibility graph sees the level change: the high years before the change see each other across the low years after it far less often. With the span null model the contiguous modularity segmentation cuts the series in 1895, three years before the commonly cited change; the configuration null model prefers a balanced cut in 1917, an example of its bias.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_segmentation/images/thumb/sphx_glr_plot_06_nile_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_segmentation/plot_06_nile`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Nile: a classic change point</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/05_segmentation/plot_01_window_features
+   /auto_examples/05_segmentation/plot_02_divergence
+   /auto_examples/05_segmentation/plot_03_modularity_dp
+   /auto_examples/05_segmentation/plot_04_comparison
+   /auto_examples/05_segmentation/plot_05_scalogram
+   /auto_examples/05_segmentation/plot_06_nile
+

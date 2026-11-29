@@ -1,0 +1,55 @@
+
+:orphan:
+
+.. _sphx_glr_auto_examples_02_family_sg_execution_times:
+
+
+Computation times
+=================
+**00:25.777** total execution time for 7 files **from auto_examples/02_family**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_02_penetrable.py` (``plot_02_penetrable.py``)
+     - 00:16.499
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_03_parametric.py` (``plot_03_parametric.py``)
+     - 00:04.226
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_04_difference_dual.py` (``plot_04_difference_dual.py``)
+     - 00:02.309
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_01_directed_weighted.py` (``plot_01_directed_weighted.py``)
+     - 00:00.973
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_05_multiplex.py` (``plot_05_multiplex.py``)
+     - 00:00.780
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_06_image.py` (``plot_06_image.py``)
+     - 00:00.568
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_07_other_networks.py` (``plot_07_other_networks.py``)
+     - 00:00.421
+     - 0.0

@@ -1,0 +1,12 @@
+﻿visibgraph.surrogates.shuffle\_surrogate
+========================================
+
+.. currentmodule:: visibgraph.surrogates
+
+.. autofunction:: shuffle_surrogate
+
+.. include:: visibgraph.surrogates.shuffle_surrogate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

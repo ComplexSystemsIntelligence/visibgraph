@@ -1,0 +1,12 @@
+﻿visibgraph.measures.degree\_entropy
+===================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: degree_entropy
+
+.. include:: visibgraph.measures.degree_entropy.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

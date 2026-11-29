@@ -1,0 +1,12 @@
+﻿visibgraph.construct.difference\_visibility\_graph
+==================================================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: difference_visibility_graph
+
+.. include:: visibgraph.construct.difference_visibility_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

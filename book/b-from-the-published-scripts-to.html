@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B From the published scripts to visibgraph · Visibility Graphs of Time Series in Python</title>
+<meta name="description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<meta name="author" content="János Abonyi, Martin Ferenczi, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/visibgraph/book/b-from-the-published-scripts-to.html" />
+<meta property="og:title" content="B From the published scripts to visibgraph · Visibility Graphs of Time Series in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/visibgraph/book/b-from-the-published-scripts-to.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/visibgraph/book/cover.png" />
+<meta property="og:description" content="Open-access book on visibility graphs of time series in Python with the visibgraph toolbox: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs and the Western Electric rules, segmentation and change detection, and visualization, with runnable examples on synthetic, industrial and classical series." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Visibility Graphs of Time Series in Python</b><small>The visibgraph toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../visibgraph-book.pdf'>PDF</a><a href='../visibgraph-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-introduction.html'><span class='num'>1</span>Introduction</a></li><li><a href='02-foundations.html'><span class='num'>2</span>Foundations</a></li><li><a href='03-the-visibility-graph-family.html'><span class='num'>3</span>The visibility graph family</a></li><li><a href='04-measuring-visibility-graphs.html'><span class='num'>4</span>Measuring visibility graphs</a></li><li><a href='05-labelled-visibility-graphs-and-statistical.html'><span class='num'>5</span>Labelled visibility graphs and statistical process control</a></li><li><a href='06-segmentation-and-change-detection.html'><span class='num'>6</span>Segmentation and change detection</a></li><li><a href='07-visualization.html'><span class='num'>7</span>Visualization</a></li><li><a href='08-interoperability.html'><span class='num'>8</span>Interoperability</a></li><li><a href='09-applications.html'><span class='num'>9</span>Applications</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li class='current'><a href='b-from-the-published-scripts-to.html'><span class='num'>B</span>From the published scripts to visibgraph</a></li><li><a href='c-the-example-gallery.html'><span class='num'>C</span>The example gallery</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="from-the-published-scripts-to-visibgraph"><span class="titlemark">Appendix B</span><br/> <a id="x13-101000B"></a>From the published scripts to visibgraph</h2>
+<!-- l. 3 --><p class="noindent">The data generator of the six-sigma study is published with the paper [<a id="x13-101001"></a><a id="page.287"></a><a href="#X0-ferenczi_2026_code">55</a>].
+Table <a href="#functions-of-datagenerationwestrulespy-and-concepts-of-the-paper-and-their-counterparts-in-visibgraph">B.1</a> maps its functions and the concepts of the paper [<a id="x13-101002"></a><a href="#X0-ferenczi_2026_sixsigma">2</a>] to the package.
+The generator is ported line by line: <span class="ec-lmtt-10x-x-109">load_six_sigma_benchmark() </span>draws from
+private generators (<span class="ec-lmtt-10x-x-109">numpy.random.RandomState </span>and <span class="ec-lmtt-10x-x-109">random.Random </span>seeded with
+42) in the order of the original script, which used the global generators, and
+reproduces the published file <span class="ec-lmtt-10x-x-109">generated_timeseries_WE.csv </span>value for value.
+The reference detector <span class="ec-lmtt-10x-x-109">detect_we </span>reports the first violation in the priority
+order 4, 3, 2, 1 and, for each rule, the first triggering window from the
+left, testing the upward before the downward direction; <span class="ec-lmtt-10x-x-109">classify_we</span>
+implements exactly this behaviour, while <span class="ec-lmtt-10x-x-109">western_electric </span>reports all
+violations.
+</p>
+<div class="table">
+<!-- l. 5 --><p class="indent"> </p><figure class="float" id="x13-101003r1"><span id="functions-of-datagenerationwestrulespy-and-concepts-of-the-paper-and-their-counterparts-in-visibgraph"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table B.1. </span></span><span class="content"><span class="ec-lmr-10">Functions of </span><span class="ec-lmtt-10">Data_Generation_Westrules.py </span><span class="ec-lmr-10">and concepts of the
+paper, and their counterparts in </span><span class="ec-lmtt-10">visibgraph</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x13-101003r1  -->
+<table class="tabular" id="TBL-25"><colgroup id="TBL-25-1g"><col id="TBL-25-1"/><col id="TBL-25-2"/></colgroup><tr id="TBL-25-1-"><td class="td01" id="TBL-25-1-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">Published
+script
+or
+concept</span> </p></td><td class="td10" id="TBL-25-1-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">visibgraph</span> </p></td>
+</tr><tr id="TBL-25-2-"><td class="td01" id="TBL-25-2-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">calculate_statistics(ts)</span> </p></td><td class="td10" id="TBL-25-2-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">estimate_baseline(ts)        </span><span class="ec-lmr-10">(sample
+  standard          deviation,          </span><span class="ec-lmtt-10">ddof=1</span><span class="ec-lmr-10">);
+  </span><span class="ec-lmtt-10">Baseline.limits(k)</span> </p></td>
+</tr><tr id="TBL-25-3-"><td class="td01" id="TBL-25-3-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">sample_in_sigma_band</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">clamp_within_limit</span> </p></td><td class="td10" id="TBL-25-3-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">internal helpers of </span><span class="ec-lmtt-10">datasets.benchmark</span> </p></td>
+</tr><tr id="TBL-25-4-"><td class="td01" id="TBL-25-4-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">inject_rule0_control
+</span><span class="ec-lmr-10">… </span><span class="ec-lmtt-10">inject_rule4</span> </p></td><td class="td10" id="TBL-25-4-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">datasets.inject_we_violation(ts,
+ rule, mean, std, nr, pr)</span> </p></td>
+</tr><tr id="TBL-25-5-"><td class="td01" id="TBL-25-5-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">generate_series_for_injection</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">generate_dataset</span> </p></td><td class="td10" id="TBL-25-5-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">datasets.load_six_sigma_benchmark(n_per_class,
+ length, seed)</span> </p></td>
+</tr><tr id="TBL-25-6-"><td class="td01" id="TBL-25-6-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">save_dataset_to_csv</span> </p></td><td class="td10" id="TBL-25-6-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">SixSigmaBenchmark.to_frame().to_csv(...)</span> </p> </td>
+</tr><tr id="TBL-25-7-"><td class="td01" id="TBL-25-7-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">detect_we(segment)</span> </p></td><td class="td10" id="TBL-25-7-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">classify_we(y, baseline)</span><span class="ec-lmr-10">;              all
+  violations:             </span><span class="ec-lmtt-10">western_electric(y,
+ baseline)</span> </p></td>
+</tr><tr id="TBL-25-8-"><td class="td01" id="TBL-25-8-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">quick_eval</span> </p></td><td class="td10" id="TBL-25-8-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">WERuleClassifier   </span><span class="ec-lmr-10">with     scikit-learn
+  metrics</span> </p></td>
+</tr><tr id="TBL-25-9-"><td class="td01" id="TBL-25-9-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">SPC
+zoning
+function</span>
+<!-- l. 25 --><math display="inline">Z</math> </p></td><td class="td10" id="TBL-25-9-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">spc_zones(y, baseline)</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">SPC_ZONES</span> </p></td>
+</tr><tr id="TBL-25-10-"><td class="td01" id="TBL-25-10-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">labelled
+HVG</span>
+<!-- l. 25 --><math display="inline">G = (V,E,D)</math> </p></td><td class="td10" id="TBL-25-10-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">hvg(y, labels=..., label_names=...)</span> </p></td>
+</tr><tr id="TBL-25-11-"><td class="td01" id="TBL-25-11-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">direction-aware
+WE
+rules</span> </p></td><td class="td10" id="TBL-25-11-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">western_electric</span><span class="ec-lmr-10">, rows with </span><span class="ec-lmtt-10">direction</span> </p></td>
+</tr><tr id="TBL-25-12-"><td class="td01" id="TBL-25-12-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">sliding
+windows
+and
+structural
+metrics</span> </p></td><td class="td10" id="TBL-25-12-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">window_features(...,
+ features="paper", labels=...)</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">graph_features</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">PAPER_FEATURES</span> </p></td>
+</tr><tr id="TBL-25-13-"><td class="td01" id="TBL-25-13-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">state
+transition
+network</span> </p></td><td class="td10" id="TBL-25-13-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">state_transition_network(labels,
+ weighting=...)</span> </p></td>
+</tr><tr id="TBL-25-14-"><td class="td01" id="TBL-25-14-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">zone-aggregated
+HVG</span> </p></td><td class="td10" id="TBL-25-14-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">label_aggregated_graph</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">label_visibility_matrix</span> </p></td>
+</tr><tr id="TBL-25-15-"><td class="td01" id="TBL-25-15-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">edge
+weight
+=
+span
+of
+visibility</span> </p></td><td class="td10" id="TBL-25-15-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">G.weight("span")</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">G.spans()</span> </p></td>
+</tr><tr id="TBL-25-16-"><td class="td01" id="TBL-25-16-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">mean
+span
+between
+labelled
+states
+and
+ARL</span> </p></td><td class="td10" id="TBL-25-16-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">visibility_run_lengths
+ </span><span class="ec-lmr-10">(proposition </span><a href="05-labelled-visibility-graphs-and-statistical.html#x7-50001r1"><span class="ec-lmr-10">5.1</span></a><span class="ec-lmr-10">)</span> </p></td>
+</tr><tr id="TBL-25-17-"><td class="td01" id="TBL-25-17-1" style="text-align:left;"><!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">decision
+tree
+on
+graph
+metrics
+and
+zone
+counts</span> </p></td><td class="td10" id="TBL-25-17-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">ml.VisibilityFeatures </span><span class="ec-lmr-10">in  a  scikit-learn
+  pipeline</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-api-reference.html'><small>Previous</small>API reference</a><a class='next' href='c-the-example-gallery.html'><small>Next</small>The example gallery</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Martin Ferenczi, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../visibgraph-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/visibgraph' target="_blank" rel="noopener">visibgraph</a> (MIT) · <code>pip install visibgraph</code></footer>
+</body>
+</html>

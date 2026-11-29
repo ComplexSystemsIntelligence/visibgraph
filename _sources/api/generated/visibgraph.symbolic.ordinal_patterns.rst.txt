@@ -1,0 +1,12 @@
+﻿visibgraph.symbolic.ordinal\_patterns
+=====================================
+
+.. currentmodule:: visibgraph.symbolic
+
+.. autofunction:: ordinal_patterns
+
+.. include:: visibgraph.symbolic.ordinal_patterns.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.measures.distribution\_divergence
+============================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: distribution_divergence
+
+.. include:: visibgraph.measures.distribution_divergence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

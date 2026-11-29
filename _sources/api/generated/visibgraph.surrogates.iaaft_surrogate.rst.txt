@@ -1,0 +1,12 @@
+﻿visibgraph.surrogates.iaaft\_surrogate
+======================================
+
+.. currentmodule:: visibgraph.surrogates
+
+.. autofunction:: iaaft_surrogate
+
+.. include:: visibgraph.surrogates.iaaft_surrogate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.interactive.write\_html
+==================================
+
+.. currentmodule:: visibgraph.interactive
+
+.. autofunction:: write_html
+
+.. include:: visibgraph.interactive.write_html.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

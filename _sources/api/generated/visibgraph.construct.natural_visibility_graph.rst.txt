@@ -1,0 +1,12 @@
+﻿visibgraph.construct.natural\_visibility\_graph
+===============================================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: natural_visibility_graph
+
+.. include:: visibgraph.construct.natural_visibility_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

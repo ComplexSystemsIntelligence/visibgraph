@@ -1,0 +1,12 @@
+﻿visibgraph.io.to\_networkx
+==========================
+
+.. currentmodule:: visibgraph.io
+
+.. autofunction:: to_networkx
+
+.. include:: visibgraph.io.to_networkx.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

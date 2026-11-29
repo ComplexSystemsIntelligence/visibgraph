@@ -1,0 +1,12 @@
+﻿visibgraph.networks.recurrence\_network
+=======================================
+
+.. currentmodule:: visibgraph.networks
+
+.. autofunction:: recurrence_network
+
+.. include:: visibgraph.networks.recurrence_network.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,157 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**08:45.886** total execution time for 41 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_07_reproduction.py` (``_gallery_src/04_spc/plot_07_reproduction.py``)
+     - 02:12.110
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_applications_plot_03_sklearn_pipeline.py` (``_gallery_src/07_applications/plot_03_sklearn_pipeline.py``)
+     - 02:01.142
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_segmentation_plot_04_comparison.py` (``_gallery_src/05_segmentation/plot_04_comparison.py``)
+     - 01:30.475
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_02_run_rules.py` (``_gallery_src/04_spc/plot_02_run_rules.py``)
+     - 00:58.136
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_06_series_distance.py` (``_gallery_src/03_measures/plot_06_series_distance.py``)
+     - 00:21.122
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_02_hurst.py` (``_gallery_src/03_measures/plot_02_hurst.py``)
+     - 00:20.306
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_02_penetrable.py` (``_gallery_src/02_family/plot_02_penetrable.py``)
+     - 00:16.499
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_segmentation_plot_01_window_features.py` (``_gallery_src/05_segmentation/plot_01_window_features.py``)
+     - 00:11.596
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_03_irreversibility.py` (``_gallery_src/03_measures/plot_03_irreversibility.py``)
+     - 00:07.264
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_05_features.py` (``_gallery_src/03_measures/plot_05_features.py``)
+     - 00:07.105
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_02_algorithms.py` (``_gallery_src/01_basics/plot_02_algorithms.py``)
+     - 00:05.467
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_03_parametric.py` (``_gallery_src/02_family/plot_03_parametric.py``)
+     - 00:04.226
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_applications_plot_01_bifurcation.py` (``_gallery_src/07_applications/plot_01_bifurcation.py``)
+     - 00:03.390
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_applications_plot_02_tennessee_eastman.py` (``_gallery_src/07_applications/plot_02_tennessee_eastman.py``)
+     - 00:02.944
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_segmentation_plot_03_modularity_dp.py` (``_gallery_src/05_segmentation/plot_03_modularity_dp.py``)
+     - 00:02.476
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_segmentation_plot_02_divergence.py` (``_gallery_src/05_segmentation/plot_02_divergence.py``)
+     - 00:02.360
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_04_difference_dual.py` (``_gallery_src/02_family/plot_04_difference_dual.py``)
+     - 00:02.309
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_08_monitoring.py` (``_gallery_src/04_spc/plot_08_monitoring.py``)
+     - 00:02.146
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_03_exact_results.py` (``_gallery_src/01_basics/plot_03_exact_results.py``)
+     - 00:01.790
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_04_label_enrichment.py` (``_gallery_src/04_spc/plot_04_label_enrichment.py``)
+     - 00:01.529
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_05_run_lengths.py` (``_gallery_src/04_spc/plot_05_run_lengths.py``)
+     - 00:01.339
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_01_directed_weighted.py` (``_gallery_src/02_family/plot_01_directed_weighted.py``)
+     - 00:00.973
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_01_chaos_vs_noise.py` (``_gallery_src/03_measures/plot_01_chaos_vs_noise.py``)
+     - 00:00.896
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_05_multiplex.py` (``_gallery_src/02_family/plot_05_multiplex.py``)
+     - 00:00.780
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_06_benchmark.py` (``_gallery_src/04_spc/plot_06_benchmark.py``)
+     - 00:00.749
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_visualization_plot_05_dashboard.py` (``_gallery_src/06_visualization/plot_05_dashboard.py``)
+     - 00:00.674
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_visualization_plot_01_sight_lines.py` (``_gallery_src/06_visualization/plot_01_sight_lines.py``)
+     - 00:00.664
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_segmentation_plot_05_scalogram.py` (``_gallery_src/05_segmentation/plot_05_scalogram.py``)
+     - 00:00.627
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_measures_plot_04_motifs.py` (``_gallery_src/03_measures/plot_04_motifs.py``)
+     - 00:00.592
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_06_image.py` (``_gallery_src/02_family/plot_06_image.py``)
+     - 00:00.568
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_03_zone_ladders.py` (``_gallery_src/04_spc/plot_03_zone_ladders.py``)
+     - 00:00.543
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_visualization_plot_02_arcs_and_matrices.py` (``_gallery_src/06_visualization/plot_02_arcs_and_matrices.py``)
+     - 00:00.506
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_01_first_steps.py` (``_gallery_src/01_basics/plot_01_first_steps.py``)
+     - 00:00.426
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_family_plot_07_other_networks.py` (``_gallery_src/02_family/plot_07_other_networks.py``)
+     - 00:00.421
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_04_time_and_windows.py` (``_gallery_src/01_basics/plot_04_time_and_windows.py``)
+     - 00:00.299
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_visualization_plot_06_interactive.py` (``_gallery_src/06_visualization/plot_06_interactive.py``)
+     - 00:00.299
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_segmentation_plot_06_nile.py` (``_gallery_src/05_segmentation/plot_06_nile.py``)
+     - 00:00.296
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_visualization_plot_03_horizons_and_barriers.py` (``_gallery_src/06_visualization/plot_03_horizons_and_barriers.py``)
+     - 00:00.263
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_spc_plot_01_labelled_hvg.py` (``_gallery_src/04_spc/plot_01_labelled_hvg.py``)
+     - 00:00.261
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_visualization_plot_04_networks.py` (``_gallery_src/06_visualization/plot_04_networks.py``)
+     - 00:00.219
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_05_import_export.py` (``_gallery_src/01_basics/plot_05_import_export.py``)
+     - 00:00.099
+     - 0.0

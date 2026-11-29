@@ -1,0 +1,6 @@
+﻿visibgraph.viz.BRAND
+====================
+
+.. currentmodule:: visibgraph.viz
+
+.. autodata:: BRAND

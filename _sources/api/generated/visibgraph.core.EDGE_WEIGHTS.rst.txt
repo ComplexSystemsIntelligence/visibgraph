@@ -1,0 +1,6 @@
+﻿visibgraph.core.EDGE\_WEIGHTS
+=============================
+
+.. currentmodule:: visibgraph.core
+
+.. autodata:: EDGE_WEIGHTS
