@@ -47,7 +47,7 @@ docs = [
   "myst-parser", "sphinx-copybutton", "sphinx-design", "plotly>=5.15", "scikit-learn>=1.3",
 ]
 test = ["pytest>=7", "pytest-cov", "scikit-learn>=1.3"]
-book = ["beautifulsoup4>=4.12", "lxml", "pillow", "plotly>=5.15"]
+book = ["beautifulsoup4>=4.12", "lxml", "pillow", "plotly>=5.15", "scikit-learn>=1.3", "igraph>=0.11", "ts2vg>=1.2"]
 all = ["visibgraph[interactive,interop,ml]"]
 dev = ["visibgraph[docs,test,interactive,interop]", "ruff", "build", "twine"]
 
