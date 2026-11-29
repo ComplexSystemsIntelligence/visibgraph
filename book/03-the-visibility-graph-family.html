@@ -41,10 +41,10 @@ comparison.
 <!-- l. 8 --><p class="noindent">A visibility graph is undirected by construction, but time has a
 direction. Orienting every edge from the earlier to the later observation
 splits the degree into the number of visible observations in the past,
-<!-- l. 8 --><math display="inline">k<msub><mrow>←</mrow><mrow>i</mrow></msub> = <mrow><mo fence="true" form="prefix">|</mo><mrow>{j &lt; i : (j,i) ∈<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>}</mrow><mo fence="true" form="postfix">|</mo></mrow></math>, and in the
-future, <!-- l. 8 --><math display="inline">k<msub><mrow>→</mrow><mrow>i</mrow></msub> = <mrow><mo fence="true" form="prefix">|</mo><mrow>{j &gt; i : (i,j) ∈<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>}</mrow><mo fence="true" form="postfix">|</mo></mrow></math> [<a id="x5-22001"></a><a id="page.55"></a><a href="#X0-lacasa_2012_irreversibility">13</a>].
+<!-- l. 8 --><math display="inline"><mi>k</mi><msub><mrow><mo>←</mo></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mrow><mo fence="true" form="prefix">|</mo><mrow><mo>{</mo><mi>j</mi><mo>&lt;</mo><mi>i</mi><mo>:</mo><mo>(</mo><mi>j</mi><mo>,</mo><mi>i</mi><mo>)</mo><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>}</mo></mrow><mo fence="true" form="postfix">|</mo></mrow></math>, and in the
+future, <!-- l. 8 --><math display="inline"><mi>k</mi><msub><mrow><mo>→</mo></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mrow><mo fence="true" form="prefix">|</mo><mrow><mo>{</mo><mi>j</mi><mo>&gt;</mo><mi>i</mi><mo>:</mo><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>}</mo></mrow><mo fence="true" form="postfix">|</mo></mrow></math> [<a id="x5-22001"></a><a id="page.55"></a><a href="#X0-lacasa_2012_irreversibility">13</a>].
 For a time-reversible process the two distributions coincide; for the HVG of uncorrelated
-data both are <!-- l. 8 --><math display="inline"><msup><mrow>2</mrow><mrow>−k</mrow></msup></math>
+data both are <!-- l. 8 --><math display="inline"><msup><mrow><mn>2</mn></mrow><mrow><mo>−</mo><mi>k</mi></mrow></msup></math>
 (proposition <a href="02-foundations.html#x4-16004r4">2.4</a>). Their divergence is the irreversibility measure of section <a href="04-measuring-visibility-graphs.html#time-irreversibility">4.2</a>.
 Figure <a href="#in-and-outdegrees">3.1</a> contrasts a reversible linear process with the logistic map: the chaotic
 map, which stretches and folds, produces different numbers of links to the past
@@ -55,21 +55,20 @@ and to the future.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.1.             </span></span><span class="content"><span class="ec-lmr-10">In-             and             out-degree             distributions
 of the directed HVG of an AR(1) process (reversible) and of the logistic map at</span>
-<!-- l. 10 --><math display="inline">r = 4</math>
+<!-- l. 10 --><math display="inline"><mi>r</mi><mo>=</mo><mn>4</mn></math>
 <span class="ec-lmr-10">(irreversible), with the Kullback–Leibler divergence of the two.</span> </span></figcaption><!-- tex4ht:label?: x5-22002r1  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/02_family/plot_01_directed_weighted.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_family/plot_01_directed_weighted.html" target="_blank" rel="noopener">Example <code>plot_01_directed_weighted.py</code> in the gallery</a></p></figure>
 <!-- l. 12 --><p class="indent">   Edge weights add the geometry of the lines of sight. <span class="ec-lmtt-10x-x-109">visibgraph</span>
 derives them from the edge array on demand (<span class="ec-lmtt-10x-x-109">G.weight(name)</span>): the <span class="ec-lmri-10x-x-109">span</span>
-<!-- l. 12 --><math display="inline"><mrow><msub><mrow>τ</mrow><mrow>ij</mrow></msub> = <msub><mrow>t</mrow><mrow>j</mrow></msub> −<msub><mrow>t</mrow><mrow>i</mrow></msub></mrow></math>,
+<!-- l. 12 --><math display="inline"><mrow><msub><mrow><mi>τ</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>−</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>,
 the time during which two observations see each other and the edge
 weight proposed by Ferenczi, Kummer and Abonyi [<a id="x5-22003"></a><a id="page.58"></a><a href="#X0-ferenczi_2026_sixsigma">2</a>]; the index span
-<!-- l. 12 --><math display="inline">j −i</math>;
+<!-- l. 12 --><math display="inline"><mi>j</mi><mo>−</mo><mi>i</mi></math>;
 the Euclidean length; the slope and its angle
-<!-- l. 12 --><math display="inline"><mrow><mi class="loglike">arctan</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow>s</mrow><mrow>ij</mrow></msub></mrow></math>; the absolute angle; the
-absolute difference <!-- l. 12 --><math display="inline"> <mrow><mo fence="true" form="prefix">|</mo><mrow><msub><mrow>y</mrow><mrow>j</mrow></msub> −<msub><mrow>y</mrow><mrow>i</mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow></math>;
+<!-- l. 12 --><math display="inline"><mrow><mi class="loglike">arctan</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mi>s</mi></mrow><mrow><mi>ij</mi></mrow></msub></mrow></math>; the absolute angle; the
+absolute difference <!-- l. 12 --><math display="inline"> <mrow><mo fence="true" form="prefix">|</mo><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>−</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow><mo fence="true" form="postfix">|</mo></mrow></math>;
 and the view angle of section <a href="#parametric-graphs">3.3</a>. The weighted degree (strength)
-<!-- l. 12 --><math display="inline"><mrow><msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>j</mrow></msub><msub><mrow>w</mrow><mrow>ij</mrow></msub></mrow></math> with
+<!-- l. 12 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>w</mi></mrow><mrow><mi>ij</mi></mrow></msub></mrow></math> with
 span weights is the total visibility time of an observation; peaks have large
 strengths.
    
@@ -77,61 +76,60 @@ strengths.
 <h3 class="sectionHead" id="limited-penetrable-graphs"><span class="titlemark">3.2   </span> <a id="x5-230003.2"></a>Limited penetrable graphs</h3>
 <!-- l. 16 --><p class="noindent">Visibility is fragile: a single spike blocks every line of sight
 across it. The <span class="ec-lmri-10x-x-109">limited penetrable </span>graphs tolerate up to
-<!-- l. 16 --><math display="inline">ρ</math>
+<!-- l. 16 --><math display="inline"><mi>ρ</mi></math>
 blocking observations [<a id="x5-23001"></a><a href="#X0-zhou_2012_lpvg">31</a>, <a id="x5-23002"></a><a href="#X0-gao_2016_mlphvg">32</a>]. In the horizontal version (LPHVG) nodes
-<!-- l. 16 --><math display="inline">i &lt; j</math> are adjacent if at
-most <!-- l. 16 --><math display="inline">ρ</math> intermediate
-observations satisfy <!-- l. 16 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>k</mrow></msub> ≥min(<msub><mrow>y</mrow><mrow>i</mrow></msub>,<msub><mrow>y</mrow><mrow>j</mrow></msub>)</mrow></math>;
+<!-- l. 16 --><math display="inline"><mi>i</mi><mo>&lt;</mo><mi>j</mi></math> are adjacent if at
+most <!-- l. 16 --><math display="inline"><mi>ρ</mi></math> intermediate
+observations satisfy <!-- l. 16 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>≥</mo><mi>min</mi><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></math>;
 in the natural version (LPVG) if at most
-<!-- l. 16 --><math display="inline">ρ</math> lie on or above the
-line of sight. With <!-- l. 16 --><math display="inline">ρ = 0</math>
+<!-- l. 16 --><math display="inline"><mi>ρ</mi></math> lie on or above the
+line of sight. With <!-- l. 16 --><math display="inline"><mi>ρ</mi><mo>=</mo><mn>0</mn></math>
 they reduce to the HVG and NVG. For uncorrelated series the LPHVG has the
 exponential degree distribution [<a id="x5-23003"></a><a href="#X0-wang_2018_lphvg">33</a>] </p><table class="equation"><tr><td>
 <!-- l. 17 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x5-23004r1"></mstyle><!-- endlabel -->P(k) =     <mfrac><mrow>1</mrow>
-<mrow>2ρ + 3</mrow></mfrac><msup><mrow>(<mfrac><mrow>2ρ + 2</mrow>
-<mrow>2ρ + 3</mrow></mfrac>)</mrow><mrow>k−2ρ−2</mrow></msup>,<mspace class="qquad" width="2em"></mspace>k ≥2ρ + 2,
-</mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
-<!-- l. 20 --><p class="noindent">with tail exponent <!-- l. 21 --><math display="inline"><mrow>λ = <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow>2ρ+3</mrow>
-<mrow>2ρ+2</mrow></mfrac></mrow></math> and
-mean degree <!-- l. 21 --><math display="inline">4(ρ + 1)</math>. Figure <a href="#lphvg-of-white-noise">3.2</a>
-reproduces the law for <!-- l. 21 --><math display="inline">ρ = 0,…,3</math>;
+<mstyle class="label" id="x5-23004r1"></mstyle><!-- endlabel --><mi>P</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>2</mn><mi>ρ</mi><mo>+</mo><mn>3</mn></mrow></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mn>2</mn><mi>ρ</mi><mo>+</mo><mn>2</mn></mrow>
+<mrow><mn>2</mn><mi>ρ</mi><mo>+</mo><mn>3</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>2</mn><mi>ρ</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>k</mi><mo>≥</mo><mn>2</mn><mi>ρ</mi><mo>+</mo><mn>2</mn><mo>,</mo></mrow></math></td><td class="eq-no">(3.1)</td></tr></table>
+<!-- l. 20 --><p class="noindent">with tail exponent <!-- l. 21 --><math display="inline"><mrow><mi>λ</mi><mo>=</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow><mn>2</mn><mi>ρ</mi><mo>+</mo><mn>3</mn></mrow>
+<mrow><mn>2</mn><mi>ρ</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mrow></math> and
+mean degree <!-- l. 21 --><math display="inline"><mn>4</mn><mo>(</mo><mi>ρ</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>. Figure <a href="#lphvg-of-white-noise">3.2</a>
+reproduces the law for <!-- l. 21 --><math display="inline"><mi>ρ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>3</mn></math>;
 the measured mean degrees, given in the legend, are within 0.01 of
-<!-- l. 21 --><math display="inline">4(ρ + 1)</math>.
+<!-- l. 21 --><math display="inline"><mn>4</mn><mo>(</mo><mi>ρ</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>.
 </p>
 <figure class="figure">
 <!-- l. 23 --><p class="noindent" id="lphvg-of-white-noise"><img alt="Figure 3.2" class="exfig" src="figures/02_family/plot_02_penetrable_1.png"/> <a id="x5-23005r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.2.       </span></span><span class="content"><span class="ec-lmr-10">Degree       distributions       of       the       LPHVG       of</span>
-<!-- l. 23 --><math display="inline"><mrow>6 ⋅1<msup><mrow>0</mrow><mrow>4</mrow></msup></mrow></math>
+<!-- l. 23 --><math display="inline"><mrow><mn>6</mn><mo>⋅</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mn>4</mn></mrow></msup></mrow></math>
 <span class="ec-lmr-10">i.i.d. values          (dots)          against          eq. (</span><a href="#x5-23004r1"><span class="ec-lmr-10">3.1</span></a><span class="ec-lmr-10">)          (lines)          for</span>
-<!-- l. 23 --><math display="inline">ρ = 0,…,3</math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x5-23005r2  -->
+<!-- l. 23 --><math display="inline"><mi>ρ</mi><mo>=</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>3</mn></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x5-23005r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/02_family/plot_02_penetrable.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_family/plot_02_penetrable.html" target="_blank" rel="noopener">Example <code>plot_02_penetrable.py</code> in the gallery</a></p></figure>
 <!-- l. 25 --><p class="indent">   The algorithms exploit the structure of the criteria. For the LPHVG, seen from node
-<!-- l. 25 --><math display="inline">i</math>, nothing beyond the
-<!-- l. 25 --><math display="inline">(ρ + 1)</math>-th later observation
-that is at least as high as <!-- l. 25 --><math display="inline"><msub><mrow>y</mrow><mrow>i</mrow></msub></math>
+<!-- l. 25 --><math display="inline"><mi>i</mi></math>, nothing beyond the
+<!-- l. 25 --><math display="inline"><mo>(</mo><mi>ρ</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>-th later observation
+that is at least as high as <!-- l. 25 --><math display="inline"><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 can be visible, which bounds the scan; within the bound the blockers of each candidate
 are counted with a vectorized comparison or a sorted list. For the LPVG an observation
-<!-- l. 25 --><math display="inline">j</math> is visible from
-<!-- l. 25 --><math display="inline">i</math> if fewer than
-<!-- l. 25 --><math display="inline">ρ + 1</math> intermediate
-slopes <!-- l. 25 --><math display="inline"><msub><mrow>s</mrow><mrow>ik</mrow></msub></math> are
-at least <!-- l. 25 --><math display="inline"><msub><mrow>s</mrow><mrow>ij</mrow></msub></math>;
-keeping the <!-- l. 25 --><math display="inline">ρ + 1</math>
+<!-- l. 25 --><math display="inline"><mi>j</mi></math> is visible from
+<!-- l. 25 --><math display="inline"><mi>i</mi></math> if fewer than
+<!-- l. 25 --><math display="inline"><mi>ρ</mi><mo>+</mo><mn>1</mn></math> intermediate
+slopes <!-- l. 25 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mi>ik</mi></mrow></msub></math> are
+at least <!-- l. 25 --><math display="inline"><msub><mrow><mi>s</mi></mrow><mrow><mi>ij</mi></mrow></msub></math>;
+keeping the <!-- l. 25 --><math display="inline"><mi>ρ</mi><mo>+</mo><mn>1</mn></math>
 largest slopes seen so far in a heap decides this in
-<!-- l. 25 --><math display="inline"><mrow>O(<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->ρ)</mrow></math>
+<!-- l. 25 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>ρ</mi><mo>)</mo></mrow></math>
 per candidate. Both builders are tested against the brute-force
 definition. Figure <a href="#robustness-to-spikes">3.3</a> shows the intended use: six spikes cut the HVG
 of a correlated series into isolated pieces, while the LPHVG with
-<!-- l. 25 --><math display="inline">ρ = 1</math> looks
+<!-- l. 25 --><math display="inline"><mi>ρ</mi><mo>=</mo><mn>1</mn></math> looks
 through them.
 </p>
 <figure class="figure">
 <!-- l. 27 --><p class="noindent" id="robustness-to-spikes"><img alt="Figure 3.3" class="exfig" src="figures/02_family/plot_02_penetrable_2.png"/> <a id="x5-23006r3"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.3.           </span></span><span class="content"><span class="ec-lmr-10">HVG           (top)           and           LPHVG           with</span>
-<!-- l. 27 --><math display="inline">ρ = 1</math>
+<!-- l. 27 --><math display="inline"><mi>ρ</mi><mo>=</mo><mn>1</mn></math>
 <span class="ec-lmr-10">(bottom) of an AR(1) series with six added spikes.</span> </span></figcaption><!-- tex4ht:label?: x5-23006r3  -->
 </figure>
 <h3 class="sectionHead" id="parametric-graphs"><span class="titlemark">3.3   </span> <a id="x5-240003.3"></a>Parametric graphs</h3>
@@ -140,21 +138,20 @@ of view. Orient each natural visibility edge in the direction of time; its
 <span class="ec-lmri-10x-x-109">view angle </span>is the angle between the edge and the downward vertical,
 </p><table class="equation"><tr><td>
 <!-- l. 32 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x5-24002r2"></mstyle><!-- endlabel --><msub><mrow>𝜃</mrow><mrow>ij</mrow></msub> = <mfrac><mrow>π</mrow>
-<mrow>2</mrow></mfrac> + <mi class="loglike">arctan</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow><msub><mrow>y</mrow><mrow>j</mrow></msub> −<msub><mrow>y</mrow><mrow>i</mrow></msub></mrow>
-<mrow><msub><mrow>t</mrow><mrow>j</mrow></msub> −<msub><mrow>t</mrow><mrow>i</mrow></msub></mrow></mfrac>  ∈(0,π).
-</mrow></math></td><td class="eq-no">(3.2)</td></tr></table>
+<mstyle class="label" id="x5-24002r2"></mstyle><!-- endlabel --><msub><mrow><mi>𝜃</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>π</mi></mrow>
+<mrow><mn>2</mn></mrow></mfrac><mo>+</mo><mi class="loglike">arctan</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>−</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>−</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></mfrac><mo>∈</mo><mo>(</mo><mn>0</mn><mo>,</mo><mi>π</mi><mo>)</mo><mo>.</mo></mrow></math></td><td class="eq-no">(3.2)</td></tr></table>
 <!-- l. 35 --><p class="noindent">The parametric natural visibility graph
-PNVG<!-- l. 36 --><math display="inline">(α)</math> keeps the
-edges with <!-- l. 36 --><math display="inline"><mrow><msub><mrow>𝜃</mrow><mrow>ij</mrow></msub> &lt; α</mrow></math>. At
-<!-- l. 36 --><math display="inline">α = π</math> it is the NVG; at
-<!-- l. 36 --><math display="inline">α = π∕2</math> only descending lines
-of sight survive; as <!-- l. 36 --><math display="inline">α</math>
+PNVG<!-- l. 36 --><math display="inline"><mo>(</mo><mi>α</mi><mo>)</mo></math> keeps the
+edges with <!-- l. 36 --><math display="inline"><mrow><msub><mrow><mi>𝜃</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>&lt;</mo><mi>α</mi></mrow></math>. At
+<!-- l. 36 --><math display="inline"><mi>α</mi><mo>=</mo><mi>π</mi></math> it is the NVG; at
+<!-- l. 36 --><math display="inline"><mi>α</mi><mo>=</mo><mi>π</mi><mo>∕</mo><mn>2</mn></math> only descending lines
+of sight survive; as <!-- l. 36 --><math display="inline"><mi>α</mi></math>
 decreases the graph falls apart into components. Because the angle
 depends on the units of the two axes, the series should be standardized
 before graphs of different series are compared. Figure <a href="#parametric-visibility-graph">3.4</a> shows
 the mean degree and the relative number of components against
-<!-- l. 36 --><math display="inline">α</math> for
+<!-- l. 36 --><math display="inline"><mi>α</mi></math> for
 noise, a strongly correlated AR(1) process and the logistic map: the curves
 separate the three dynamics over the whole range of angles.
 </p>
@@ -163,14 +160,14 @@ separate the three dynamics over the whole range of angles.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.4.           </span></span><span class="content"><span class="ec-lmr-10">Mean          degree          (left)          and          number
 of         connected         components         per         node         (right)         of
-PNVG</span><!-- l. 38 --><math display="inline">(α)</math>
+PNVG</span><!-- l. 38 --><math display="inline"><mo>(</mo><mi>α</mi><mo>)</mo></math>
 <span class="ec-lmr-10">against the view angle, for three standardized series of 3000 values.</span> </span></figcaption><!-- tex4ht:label?: x5-24003r4  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/02_family/plot_03_parametric.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_family/plot_03_parametric.html" target="_blank" rel="noopener">Example <code>plot_03_parametric.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="seen-from-above-seen-from-below"><span class="titlemark">3.4   </span> <a id="x5-250003.4"></a>Seen from above, seen from below</h3>
 <!-- l. 42 --><p class="noindent">The ordinary visibility graph looks at the series from above: peaks are hubs,
 troughs are nearly invisible. The <span class="ec-lmri-10x-x-109">bottom </span>visibility graph, the graph of
-<!-- l. 42 --><math display="inline"> −y</math> drawn
-on <!-- l. 42 --><math display="inline">y</math>,
+<!-- l. 42 --><math display="inline"><mo>−</mo><mi>y</mi></math> drawn
+on <!-- l. 42 --><math display="inline"><mi>y</mi></math>,
 looks from below and makes the troughs hubs. Comparing the degree
 distributions of the two quantifies the asymmetry between peaks and pits of a
 process. The <span class="ec-lmri-10x-x-109">dual-perspective </span>graph of Zheng et al. [<a id="x5-25001"></a><a id="page.68"></a><a href="#X0-zheng_2021_wdpvg">35</a>] is the union of the top
@@ -197,18 +194,18 @@ criterion itself is unchanged, so the result is the global graph without its lon
 edges. It caps the cost for long, trending series and focuses measures on local
 structure.
 </p><!-- l. 50 --><p class="indent"> <span class="ec-lmri-10x-x-109">Sliding windows </span>cut the series into overlapping pieces of width
-<!-- l. 50 --><math display="inline">m</math>, moved by
-a step <!-- l. 50 --><math display="inline">s</math>,
+<!-- l. 50 --><math display="inline"><mi>m</mi></math>, moved by
+a step <!-- l. 50 --><math display="inline"><mi>s</mi></math>,
 and describe each piece by its own graph [<a id="x5-26001"></a><a id="page.71"></a><a href="#X0-ferenczi_2026_sixsigma">2</a>, <a id="x5-26002"></a><a href="#X0-stephen_2015_vgts">37</a>]. By the hereditary property
 (proposition <a href="02-foundations.html#x4-15009r2">2.2</a>) every window graph is an induced subgraph of the
 global graph; <span class="ec-lmtt-10x-x-109">window_graphs </span>and <span class="ec-lmtt-10x-x-109">window_features </span>build the global
 graph once and cut the windows out of it. For the HVG this replaces
-<!-- l. 50 --><math display="inline">N∕s</math> constructions
-of cost <!-- l. 50 --><math display="inline">O(m)</math>
-each (or <!-- l. 50 --><math display="inline"><mrow>O(<msup><mrow>m</mrow><mrow>2</mrow></msup>)</mrow></math>
+<!-- l. 50 --><math display="inline"><mi>N</mi><mo>∕</mo><mi>s</mi></math> constructions
+of cost <!-- l. 50 --><math display="inline"><mi>O</mi><mo>(</mo><mi>m</mi><mo>)</mo></math>
+each (or <!-- l. 50 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><msup><mrow><mi>m</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math>
 with a naive algorithm) by one construction of cost
-<!-- l. 50 --><math display="inline">O(N)</math> followed by the
-extraction of <!-- l. 50 --><math display="inline">O(m)</math>
+<!-- l. 50 --><math display="inline"><mi>O</mi><mo>(</mo><mi>N</mi><mo>)</mo></math> followed by the
+extraction of <!-- l. 50 --><math display="inline"><mi>O</mi><mo>(</mo><mi>m</mi><mo>)</mo></math>
 edges per window.
 </p><!-- l. 52 --><p class="indent"> <span class="ec-lmri-10x-x-109">Online </span>construction adds observations one at a time, as in monitoring.
 For the HVG the stack of algorithm <a href="02-foundations.html#x4-18001r1">2.1</a> is all the state that is needed:
@@ -220,35 +217,30 @@ binary search tree encoding was proposed by Fano Yela et al. [<a id="x5-26003">
    
 </p>
 <h3 class="sectionHead" id="multivariate-series-multiplex-graphs"><span class="titlemark">3.6   </span> <a id="x5-270003.6"></a>Multivariate series: multiplex graphs</h3>
-<!-- l. 56 --><p class="noindent">An <!-- l. 56 --><math display="inline">M</math>-variate
-series <!-- l. 56 --><math display="inline"><mrow>{<msubsup><mrow>y</mrow><mrow>t</mrow><mrow>[α]</mrow></msubsup>}</mrow></math>,
-<!-- l. 56 --><math display="inline">α = 1,…,M</math>, maps to a multiplex
-network with <!-- l. 56 --><math display="inline">M</math>
+<!-- l. 56 --><p class="noindent">An <!-- l. 56 --><math display="inline"><mi>M</mi></math>-variate
+series <!-- l. 56 --><math display="inline"><mrow><mo>{</mo><msubsup><mrow><mi>y</mi></mrow><mrow><mi>t</mi></mrow><mrow><mo>[</mo><mi>α</mi><mo>]</mo></mrow></msubsup><mo>}</mo></mrow></math>,
+<!-- l. 56 --><math display="inline"><mi>α</mi><mo>=</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>M</mi></math>, maps to a multiplex
+network with <!-- l. 56 --><math display="inline"><mi>M</mi></math>
 layers on the common set of time points: layer
-<!-- l. 56 --><math display="inline">α</math> is the visibility
-graph of component <!-- l. 56 --><math display="inline">α</math>
+<!-- l. 56 --><math display="inline"><mi>α</mi></math> is the visibility
+graph of component <!-- l. 56 --><math display="inline"><mi>α</mi></math>
 [<a id="x5-27001"></a><a href="#X0-lacasa_2015_multiplex">15</a>]. Two scalar descriptors summarize how the layers relate. The <span class="ec-lmri-10x-x-109">average edge
 overlap</span> </p><table class="equation"><tr><td>
 <!-- l. 57 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x5-27002r3"></mstyle><!-- endlabel -->ω =           <mfrac><mrow><msub><mrow>∑
-  </mrow><mrow>i&lt;j</mrow></msub><msub><mrow> ∑
-  </mrow><mrow>α</mrow></msub><msubsup><mrow>a</mrow><mrow>ij</mrow><mrow>[α]</mrow></msubsup></mrow>
-<mrow>M<msub><mrow>∑
-  </mrow><mrow>i&lt;j</mrow></msub>(1 −<msub><mrow>∏
-  </mrow><mrow>α</mrow></msub>(1 −<msubsup><mrow>a</mrow><mrow>ij</mrow><mrow>[α]</mrow></msubsup>))</mrow></mfrac>
+<mstyle class="label" id="x5-27002r3"></mstyle><!-- endlabel --><mi>ω</mi><mo>=</mo><mfrac><mrow><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><msub><mrow><mo>∑</mo></mrow><mrow><mi>α</mi></mrow></msub><msubsup><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mo>[</mo><mi>α</mi><mo>]</mo></mrow></msubsup></mrow>
+<mrow><mi>M</mi><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></msub><mo>(</mo><mn>1</mn><mo>−</mo><msub><mrow><mo>∏</mo></mrow><mrow><mi>α</mi></mrow></msub><mo>(</mo><mn>1</mn><mo>−</mo><msubsup><mrow><mi>a</mi></mrow><mrow><mi>ij</mi></mrow><mrow><mo>[</mo><mi>α</mi><mo>]</mo></mrow></msubsup><mo>)</mo><mo>)</mo></mrow></mfrac>
 </mrow></math></td><td class="eq-no">(3.3)</td></tr></table>
 <!-- l. 60 --><p class="noindent">is the mean fraction of layers that contain an edge present in at least one layer; it
-ranges from <!-- l. 61 --><math display="inline">1∕M</math>
+ranges from <!-- l. 61 --><math display="inline"><mn>1</mn><mo>∕</mo><mi>M</mi></math>
 (disjoint edge sets) to 1 (identical layers). The <span class="ec-lmri-10x-x-109">interlayer mutual information</span>
 </p><table class="equation"><tr><td>
 <!-- l. 62 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x5-27003r4"></mstyle><!-- endlabel --><msub><mrow>I</mrow><mrow>αβ</mrow></msub> =<msub><mrow> ∑
-   </mrow><mrow>k,k′</mrow></msub>P(<msup><mrow>k</mrow><mrow>[α]</mrow></msup>=k,<mspace class="thinspace" width="0.17em"></mspace><msup><mrow>k</mrow><mrow>[β]</mrow></msup>=k′)<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow>P(<msup><mrow>k</mrow><mrow>[α]</mrow></msup>=k,<mspace class="thinspace" width="0.17em"></mspace><msup><mrow>k</mrow><mrow>[β]</mrow></msup>=k′)</mrow>
-<mrow>P(<msup><mrow>k</mrow><mrow>[α]</mrow></msup>=k)<mspace class="thinspace" width="0.17em"></mspace>P(<msup><mrow>k</mrow><mrow>[β]</mrow></msup>=k′)</mrow></mfrac>
+<mstyle class="label" id="x5-27003r4"></mstyle><!-- endlabel --><msub><mrow><mi>I</mi></mrow><mrow><mi>α</mi><mi>β</mi></mrow></msub><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>k</mi><mo>,</mo><mi>k</mi><mo>′</mo></mrow></msub><mi>P</mi><mo>(</mo><msup><mrow><mi>k</mi></mrow><mrow><mo>[</mo><mi>α</mi><mo>]</mo></mrow></msup><mo>=</mo><mi>k</mi><mo>,</mo><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mi>k</mi></mrow><mrow><mo>[</mo><mi>β</mi><mo>]</mo></mrow></msup><mo>=</mo><mi>k</mi><mo>′</mo><mo>)</mo><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow><mi>P</mi><mo>(</mo><msup><mrow><mi>k</mi></mrow><mrow><mo>[</mo><mi>α</mi><mo>]</mo></mrow></msup><mo>=</mo><mi>k</mi><mo>,</mo><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mi>k</mi></mrow><mrow><mo>[</mo><mi>β</mi><mo>]</mo></mrow></msup><mo>=</mo><mi>k</mi><mo>′</mo><mo>)</mo></mrow>
+<mrow><mi>P</mi><mo>(</mo><msup><mrow><mi>k</mi></mrow><mrow><mo>[</mo><mi>α</mi><mo>]</mo></mrow></msup><mo>=</mo><mi>k</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mi>P</mi><mo>(</mo><msup><mrow><mi>k</mi></mrow><mrow><mo>[</mo><mi>β</mi><mo>]</mo></mrow></msup><mo>=</mo><mi>k</mi><mo>′</mo><mo>)</mo></mrow></mfrac>
 </mrow></math></td><td class="eq-no">(3.4)</td></tr></table>
 <!-- l. 65 --><p class="noindent">measures the dependence of the degree sequences of two layers; its average
 over pairs of layers, and the weighted graph of the layers with weights
-<!-- l. 66 --><math display="inline"><msub><mrow>I</mrow><mrow>αβ</mrow></msub></math>,
+<!-- l. 66 --><math display="inline"><msub><mrow><mi>I</mi></mrow><mrow><mi>α</mi><mi>β</mi></mrow></msub></math>,
                                                                      
 
                                                                      
@@ -268,21 +260,21 @@ the layers and the interlayer mutual information.</span> </span></figcaption><!-
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.7.  </span></span><span class="content"><span class="ec-lmr-10">Average  edge  overlap  and  mean  interlayer  mutual  information
 of   two   channels   driven   by   a   common   AR(1)   process   with   weight</span>
-<!-- l. 70 --><math display="inline">c</math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x5-27007r7  -->
+<!-- l. 70 --><math display="inline"><mi>c</mi></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x5-27007r7  -->
 </figure>
 <h3 class="sectionHead" id="images-and-spatial-fields"><span class="titlemark">3.7   </span> <a id="x5-280003.7"></a>Images and spatial fields</h3>
 <!-- l. 74 --><p class="noindent">Lacasa and Iacovacci [<a id="x5-28001"></a><a id="page.79"></a><a href="#X0-lacasa_2017_fields">16</a>] extended the visibility criteria to scalar fields on lattices: in the image
-visibility graph <!-- l. 74 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IVG</mtext></mstyle></mrow><mrow>n</mrow></msub></math>
+visibility graph <!-- l. 74 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IVG</mtext></mstyle></mrow><mrow><mi>n</mi></mrow></msub></math>
 two pixels are linked if they see each other along one of
-<!-- l. 74 --><math display="inline">n</math> directions — rows
-and columns (<!-- l. 74 --><math display="inline">n = 4</math>) or also
-the two diagonals (<!-- l. 74 --><math display="inline">n = 8</math>)
+<!-- l. 74 --><math display="inline"><mi>n</mi></math> directions — rows
+and columns (<!-- l. 74 --><math display="inline"><mi>n</mi><mo>=</mo><mn>4</mn></math>) or also
+the two diagonals (<!-- l. 74 --><math display="inline"><mi>n</mi><mo>=</mo><mn>8</mn></math>)
 — under the natural or horizontal criterion. Every line of the lattice is an ordinary series,
 so for an uncorrelated field each line contributes the HVG statistics: the mean degree of
-<!-- l. 74 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IHVG</mtext></mstyle></mrow><mrow>4</mrow></msub></math> is close to 8
-and that of <!-- l. 74 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IHVG</mtext></mstyle></mrow><mrow>8</mrow></msub></math>
+<!-- l. 74 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IHVG</mtext></mstyle></mrow><mrow><mn>4</mn></mrow></msub></math> is close to 8
+and that of <!-- l. 74 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IHVG</mtext></mstyle></mrow><mrow><mn>8</mn></mrow></msub></math>
 close to 16 away from the borders (about 7.9 and 15.8 in the interior of a
-<!-- l. 74 --><math display="inline">200 ×200</math> field
+<!-- l. 74 --><math display="inline"><mn>200</mn><mo>×</mo><mn>200</mn></math> field
 of uniform noise; the shortfall is the finite length of the lines). The <span class="ec-lmri-10x-x-109">degree image</span>,
 the degree of every pixel arranged as the field, highlights edges and textures;
 feature vectors built from such graphs have been used for image classification
@@ -293,22 +285,22 @@ smoothing lowers the degree.
 <!-- l. 76 --><p class="noindent" id="image-visibility-graph"><img alt="Figure 3.8" class="exfig" src="figures/02_family/plot_06_image_1.png"/> <a id="x5-28003r8"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.8.   </span></span><span class="content"><span class="ec-lmr-10">A   structured   field   (left)   and   the   degree   image   of   its</span>
-<!-- l. 76 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IHVG</mtext></mstyle></mrow><mrow>8</mrow></msub></math>
+<!-- l. 76 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IHVG</mtext></mstyle></mrow><mrow><mn>8</mn></mrow></msub></math>
 <span class="ec-lmr-10">(right).</span> </span></figcaption><!-- tex4ht:label?: x5-28003r8  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/02_family/plot_06_image.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_family/plot_06_image.html" target="_blank" rel="noopener">Example <code>plot_06_image.py</code> in the gallery</a></p></figure>
 <figure class="figure">
 <!-- l. 78 --><p class="noindent" id="image-graphs-of-smoothed-noise"><img alt="Figure 3.9" class="exfig" src="figures/02_family/plot_06_image_2.png"/> <a id="x5-28004r9"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 3.9.               </span></span><span class="content"><span class="ec-lmr-10">Mean               interior               degree               of</span>
-<!-- l. 78 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IHVG</mtext></mstyle></mrow><mrow>4</mrow></msub></math>
+<!-- l. 78 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IHVG</mtext></mstyle></mrow><mrow><mn>4</mn></mrow></msub></math>
 <span class="ec-lmr-10">and</span>
-<!-- l. 78 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IHVG</mtext></mstyle></mrow><mrow>8</mrow></msub></math>
+<!-- l. 78 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IHVG</mtext></mstyle></mrow><mrow><mn>8</mn></mrow></msub></math>
 <span class="ec-lmr-10">of white noise after Gaussian filtering of increasing width.</span> </span></figcaption><!-- tex4ht:label?: x5-28004r9  -->
 </figure>
 <h3 class="sectionHead" id="other-routes-from-series-to-networks"><span class="titlemark">3.8   </span> <a id="x5-290003.8"></a>Other routes from series to networks</h3>
 <!-- l. 82 --><p class="noindent">Three other mappings are implemented for comparison (fig. <a href="#four-networks-of-one-series">3.10</a>). The
 <span class="ec-lmri-10x-x-109">ordinal partition network </span>[<a id="x5-29001"></a><a id="page.85"></a><a href="#X0-small_2013_opn">6</a>, <a id="x5-29002"></a><a href="#X0-mccullough_2015_opn">7</a>] has a node for every ordinal pattern [<a id="x5-29003"></a><a href="#X0-bandt_2002_permutation">41</a>] of
-<!-- l. 82 --><math display="inline">d</math>
+<!-- l. 82 --><math display="inline"><mi>d</mi></math>
 consecutive values and a weighted edge for every transition between consecutive
 patterns; for deterministic dynamics some patterns never occur (forbidden
 patterns), so the number of nodes itself is informative. The <span class="ec-lmri-10x-x-109">quantile graph </span>[<a id="x5-29004"></a><a href="#X0-campanharo_2011_duality">8</a>] has
@@ -336,23 +328,23 @@ the delay plane.</span> </span></figcaption><!-- tex4ht:label?: x5-29006r10  -->
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Directed</span>: links to the past and to the future; irreversibility. <span class="ec-lmbx-10x-x-109">Weighted</span>:
    span, angle, length, slope.
    </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">LPVG, LPHVG</span>: up to <!-- l. 89 --><math display="inline">ρ</math>
-   blockers; mean degree <!-- l. 89 --><math display="inline">4(ρ + 1)</math>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">LPVG, LPHVG</span>: up to <!-- l. 89 --><math display="inline"><mi>ρ</mi></math>
+   blockers; mean degree <!-- l. 89 --><math display="inline"><mn>4</mn><mo>(</mo><mi>ρ</mi><mo>+</mo><mn>1</mn><mo>)</mo></math>
    for i.i.d. series; robust to spikes.
    </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">PNVG</span><!-- l. 90 --><math display="inline">(α)</math>:
-   edges with view angle below <!-- l. 90 --><math display="inline">α</math>;
-   components as a function of <!-- l. 90 --><math display="inline">α</math>.
+<li class="itemize"><span class="ec-lmbx-10x-x-109">PNVG</span><!-- l. 90 --><math display="inline"><mo>(</mo><mi>α</mi><mo>)</mo></math>:
+   edges with view angle below <!-- l. 90 --><math display="inline"><mi>α</mi></math>;
+   components as a function of <!-- l. 90 --><math display="inline"><mi>α</mi></math>.
    </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Bottom, dual-perspective, difference</span>: troughs, peaks and troughs,
    sloping lines of sight.
    </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">Horizons, windows, online</span>: hereditary window graphs; <!-- l. 92 --><math display="inline">O(1)</math>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Horizons, windows, online</span>: hereditary window graphs; <!-- l. 92 --><math display="inline"><mi>O</mi><mo>(</mo><mn>1</mn><mo>)</mo></math>
    amortized online HVG.
    </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">Multiplex</span>: edge overlap <!-- l. 93 --><math display="inline">ω</math>
-   and interlayer mutual information. <span class="ec-lmbx-10x-x-109">Images</span>: <!-- l. 93 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IVG</mtext></mstyle></mrow><mrow>4</mrow></msub></math>,
-   <!-- l. 93 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IVG</mtext></mstyle></mrow><mrow>8</mrow></msub></math>,
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Multiplex</span>: edge overlap <!-- l. 93 --><math display="inline"><mi>ω</mi></math>
+   and interlayer mutual information. <span class="ec-lmbx-10x-x-109">Images</span>: <!-- l. 93 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IVG</mtext></mstyle></mrow><mrow><mn>4</mn></mrow></msub></math>,
+   <!-- l. 93 --><math display="inline"><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">IVG</mtext></mstyle></mrow><mrow><mn>8</mn></mrow></msub></math>,
    degree images.</li></ul>
 </div>
 <h3 class="sectionHead" id="using-it-in-visibgraph1"><span class="titlemark">3.9   </span> <a id="x5-300003.9"></a>Using it in visibgraph</h3>

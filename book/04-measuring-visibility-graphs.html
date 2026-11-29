@@ -37,45 +37,44 @@ data.
 </p>
 </div>
 <h3 class="sectionHead" id="degree-statistics"><span class="titlemark">4.1   </span> <a id="x6-320004.1"></a>Degree statistics</h3>
-<!-- l. 8 --><p class="noindent">The degree <!-- l. 8 --><math display="inline"><msub><mrow>k</mrow><mrow>i</mrow></msub></math>
+<!-- l. 8 --><p class="noindent">The degree <!-- l. 8 --><math display="inline"><msub><mrow><mi>k</mi></mrow><mrow><mi>i</mi></mrow></msub></math>
 of a node is the number of observations visible from it. Its distribution
-<!-- l. 8 --><math display="inline">P(k)</math>
+<!-- l. 8 --><math display="inline"><mi>P</mi><mo>(</mo><mi>k</mi><mo>)</mo></math>
 is the most studied property of visibility graphs. For the HVG of
 uncorrelated data it is the geometric law eq. (<a href="02-foundations.html#x4-16003r4">2.4</a>), a straight line of slope
-<!-- l. 8 --><math display="inline"><mrow> −<mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>
+<!-- l. 8 --><math display="inline"><mrow><mo>−</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo></mrow></math>
 on a semi-logarithmic plot. Luque et al. [<a id="x6-32001"></a><a id="page.91"></a><a href="#X0-luque_2009_hvg">9</a>] and Lacasa and Toral [<a id="x6-32002"></a><a href="#X0-lacasa_2010_chaos">11</a>]
 observed that the HVGs of other processes also have exponential tails,
-<!-- l. 8 --><math display="inline"><mrow>P(k) ∝<msup><mrow>e</mrow><mrow>−λk</mrow></msup></mrow></math>,
+<!-- l. 8 --><math display="inline"><mrow><mi>P</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>∝</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mi>λ</mi><mi>k</mi></mrow></msup></mrow></math>,
 and that the exponent orders them: correlated stochastic processes have
-<!-- l. 8 --><math display="inline"><mrow>λ &gt; <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math> — their large
+<!-- l. 8 --><math display="inline"><mrow><mi>λ</mi><mo>&gt;</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo></mrow></math> — their large
 values come in clusters that block each other — while low-dimensional chaotic processes
-have <!-- l. 8 --><math display="inline"><mrow>λ &lt; <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>.
+have <!-- l. 8 --><math display="inline"><mrow><mi>λ</mi><mo>&lt;</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo></mrow></math>.
    
 </p>
 <!-- l. 10 --><p class="noindent"><span class="paragraphHead" id="estimating-the-tail-exponent"> <a id="x6-33000"></a><span class="ec-lmbx-10x-x-109">Estimating the tail exponent.</span></span>
-   For a geometric tail on <!-- l. 10 --><math display="inline"><mrow>k ≥<msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></math>
+   For a geometric tail on <!-- l. 10 --><math display="inline"><mrow><mi>k</mi><mo>≥</mo><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></math>
                                                                      
 
                                                                      
 the maximum-likelihood estimate is </p><table class="equation"><tr><td>
 <!-- l. 11 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-33001r1"></mstyle><!-- endlabel --><mover accent="true"><mrow>λ</mrow><mo accent="true">^</mo></mover> = <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(1 +          <mfrac><mrow>1</mrow>
-<mrow><msub><mrow><mover accent="true"><mrow>k</mrow><mo accent="true">¯</mo></mover></mrow><mrow>≥<msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></msub> −<msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></mfrac>),<mspace class="qquad" width="2em"></mspace><mstyle mathvariant="normal"><mtext mathvariant="normal">se</mtext></mstyle>(<mover accent="true"><mrow>λ</mrow><mo accent="true">^</mo></mover>) ≈ <mfrac><mrow>1 −q</mrow>
-<mrow><msqrt><mrow>q<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>n</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">tail </mtext></mstyle></mrow></msub></mrow></msqrt></mrow></mfrac>,<mspace class="quad" width="1em"></mspace>q = <msup><mrow>e</mrow><mrow>−<mover accent="true"><mrow>λ</mrow><mo accent="true">^</mo></mover></mrow></msup>,
-</mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
-<!-- l. 15 --><p class="noindent">where <!-- l. 16 --><math display="inline"><msub><mrow><mover accent="true"><mrow>k</mrow><mo accent="true">¯</mo></mover></mrow><mrow>≥<msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></msub></math> is the
-mean of the <!-- l. 16 --><math display="inline"><msub><mrow>n</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">tail</mtext></mstyle></mrow></msub></math>
+<mstyle class="label" id="x6-33001r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mi>λ</mi></mrow><mo accent="true">^</mo></mover><mo>=</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><msub><mrow><mover accent="true"><mrow><mi>k</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mo>≥</mo><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></msub><mo>−</mo><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></mfrac><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="normal"><mtext mathvariant="normal">se</mtext></mstyle><mo>(</mo><mover accent="true"><mrow><mi>λ</mi></mrow><mo accent="true">^</mo></mover><mo>)</mo><mo>≈</mo><mfrac><mrow><mn>1</mn><mo>−</mo><mi>q</mi></mrow>
+<mrow><msqrt><mrow><mi>q</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>n</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">tail </mtext></mstyle></mrow></msub></mrow></msqrt></mrow></mfrac><mo>,</mo><mspace class="quad" width="1em"></mspace><mi>q</mi><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mover accent="true"><mrow><mi>λ</mi></mrow><mo accent="true">^</mo></mover></mrow></msup><mo>,</mo></mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<!-- l. 15 --><p class="noindent">where <!-- l. 16 --><math display="inline"><msub><mrow><mover accent="true"><mrow><mi>k</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mo>≥</mo><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></mrow></msub></math> is the
+mean of the <!-- l. 16 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">tail</mtext></mstyle></mrow></msub></math>
 degrees in the tail; the standard error treats the degrees
 as independent and is therefore optimistic. The choice of
-<!-- l. 16 --><math display="inline"><msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></math> is not
+<!-- l. 16 --><math display="inline"><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></math> is not
 a detail.
 </p>
 <div class="newtheorem">
 <!-- l. 18 --><p class="noindent"><span class="head">
 <a id="x6-33002r1"></a>
 <span class="ec-lmbx-10x-x-109">Proposition 4.1 </span>(A pitfall)<span class="ec-lmbx-10x-x-109">. </span> </span> For  the  HVG  of  any  aperiodic  series  the
-geometric fit of the whole distribution, <!-- l. 19 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub> = 2</mrow></math>,
-converges to <!-- l. 19 --><math display="inline"><mrow><mover accent="true"><mrow>λ</mrow><mo accent="true">^</mo></mover> = <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>,
+geometric fit of the whole distribution, <!-- l. 19 --><math display="inline"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>,
+converges to <!-- l. 19 --><math display="inline"><mrow><mover accent="true"><mrow><mi>λ</mi></mrow><mo accent="true">^</mo></mover><mo>=</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo></mrow></math>,
 whatever the dynamics.
 </p>
 </div>
@@ -83,31 +82,31 @@ whatever the dynamics.
 </p>
 <div class="proof">
 <!-- l. 23 --><p class="indent"> <span class="head">
-<span class="ec-lmri-10x-x-109">Proof.</span> </span>With <!-- l. 23 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub> = 2</mrow></math>,
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>With <!-- l. 23 --><math display="inline"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>,
                                                                      
 
                                                                      
-eq. (<a href="#x6-33001r1">4.1</a>) depends on the data only through the mean degree, <!-- l. 23 --><math display="inline"><mrow><mover accent="true"><mrow>λ</mrow><mo accent="true">^</mo></mover> = <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(1 + 1∕(<mover accent="true"><mrow>k</mrow><mo accent="true">¯</mo></mover> −2))</mrow></math>,
-and <!-- l. 23 --><math display="inline"><mrow><mover accent="true"><mrow>k</mrow><mo accent="true">¯</mo></mover> →4</mrow></math>
+eq. (<a href="#x6-33001r1">4.1</a>) depends on the data only through the mean degree, <!-- l. 23 --><math display="inline"><mrow><mover accent="true"><mrow><mi>λ</mi></mrow><mo accent="true">^</mo></mover><mo>=</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>∕</mo><mo>(</mo><mover accent="true"><mrow><mi>k</mi></mrow><mo accent="true">¯</mo></mover><mo>−</mo><mn>2</mn><mo>)</mo><mo>)</mo></mrow></math>,
+and <!-- l. 23 --><math display="inline"><mrow><mover accent="true"><mrow><mi>k</mi></mrow><mo accent="true">¯</mo></mover><mo>→</mo><mn>4</mn></mrow></math>
 for every aperiodic series (section <a href="02-foundations.html#exact-results">2.4</a>).                                              □
 </p>
 </div>
 <!-- l. 26 --><p class="indent">   The tail has to be fitted above the bulk of the distribution. <span class="ec-lmtt-10x-x-109">exponential_fit </span>uses
 by default the degrees above the median; fig. <a href="#tail-exponents-of-five-processes">4.1</a> shows the estimates of five processes
-against <!-- l. 26 --><math display="inline"><msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></math>. All
-curves meet at <!-- l. 26 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>
-for <!-- l. 26 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub> = 2</mrow></math>
+against <!-- l. 26 --><math display="inline"><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></math>. All
+curves meet at <!-- l. 26 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo></mrow></math>
+for <!-- l. 26 --><math display="inline"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>
 and separate above: with the default cut-off the estimates are
-<!-- l. 26 --><math display="inline">0.404</math> for white noise,
-<!-- l. 26 --><math display="inline">0.546</math> for an AR(1) process
-with coefficient <!-- l. 26 --><math display="inline">0.8</math>,
-<!-- l. 26 --><math display="inline">0.436</math> for fractional
-Gaussian noise with <!-- l. 26 --><math display="inline">H = 0.8</math>,
-and <!-- l. 26 --><math display="inline">0.288</math> and
-<!-- l. 26 --><math display="inline">0.342</math> for the
+<!-- l. 26 --><math display="inline"><mn>0.404</mn></math> for white noise,
+<!-- l. 26 --><math display="inline"><mn>0.546</mn></math> for an AR(1) process
+with coefficient <!-- l. 26 --><math display="inline"><mn>0.8</mn></math>,
+<!-- l. 26 --><math display="inline"><mn>0.436</mn></math> for fractional
+Gaussian noise with <!-- l. 26 --><math display="inline"><mi>H</mi><mo>=</mo><mn>0.8</mn></math>,
+and <!-- l. 26 --><math display="inline"><mn>0.288</mn></math> and
+<!-- l. 26 --><math display="inline"><mn>0.342</mn></math> for the
 logistic and Hénon maps [<a id="x6-33003"></a><a id="page.93"></a><a href="#X0-may_1976_logistic">42</a>, <a id="x6-33004"></a><a href="#X0-henon_1976_map">43</a>]. Anti-correlated processes can also give values
-below <!-- l. 26 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>
-at small <!-- l. 26 --><math display="inline"><msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></math>,
+below <!-- l. 26 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo></mrow></math>
+at small <!-- l. 26 --><math display="inline"><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></math>,
 so a low exponent alone is no proof of chaos; the surrogate tests of section <a href="#surrogate-tests">4.6</a>
 are the safeguard.
 </p>
@@ -115,36 +114,35 @@ are the safeguard.
 <!-- l. 28 --><p class="noindent" id="tail-exponents-of-five-processes"><img alt="Figure 4.1" class="exfig" src="figures/03_measures/plot_01_chaos_vs_noise_1.png"/> <a id="x6-33005r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.1.     </span></span><span class="content"><span class="ec-lmr-10">Left:     HVG     degree     distributions     of     five     processes
-(</span><!-- l. 28 --><math display="inline"><mrow>5 ⋅1<msup><mrow>0</mrow><mrow>4</mrow></msup></mrow></math>
+(</span><!-- l. 28 --><math display="inline"><mrow><mn>5</mn><mo>⋅</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mn>4</mn></mrow></msup></mrow></math>
 <span class="ec-lmr-10">values       each)       with       the       fitted       tail       exponents.       Right:
 the      estimate      against      the      start      of      the      fitted      tail;      at</span>
-<!-- l. 28 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub> = 2</mrow></math>
-<span class="ec-lmr-10">all estimates coincide with </span><!-- l. 28 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>
+<!-- l. 28 --><math display="inline"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>=</mo><mn>2</mn></mrow></math>
+<span class="ec-lmr-10">all estimates coincide with </span><!-- l. 28 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo></mrow></math>
 <span class="ec-lmr-10">(proposition </span><a href="#x6-33002r1"><span class="ec-lmr-10">4.1</span></a><span class="ec-lmr-10">).</span> </span></figcaption><!-- tex4ht:label?: x6-33005r1  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/03_measures/plot_01_chaos_vs_noise.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_measures/plot_01_chaos_vs_noise.html" target="_blank" rel="noopener">Example <code>plot_01_chaos_vs_noise.py</code> in the gallery</a></p></figure>
 <!-- l. 30 --><p class="noindent"><span class="paragraphHead" id="powerlaw-tails-and-the-hurst-exponent"> <a id="x6-34000"></a><span class="ec-lmbx-10x-x-109">Power-law tails and the Hurst exponent.</span></span>
    Fractional Brownian motion [<a id="x6-34001"></a><a id="page.96"></a><a href="#X0-mandelbrot_1968_fbm">44</a>] maps to a scale-free natural
 visibility graph. Lacasa et al. [<a id="x6-34002"></a><a href="#X0-lacasa_2009_hurst">12</a>] found the linear relation
-<!-- l. 30 --><math display="inline">γ = 3 −2H</math> between the exponent
-of <!-- l. 30 --><math display="inline"><mrow>P(k) ∝<msup><mrow>k</mrow><mrow>−γ</mrow></msup></mrow></math> and the Hurst
-exponent (and <!-- l. 30 --><math display="inline">γ = 5 −2H</math>
+<!-- l. 30 --><math display="inline"><mi>γ</mi><mo>=</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi>H</mi></math> between the exponent
+of <!-- l. 30 --><math display="inline"><mrow><mi>P</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>∝</mo><msup><mrow><mi>k</mi></mrow><mrow><mo>−</mo><mi>γ</mi></mrow></msup></mrow></math> and the Hurst
+exponent (and <!-- l. 30 --><math display="inline"><mi>γ</mi><mo>=</mo><mn>5</mn><mo>−</mo><mn>2</mn><mi>H</mi></math>
 for fractional Gaussian noise). <span class="ec-lmtt-10x-x-109">power_law_fit </span>estimates
-<!-- l. 30 --><math display="inline">γ</math>
+<!-- l. 30 --><math display="inline"><mi>γ</mi></math>
 by the discrete maximum-likelihood approximation
-<!-- l. 30 --><math display="inline"><mrow><mover accent="true"><mrow>γ</mrow><mo accent="true">^</mo></mover> = 1 + n<msup><mrow>[<msub><mrow>∑
-  <!-- nolimits --></mrow><mrow>i</mrow></msub> <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(<msub><mrow>k</mrow><mrow>i</mrow></msub>∕(<msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub> − <mfrac><mrow>1</mrow>
-<mrow>2</mrow></mfrac>))]</mrow><mrow>−1</mrow></msup></mrow></math> with
-<!-- l. 30 --><math display="inline"><msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></math> fixed
+<!-- l. 30 --><math display="inline"><mrow><mover accent="true"><mrow><mi>γ</mi></mrow><mo accent="true">^</mo></mover><mo>=</mo><mn>1</mn><mo>+</mo><mi>n</mi><msup><mrow><mo>[</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub> <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><msub><mrow><mi>k</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>∕</mo><mo>(</mo><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>−</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mo>)</mo><mo>]</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math> with
+<!-- l. 30 --><math display="inline"><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub></math> fixed
 or chosen by the Kolmogorov–Smirnov criterion [<a id="x6-34003"></a><a href="#X0-clauset_2009_powerlaw">45</a>]; <span class="ec-lmtt-10x-x-109">hurst_exponent</span>
 inverts the relation. The calibration in fig. <a href="#hurst-exponent-from-the-nvg">4.2</a>, on series of
-<!-- l. 30 --><math display="inline"><mrow>1<msup><mrow>0</mrow><mrow>4</mrow></msup></mrow></math>
+<!-- l. 30 --><math display="inline"><mrow><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mn>4</mn></mrow></msup></mrow></math>
 points simulated exactly by circulant embedding [<a id="x6-34004"></a><a href="#X0-davies_1987_hurst">46</a>], shows that the
 estimate orders the series correctly but is biased downwards — from
-<!-- l. 30 --><math display="inline">0.45</math> at
-<!-- l. 30 --><math display="inline">H = 0.5</math> to
-<!-- l. 30 --><math display="inline">0.80</math> at
-<!-- l. 30 --><math display="inline">H = 0.9</math> with
-<!-- l. 30 --><math display="inline"><mrow><msub><mrow>k</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub> = 10</mrow></math> —
+<!-- l. 30 --><math display="inline"><mn>0.45</mn></math> at
+<!-- l. 30 --><math display="inline"><mi>H</mi><mo>=</mo><mn>0.5</mn></math> to
+<!-- l. 30 --><math display="inline"><mn>0.80</mn></math> at
+<!-- l. 30 --><math display="inline"><mi>H</mi><mo>=</mo><mn>0.9</mn></math> with
+<!-- l. 30 --><math display="inline"><mrow><msub><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msub><mo>=</mo><mn>10</mn></mrow></math> —
 and depends on the cut-off. It is a comparative rather than an absolute
 estimator.
 </p>
@@ -153,32 +151,30 @@ estimator.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.2.           </span></span><span class="content"><span class="ec-lmr-10">Calibration           of           the           NVG           Hurst
 estimate         on         simulated         fractional         Brownian         motion
-(</span><!-- l. 32 --><math display="inline"><mrow>N = 1<msup><mrow>0</mrow><mrow>4</mrow></msup></mrow></math><span class="ec-lmr-10">,
-five series per value, tail from </span><!-- l. 32 --><math display="inline">k = 10</math><span class="ec-lmr-10">);
+(</span><!-- l. 32 --><math display="inline"><mrow><mi>N</mi><mo>=</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mn>4</mn></mrow></msup></mrow></math><span class="ec-lmr-10">,
+five series per value, tail from </span><!-- l. 32 --><math display="inline"><mi>k</mi><mo>=</mo><mn>10</mn></math><span class="ec-lmr-10">);
 dashed: identity.</span> </span></figcaption><!-- tex4ht:label?: x6-34005r2  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/03_measures/plot_02_hurst.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_measures/plot_02_hurst.html" target="_blank" rel="noopener">Example <code>plot_02_hurst.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="time-irreversibility"><span class="titlemark">4.2   </span> <a id="x6-350004.2"></a>Time irreversibility</h3>
 <!-- l. 36 --><p class="noindent">A stationary process is reversible if the joint distributions of
-<!-- l. 36 --><math display="inline"><mrow>(<msub><mrow>y</mrow><mrow>t</mrow></msub>,…,<msub><mrow>y</mrow><mrow>t+n</mrow></msub>)</mrow></math> and
-<!-- l. 36 --><math display="inline"><mrow>(<msub><mrow>y</mrow><mrow>t+n</mrow></msub>,…,<msub><mrow>y</mrow><mrow>t</mrow></msub>)</mrow></math> coincide
-for all <!-- l. 36 --><math display="inline">n</math>;
+<!-- l. 36 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>t</mi><mo>+</mo><mi>n</mi></mrow></msub><mo>)</mo></mrow></math> and
+<!-- l. 36 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>t</mi><mo>+</mo><mi>n</mi></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo></mrow></math> coincide
+for all <!-- l. 36 --><math display="inline"><mi>n</mi></math>;
 Gaussian linear processes are reversible, dissipative chaos is not. Lacasa et
 al. [<a id="x6-35001"></a><a id="page.99"></a><a href="#X0-lacasa_2012_irreversibility">13</a>] proposed the Kullback–Leibler divergence between the out-degree and
 in-degree distributions of the directed HVG, </p><table class="equation"><tr><td>
 <!-- l. 37 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-35002r2"></mstyle><!-- endlabel -->D =<msub><mrow> ∑
-   </mrow><mrow>k</mrow></msub><msub><mrow>P</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">out</mtext></mstyle></mrow></msub>(k)<mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow><msub><mrow>P</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">out</mtext></mstyle></mrow></msub>(k)</mrow>
-<mrow><msub><mrow>P</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub>(k)</mrow></mfrac> ,
-</mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
+<mstyle class="label" id="x6-35002r2"></mstyle><!-- endlabel --><mi>D</mi><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>P</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">out</mtext></mstyle></mrow></msub><mo>(</mo><mi>k</mi><mo>)</mo><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow><msub><mrow><mi>P</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">out</mtext></mstyle></mrow></msub><mo>(</mo><mi>k</mi><mo>)</mo></mrow>
+<mrow><msub><mrow><mi>P</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">in</mtext></mstyle></mrow></msub><mo>(</mo><mi>k</mi><mo>)</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
 <!-- l. 40 --><p class="noindent">which vanishes for reversible processes. <span class="ec-lmtt-10x-x-109">irreversibility </span>computes eq. (<a href="#x6-35002r2">4.2</a>) over
 the common support of the two empirical distributions, or the Jensen–Shannon
 divergence, which is always finite and symmetric. In fig. <a href="#irreversibility-and-surrogates">4.3</a> the logistic and
 Hénon maps have divergences two orders of magnitude above those of
 IAAFT surrogates and are significant at the smallest attainable level
-(<!-- l. 41 --><math display="inline">p = 0.025</math> with 39
+(<!-- l. 41 --><math display="inline"><mi>p</mi><mo>=</mo><mn>0.025</mn></math> with 39
 surrogates); white noise, AR(1) and fractional Gaussian noise are not. The Lorenz
-<!-- l. 41 --><math display="inline">x</math> component
-sampled with step <!-- l. 41 --><math display="inline">0.05</math>
+<!-- l. 41 --><math display="inline"><mi>x</mi></math> component
+sampled with step <!-- l. 41 --><math display="inline"><mn>0.05</mn></math>
 is not significantly irreversible at this length — the directed HVG measures the
 asymmetry of the sampled series, which depends on the sampling. Refinements of
 the measure, such as the degree-vector method of Mori, Liu and Chen
@@ -193,11 +189,11 @@ IAAFT surrogates each; vermilion: significant at the 5% level.</span> </span></f
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/03_measures/plot_03_irreversibility.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/03_measures/plot_03_irreversibility.html" target="_blank" rel="noopener">Example <code>plot_03_irreversibility.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="sequential-motifs"><span class="titlemark">4.3   </span> <a id="x6-360004.3"></a>Sequential motifs</h3>
 <!-- l. 47 --><p class="noindent">Iacovacci and Lacasa [<a id="x6-36001"></a><a id="page.103"></a><a href="#X0-iacovacci_2016_motifs">14</a>] decomposed a visibility graph into the small subgraphs
-induced by <!-- l. 47 --><math display="inline">n</math>
+induced by <!-- l. 47 --><math display="inline"><mi>n</mi></math>
 consecutive nodes. Each such subgraph contains the path of consecutive
 nodes; the <span class="ec-lmri-10x-x-109">motif  </span>is the set of the remaining edges among the
-<!-- l. 47 --><math display="inline"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow>n−1</mrow>
-<mrow>2</mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> </mrow></math>
+<!-- l. 47 --><math display="inline"><mrow><mrow><mo fence="true" form="prefix">(</mo><mfrac linethickness="0.0pt"><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow>
+<mrow><mn>2</mn></mrow></mfrac><mo fence="true" form="postfix">)</mo></mrow> </mrow></math>
 non-consecutive pairs, and the <span class="ec-lmri-10x-x-109">motif profile </span>is the relative frequency of every
 motif along the series. Because of the hereditary property, the motif of a window
 depends only on the window.
@@ -206,32 +202,32 @@ depends only on the window.
 <!-- l. 49 --><p class="noindent"><span class="head">
 <a id="x6-36002r2"></a>
 <span class="ec-lmbx-10x-x-109">Proposition 4.2 </span>(Exact HVG motif probabilities)<span class="ec-lmbx-10x-x-109">. </span> </span> For an i.i.d. continuous
-series the probability of an HVG motif of size <!-- l. 50 --><math display="inline">n</math>
-is the fraction of the <!-- l. 50 --><math display="inline">n!</math>
-orderings of <!-- l. 50 --><math display="inline">n</math>
+series the probability of an HVG motif of size <!-- l. 50 --><math display="inline"><mi>n</mi></math>
+is the fraction of the <!-- l. 50 --><math display="inline"><mi>n</mi><mo>!</mo></math>
+orderings of <!-- l. 50 --><math display="inline"><mi>n</mi></math>
 distinct values whose HVG contains exactly the edges of the motif. For
-<!-- l. 50 --><math display="inline">n = 4</math>
-the five admissible motifs — no extra edge, <!-- l. 50 --><math display="inline">{1,3}</math>,
-<!-- l. 50 --><math display="inline">{2,4}</math>,
-<!-- l. 50 --><math display="inline">{1,3},{1,4}</math>
-and <!-- l. 50 --><math display="inline">{1,4},{2,4}</math>
-in the numbering <!-- l. 50 --><math display="inline">1..4</math>
-— have probabilities <!-- l. 50 --><math display="inline"><mrow><mfrac><mrow>1</mrow>
-<mrow>3</mrow></mfrac>, <mfrac><mrow>1</mrow>
-<mrow>4</mrow></mfrac>, <mfrac><mrow>1</mrow>
-<mrow>4</mrow></mfrac>, <mfrac><mrow>1</mrow>
-<mrow>12</mrow></mfrac>, <mfrac><mrow>1</mrow>
-<mrow>12</mrow></mfrac></mrow></math>;
-the motif with both <!-- l. 50 --><math display="inline">{1,3}</math>
-and <!-- l. 50 --><math display="inline">{2,4}</math>
-is forbidden, since it would require <!-- l. 50 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>2</mrow></msub> &lt; <msub><mrow>y</mrow><mrow>3</mrow></msub></mrow></math>
-and <!-- l. 50 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>3</mrow></msub> &lt; <msub><mrow>y</mrow><mrow>2</mrow></msub></mrow></math>.
+<!-- l. 50 --><math display="inline"><mi>n</mi><mo>=</mo><mn>4</mn></math>
+the five admissible motifs — no extra edge, <!-- l. 50 --><math display="inline"><mo>{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>}</mo></math>,
+<!-- l. 50 --><math display="inline"><mo>{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>}</mo></math>,
+<!-- l. 50 --><math display="inline"><mo>{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>}</mo><mo>,</mo><mo>{</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>}</mo></math>
+and <!-- l. 50 --><math display="inline"><mo>{</mo><mn>1</mn><mo>,</mo><mn>4</mn><mo>}</mo><mo>,</mo><mo>{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>}</mo></math>
+in the numbering <!-- l. 50 --><math display="inline"><mn>1</mn><mo>.</mo><mo>.</mo><mn>4</mn></math>
+— have probabilities <!-- l. 50 --><math display="inline"><mrow><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>12</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>12</mn></mrow></mfrac></mrow></math>;
+the motif with both <!-- l. 50 --><math display="inline"><mo>{</mo><mn>1</mn><mo>,</mo><mn>3</mn><mo>}</mo></math>
+and <!-- l. 50 --><math display="inline"><mo>{</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>}</mo></math>
+is forbidden, since it would require <!-- l. 50 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>&lt;</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow></math>
+and <!-- l. 50 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>&lt;</mo><msub><mrow><mi>y</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>.
 </p>
 </div>
 <!-- l. 51 --><p class="indent">
 </p><!-- l. 53 --><p class="indent"> <span class="ec-lmtt-10x-x-109">iid_motif_profile("hvg", n) </span>computes these probabilities
 by enumeration (14 admissible motifs of 64 edge patterns for
-<!-- l. 53 --><math display="inline">n = 5</math>); the
+<!-- l. 53 --><math display="inline"><mi>n</mi><mo>=</mo><mn>5</mn></math>); the
 profiles of chaotic, correlated and periodic series deviate from them in
 characteristic ways (fig. <a href="#sequential-motif-profiles">4.4</a>). The natural graph is not order-invariant, so its
 i.i.d. profile depends on the distribution of the values; it is estimated by
@@ -250,12 +246,12 @@ motif profiles.</span> </span></figcaption><!-- tex4ht:label?: x6-36004r4  -->
 structural measures, which <span class="ec-lmtt-10x-x-109">graph_features(G, "paper") </span>computes:
 </p>
 <ul class="itemize1">
-<li class="itemize"><span class="ec-lmri-10x-x-109">density </span><!-- l. 61 --><math display="inline">2E∕(N(N −1))</math>
-     and <span class="ec-lmri-10x-x-109">average degree </span><!-- l. 61 --><math display="inline">2E∕N</math>;
+<li class="itemize"><span class="ec-lmri-10x-x-109">density </span><!-- l. 61 --><math display="inline"><mn>2</mn><mi>E</mi><mo>∕</mo><mo>(</mo><mi>N</mi><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>)</mo></math>
+     and <span class="ec-lmri-10x-x-109">average degree </span><!-- l. 61 --><math display="inline"><mn>2</mn><mi>E</mi><mo>∕</mo><mi>N</mi></math>;
      </li>
 <li class="itemize"><span class="ec-lmri-10x-x-109">diameter</span>, the largest shortest-path distance (the graph is connected);
      </li>
-<li class="itemize">the <span class="ec-lmri-10x-x-109">number of communities </span>and the <span class="ec-lmri-10x-x-109">modularity </span><!-- l. 63 --><math display="inline">Q</math>
+<li class="itemize">the <span class="ec-lmri-10x-x-109">number of communities </span>and the <span class="ec-lmri-10x-x-109">modularity </span><!-- l. 63 --><math display="inline"><mi>Q</mi></math>
      of the partition found by modularity maximization [<a id="x6-37002"></a><a href="#X0-newman_2004_modularity">49</a>, <a id="x6-37003"></a><a href="#X0-newman_2006_modularity">50</a>] — greedy
      agglomeration [<a id="x6-37004"></a><a href="#X0-clauset_2004_greedy">51</a>] by default, Louvain [<a id="x6-37005"></a><a href="#X0-blondel_2008_louvain">52</a>] on request;
      </li>
@@ -283,17 +279,16 @@ between graphs of equal size.
 <span class="ec-lmtt-10x-x-109">node_features </span>returns a table with one row per observation:
 value, degree, in- and out-degree, clustering, horizons and mean
 span (and betweenness on request). The <span class="ec-lmri-10x-x-109">visibility horizons</span>
-<!-- l. 71 --><math display="inline"><mrow>h<msub><mrow>←</mrow><mrow>i</mrow></msub> = i −min{j : (j,i) ∈<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>}</mrow></math> and
-<!-- l. 71 --><math display="inline"><mrow>h<msub><mrow>→</mrow><mrow>i</mrow></msub> = max{j : (i,j) ∈<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>}−i</mrow></math>
+<!-- l. 71 --><math display="inline"><mrow><mi>h</mi><msub><mrow><mo>←</mo></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mi>i</mi><mo>−</mo><mi>min</mi><mo>{</mo><mi>j</mi><mo>:</mo><mo>(</mo><mi>j</mi><mo>,</mo><mi>i</mi><mo>)</mo><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>}</mo></mrow></math> and
+<!-- l. 71 --><math display="inline"><mrow><mi>h</mi><msub><mrow><mo>→</mo></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mi>max</mi><mo>{</mo><mi>j</mi><mo>:</mo><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>}</mo><mo>−</mo><mi>i</mi></mrow></math>
 measure how far an observation sees into the past and the future. The <span class="ec-lmri-10x-x-109">barrier
 profile</span> </p><table class="equation"><tr><td>
 <!-- l. 72 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-38001r3"></mstyle><!-- endlabel --><msub><mrow>c</mrow><mrow>t</mrow></msub> = <mrow><mo fence="true" form="prefix">|</mo><mrow>{(i,j) ∈<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle> : i ≤t &lt; j}</mrow><mo fence="true" form="postfix">|</mo></mrow>,<mspace class="qquad" width="2em"></mspace>t = 1,…,N −1,
-</mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
+<mstyle class="label" id="x6-38001r3"></mstyle><!-- endlabel --><msub><mrow><mi>c</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><mrow><mo fence="true" form="prefix">|</mo><mrow><mo>{</mo><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>:</mo><mi>i</mi><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mi>j</mi><mo>}</mo></mrow><mo fence="true" form="postfix">|</mo></mrow><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>t</mi><mo>=</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>,</mo></mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
 <!-- l. 75 --><p class="noindent">counts the lines of sight that cross the gap between observations
-<!-- l. 76 --><math display="inline">t</math> and
-<!-- l. 76 --><math display="inline">t + 1</math>; it is
-computed in <!-- l. 76 --><math display="inline">O(E)</math>
+<!-- l. 76 --><math display="inline"><mi>t</mi></math> and
+<!-- l. 76 --><math display="inline"><mi>t</mi><mo>+</mo><mn>1</mn></math>; it is
+computed in <!-- l. 76 --><math display="inline"><mi>O</mi><mo>(</mo><mi>E</mi><mo>)</mo></math>
 by a difference array. A dominant peak blocks most lines across it, so the profile
 dips at peaks; in the bottom graph it dips at deep troughs. Both quantities are
 the basis of the horizon and barrier charts of chapter <a href="07-visualization.html#visualization">7</a>.
@@ -329,44 +324,43 @@ phase-randomized series (a Gaussian linear process with the same spectrum),
 IAAFT surrogates (same values and approximately the same spectrum; a linear
 Gaussian process observed through a static monotone function [<a id="x6-40002"></a><a href="#X0-schreiber_1996_iaaft">54</a>]) and block
 bootstrap series. <span class="ec-lmtt-10x-x-109">surrogate_test </span>computes a statistic for the series and for
-<!-- l. 86 --><math display="inline">n</math> surrogates and returns
-the rank-based <!-- l. 86 --><math display="inline">p</math>-value
+<!-- l. 86 --><math display="inline"><mi>n</mi></math> surrogates and returns
+the rank-based <!-- l. 86 --><math display="inline"><mi>p</mi></math>-value
 </p><table class="equation"><tr><td>
 <!-- l. 87 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x6-40003r4"></mstyle><!-- endlabel -->p = <mfrac><mrow>1 + #{<mstyle class="text"><mtext>surrogates at least as extreme</mtext></mstyle>}</mrow>
-<mrow>1 + n</mrow></mfrac>                  ,
-</mrow></math></td><td class="eq-no">(4.4)</td></tr></table>
+<mstyle class="label" id="x6-40003r4"></mstyle><!-- endlabel --><mi>p</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mo>#</mo><mo>{</mo><mstyle class="text"><mtext>surrogates at least as extreme</mtext></mstyle><mo>}</mo></mrow>
+<mrow><mn>1</mn><mo>+</mo><mi>n</mi></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(4.4)</td></tr></table>
 <!-- l. 90 --><p class="noindent">which is exact for exchangeable data; with
-<!-- l. 91 --><math display="inline">n = 39</math> the smallest attainable
-one-sided value is <!-- l. 91 --><math display="inline">0.025</math>.
+<!-- l. 91 --><math display="inline"><mi>n</mi><mo>=</mo><mn>39</mn></math> the smallest attainable
+one-sided value is <!-- l. 91 --><math display="inline"><mn>0.025</mn></math>.
 </p>
 <div class="box summarybox">
 <!-- l. 93 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Measures</span>
 </p>
 <ul class="itemize1">
-<li class="itemize"><span class="ec-lmbx-10x-x-109">Tail exponent </span><!-- l. 95 --><math display="inline">λ</math>:
-   correlated <!-- l. 95 --><math display="inline"><mrow> &gt; <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2) &gt;</mrow></math>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Tail exponent </span><!-- l. 95 --><math display="inline"><mi>λ</mi></math>:
+   correlated <!-- l. 95 --><math display="inline"><mrow><mo>&gt;</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo><mo>&gt;</mo></mrow></math>
    chaotic — fit the tail, not the whole distribution.
    </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">Hurst</span>: <!-- l. 96 --><math display="inline">γ = 3 −2H</math>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Hurst</span>: <!-- l. 96 --><math display="inline"><mi>γ</mi><mo>=</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi>H</mi></math>
    for fBm; biased, comparative.
    </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Irreversibility</span>: KLD of out- and in-degrees of the directed HVG; test
    with surrogates.
    </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">Motifs</span>: exact HVG profiles by enumeration; <!-- l. 98 --><math display="inline"><mrow><mfrac><mrow>1</mrow>
-<mrow>3</mrow></mfrac>, <mfrac><mrow>1</mrow>
-<mrow>4</mrow></mfrac>, <mfrac><mrow>1</mrow>
-<mrow>4</mrow></mfrac>, <mfrac><mrow>1</mrow>
-<mrow>12</mrow></mfrac>, <mfrac><mrow>1</mrow>
-<mrow>12</mrow></mfrac></mrow></math>
-   for <!-- l. 98 --><math display="inline">n = 4</math>.
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Motifs</span>: exact HVG profiles by enumeration; <!-- l. 98 --><math display="inline"><mrow><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>12</mn></mrow></mfrac><mo>,</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>12</mn></mrow></mfrac></mrow></math>
+   for <!-- l. 98 --><math display="inline"><mi>n</mi><mo>=</mo><mn>4</mn></math>.
    </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Features</span>: the eight measures of the six-sigma study and eleven more;
    node tables, horizons, barrier profile.
    </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Distances </span>through degree and motif distributions; <span class="ec-lmbx-10x-x-109">surrogate tests </span>with
-   rank <!-- l. 100 --><math display="inline">p</math>-values.</li></ul>
+   rank <!-- l. 100 --><math display="inline"><mi>p</mi></math>-values.</li></ul>
 </div>
 <h3 class="sectionHead" id="using-it-in-visibgraph2"><span class="titlemark">4.7   </span> <a id="x6-410004.7"></a>Using it in visibgraph</h3>
 <!-- l. 106 --><p class="noindent">All measures are functions of a <span class="ec-lmtt-10x-x-109">VisibilityGraph </span>in <span class="ec-lmtt-10x-x-109">visibgraph.measures</span>; the
@@ -385,7 +379,7 @@ and <span class="ec-lmtt-10x-x-109">iid_motif_profile</span>.
 </span><span class="label"><a id="x6-41007r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">graphs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {k: vg.hvg(v)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">series.items()}</span> 
 </span><span class="label"><a id="x6-41008r33"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, G</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">graphs.items():</span> 
 </span><span class="label"><a id="x6-41009r34"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f = vg.exponential_fit(G)</span>           </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">tail above the median degree</span> 
-</span><span class="label"><a id="x6-41010r35"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:13</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">lambda = {f[’lambda’]:.3f}</span> <!-- l. 35 --><math display="inline">±</math> <span class="ec-lmtt-9">{f[’se’]:.3f} (k &gt;= {f[’kmin’]})"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+</span><span class="label"><a id="x6-41010r35"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">:13</span></span><span style="color:#008662"><span class="ec-lmtt-9">s</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">lambda = {f[’lambda’]:.3f}</span> <!-- l. 35 --><math display="inline"><mo>±</mo></math> <span class="ec-lmtt-9">{f[’se’]:.3f} (k &gt;= {f[’kmin’]})"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre>
 <!-- l. 109 --><pre class="lstinputlisting" id="listing-7"><span class="label"><a id="x6-41013r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">n</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 4000</span> 
 </span><span class="label"><a id="x6-41014r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">series</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">white</span></span><span style="color:#008662"> <span class="ec-lmtt-9">noise"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">vg.datasets.white_noise(n, random_state=0),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">AR</span></span><span style="color:#008662"><span class="ec-lmtt-9">(1)</span></span><span style="color:#008662"> <span class="ec-lmtt-9">0.8"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">vg.datasets.ar1(n, 0.8, random_state=0),</span> 

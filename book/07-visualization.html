@@ -62,7 +62,7 @@ figures.
    4. </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">Scale gracefully. </span>Every  view  that  draws  edges  accepts  a  maximum
      number  of  edges  and  keeps  the  longest  ones;  condensed  views
      (horizons,  barriers,  matrices,  scalograms)  replace  the  edges  by
-     <!-- l. 13 --><math display="inline">O(N)</math>
+     <!-- l. 13 --><math display="inline"><mi>O</mi><mo>(</mo><mi>N</mi><mo>)</mo></math>
      summaries for long series.</dd></dl>
 <!-- l. 15 --><p class="noindent">Every plotting function accepts an <span class="ec-lmtt-10x-x-109">ax </span>argument, returns the axes (or the figure for
 multi-panel views) and never calls <span class="ec-lmtt-10x-x-109">plt.show()</span>, so the views can be combined
@@ -90,7 +90,7 @@ HVG with the lines of sight of the minimum.</span> </span></figcaption><!-- tex4
 <!-- l. 23 --><p class="noindent" id="lines-of-sight-of-a-long-series"><img alt="Figure 7.2" class="exfig" src="figures/06_visualization/plot_01_sight_lines_2.png"/> <a id="x9-69002r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2. </span></span><span class="content"><span class="ec-lmr-10">The 800 longest lines of sight of the NVG of 1500 values of the Lorenz</span>
-<!-- l. 23 --><math display="inline">x</math>
+<!-- l. 23 --><math display="inline"><mi>x</mi></math>
 <span class="ec-lmr-10">component.</span> </span></figcaption><!-- tex4ht:label?: x9-69002r2  -->
 </figure>
 <h3 class="sectionHead" id="arc-diagrams-and-visibility-matrices"><span class="titlemark">7.3   </span> <a id="x9-700007.3"></a>Arc diagrams and visibility matrices</h3>
@@ -109,8 +109,8 @@ pattern.
 map to an AR(1) process, coloured by span, by slope and by SPC zone.</span> </span></figcaption><!-- tex4ht:label?: x9-70001r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/06_visualization/plot_02_arcs_and_matrices.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_visualization/plot_02_arcs_and_matrices.html" target="_blank" rel="noopener">Example <code>plot_02_arcs_and_matrices.py</code> in the gallery</a></p></figure>
 <!-- l. 31 --><p class="indent">   The <span class="ec-lmri-10x-x-109">visibility matrix  </span>puts a dot at
-<!-- l. 31 --><math display="inline"><mrow>(<msub><mrow>t</mrow><mrow>i</mrow></msub>,<msub><mrow>t</mrow><mrow>j</mrow></msub>)</mrow></math> and
-<!-- l. 31 --><math display="inline"><mrow>(<msub><mrow>t</mrow><mrow>j</mrow></msub>,<msub><mrow>t</mrow><mrow>i</mrow></msub>)</mrow></math> for
+<!-- l. 31 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></math> and
+<!-- l. 31 --><math display="inline"><mrow><mo>(</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>,</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo></mrow></math> for
 every edge (fig. <a href="#visibility-matrices">7.4</a>). It is the visibility analogue of a recurrence plot: blocks
 along the diagonal are stretches whose observations see each other, long
 horizontal and vertical lines are hubs, white crosses are barriers, and the
@@ -126,10 +126,10 @@ random walk (300 values each).</span> </span></figcaption><!-- tex4ht:label?: x9
 </figure>
 <h3 class="sectionHead" id="horizons-and-barriers"><span class="titlemark">7.4   </span> <a id="x9-710007.4"></a>Horizons and barriers</h3>
 <!-- l. 37 --><p class="noindent">Two new views condense the edge set into
-<!-- l. 37 --><math display="inline">N</math> numbers
+<!-- l. 37 --><math display="inline"><mi>N</mi></math> numbers
 per series. The <span class="ec-lmri-10x-x-109">horizon chart </span>draws, for every observation, a horizontal bar at its
 height from its farthest visible neighbour in the past to the farthest in the future,
-<!-- l. 37 --><math display="inline"><mrow>[<msub><mrow>t</mrow><mrow>i</mrow></msub> −h<msub><mrow>←</mrow><mrow>i</mrow></msub>,<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>t</mrow><mrow>i</mrow></msub> + h<msub><mrow>→</mrow><mrow>i</mrow></msub>]</mrow></math> in
+<!-- l. 37 --><math display="inline"><mrow><mo>[</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><mi>h</mi><msub><mrow><mo>←</mo></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>t</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>+</mo><mi>h</mi><msub><mrow><mo>→</mo></mrow><mrow><mi>i</mi></mrow></msub><mo>]</mo></mrow></math> in
 time units, coloured by the total horizon; dominant peaks show as long dark
 bars, observations in valleys as short light ones. The <span class="ec-lmri-10x-x-109">barrier chart </span>plots the
 barrier profile eq. (<a href="04-measuring-visibility-graphs.html#x6-38001r3">4.3</a>) of the top graph upwards and that of the bottom graph
@@ -158,7 +158,7 @@ the chart), and rule violations as shaded windows (figs. <a href="05-labelled-v
 <span class="ec-lmtt-10x-x-109">plot_zone_ladder </span>(fig. <a href="05-labelled-visibility-graphs-and-statistical.html#zone-ladders">5.4</a>) puts the state transition network and the
 zone-aggregated visibility graph side by side on the ordered alphabet.
 <span class="ec-lmtt-10x-x-109">plot_label_matrix </span>shows a label visibility matrix — counts, densities, mean spans
-— or the <!-- l. 45 --><math display="inline"><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub></math>
+— or the <!-- l. 45 --><math display="inline"><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub></math>
 enrichment of section <a href="05-labelled-visibility-graphs-and-statistical.html#what-the-graph-adds-visibility-enrichment">5.4</a> on a diverging scale.
    
 </p>
@@ -188,7 +188,7 @@ draws motif profiles as grouped bars against the exact i.i.d. profile
 standardized window features as a heatmap with detected and true change
 points, <span class="ec-lmtt-10x-x-109">plot_divergence </span>a divergence profile, <span class="ec-lmtt-10x-x-109">plot_segmentation </span>a
 series with its segments shaded, <span class="ec-lmtt-10x-x-109">plot_modularity_profile </span>the profile
-<!-- l. 55 --><math display="inline"><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup></math>, and
+<!-- l. 55 --><math display="inline"><msubsup><mrow><mi>Q</mi></mrow><mrow><mi>K</mi></mrow><mrow><mo>∗</mo></mrow></msubsup></math>, and
 <span class="ec-lmtt-10x-x-109">plot_scalogram </span>a visibility scalogram (chapter <a href="06-segmentation-and-change-detection.html#segmentation-and-change-detection">6</a>). <span class="ec-lmtt-10x-x-109">plot_multiplex </span>stacks the
 arc diagrams of the layers of a multiplex next to their mutual information matrix
 (fig. <a href="03-the-visibility-graph-family.html#multiplex-visibility-graph">3.6</a>), and <span class="ec-lmtt-10x-x-109">plot_degree_image </span>shows a field with its degree image

@@ -40,7 +40,7 @@ Nile.
 </div>
 <h3 class="sectionHead" id="window-features-and-change-points"><span class="titlemark">6.1   </span> <a id="x8-560006.1"></a>Window features and change points</h3>
 <!-- l. 8 --><p class="noindent">The sliding-window pipeline of Ferenczi, Kummer and Abonyi [<a id="x8-56001"></a><a id="page.165"></a><a href="#X0-ferenczi_2026_sixsigma">2</a>] describes each window
-of width <!-- l. 8 --><math display="inline">m</math>
+of width <!-- l. 8 --><math display="inline"><mi>m</mi></math>
 by the structural measures of its graph (section <a href="04-measuring-visibility-graphs.html#global-and-node-features">4.4</a>) and, if the nodes are
 labelled, by the occupancy of the labels; earlier work used window graphs in
 a similar way to follow the evolution of a system [<a id="x8-56002"></a><a href="#X0-stephen_2015_vgts">37</a>]. The result is a
@@ -48,11 +48,11 @@ multivariate feature series indexed by the windows. With <span class="ec-lmtt-10
 a window is represented by its last observation, so that only past
 data are used — the causal setting of monitoring; <span class="ec-lmtt-10x-x-109">align="center" </span>is
 appropriate for retrospective segmentation. The paper notes a cost of
-<!-- l. 8 --><math display="inline"><mrow>O(N<msup><mrow>m</mrow><mrow>2</mrow></msup>)</mrow></math> for the
+<!-- l. 8 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><mi>N</mi><msup><mrow><mi>m</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math> for the
 window graphs; with the hereditary property and the linear HVG algorithm the window
-graphs cost <!-- l. 8 --><math display="inline">O(N)</math>
+graphs cost <!-- l. 8 --><math display="inline"><mi>O</mi><mo>(</mo><mi>N</mi><mo>)</mo></math>
 for the global construction plus the extraction of
-<!-- l. 8 --><math display="inline">O(m)</math> edges
+<!-- l. 8 --><math display="inline"><mi>O</mi><mo>(</mo><mi>m</mi><mo>)</mo></math> edges
 per window, and the features dominate the cost.
 </p><!-- l. 10 --><p class="indent">   Any change-point method can segment the feature series [<a id="x8-56003"></a><a href="#X0-truong_2020_review">58</a>]. <span class="ec-lmtt-10x-x-109">pelt</span>
 implements PELT [<a id="x8-56004"></a><a href="#X0-killick_2012_pelt">59</a>], which finds the segmentation that minimizes the sum of
@@ -60,12 +60,12 @@ implements PELT [<a id="x8-56004"></a><a href="#X0-killick_2012_pelt">59</a>], w
 
                                                                      
 the within-segment squared deviations from the segment means plus a penalty
-<!-- l. 10 --><math display="inline">β</math> per
+<!-- l. 10 --><math display="inline"><mi>β</mi></math> per
 change point, exactly and in expected linear time thanks to the pruning of candidate
 change points; the columns are standardized first and the default penalty is
-<!-- l. 10 --><math display="inline"><mrow>2d<mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->n</mrow></math> for
-<!-- l. 10 --><math display="inline">d</math> features
-and <!-- l. 10 --><math display="inline">n</math>
+<!-- l. 10 --><math display="inline"><mrow><mn>2</mn><mi>d</mi><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mi>n</mi></mrow></math> for
+<!-- l. 10 --><math display="inline"><mi>d</mi></math> features
+and <!-- l. 10 --><math display="inline"><mi>n</mi></math>
 windows. <span class="ec-lmtt-10x-x-109">binary_segmentation </span>is the greedy alternative; the <span class="ec-lmtt-10x-x-109">ruptures </span>package
 [<a id="x8-56005"></a><a href="#X0-truong_ruptures">60</a>] accepts the same feature tables.
 </p><!-- l. 12 --><p class="indent">   Figure <a href="#window-features-and-pelt">6.1</a> applies the pipeline to a series of four regimes — white noise, an
@@ -86,19 +86,18 @@ features of 50-point windows.</span> </span></figcaption><!-- tex4ht:label?: x8-
 <h3 class="sectionHead" id="divergence-profile"><span class="titlemark">6.2   </span> <a id="x8-570006.2"></a>Divergence profile</h3>
 <!-- l. 18 --><p class="noindent">The window features summarize each graph by a few numbers. A
 more direct comparison uses whole distributions. For every time point
-<!-- l. 18 --><math display="inline">τ</math>
+<!-- l. 18 --><math display="inline"><mi>τ</mi></math>
 the <span class="ec-lmri-10x-x-109">divergence profile </span>compares the graphs of the windows
-<!-- l. 18 --><math display="inline">[τ −m,τ)</math> and
-<!-- l. 18 --><math display="inline">[τ,τ + m)</math>,
+<!-- l. 18 --><math display="inline"><mo>[</mo><mi>τ</mi><mo>−</mo><mi>m</mi><mo>,</mo><mi>τ</mi><mo>)</mo></math> and
+<!-- l. 18 --><math display="inline"><mo>[</mo><mi>τ</mi><mo>,</mo><mi>τ</mi><mo>+</mo><mi>m</mi><mo>)</mo></math>,
 </p><table class="equation"><tr><td>
 <!-- l. 19 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x8-57001r1"></mstyle><!-- endlabel -->d(τ) = <mstyle mathvariant="normal"><mtext mathvariant="normal">JSD</mtext></mstyle>(<msub><mrow>P</mrow><mrow>[τ−m,τ)</mrow></msub>,<mspace class="thinspace" width="0.17em"></mspace><msub><mrow>P</mrow><mrow>[τ,τ+m)</mrow></msub>),
-</mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
-<!-- l. 22 --><p class="noindent">where <!-- l. 23 --><math display="inline">P</math> is the
+<mstyle class="label" id="x8-57001r1"></mstyle><!-- endlabel --><mi>d</mi><mo>(</mo><mi>τ</mi><mo>)</mo><mo>=</mo><mstyle mathvariant="normal"><mtext mathvariant="normal">JSD</mtext></mstyle><mo>(</mo><msub><mrow><mi>P</mi></mrow><mrow><mo>[</mo><mi>τ</mi><mo>−</mo><mi>m</mi><mo>,</mo><mi>τ</mi><mo>)</mo></mrow></msub><mo>,</mo><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>P</mi></mrow><mrow><mo>[</mo><mi>τ</mi><mo>,</mo><mi>τ</mi><mo>+</mo><mi>m</mi><mo>)</mo></mrow></msub><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
+<!-- l. 22 --><p class="noindent">where <!-- l. 23 --><math display="inline"><mi>P</mi></math> is the
 degree distribution or the motif profile of the window graph and JSD the Jensen–Shannon
 divergence in bits. Within a regime the two windows are exchangeable and
-<!-- l. 23 --><math display="inline">d</math> fluctuates at a level
-that decreases with <!-- l. 23 --><math display="inline">m</math>;
+<!-- l. 23 --><math display="inline"><mi>d</mi></math> fluctuates at a level
+that decreases with <!-- l. 23 --><math display="inline"><mi>m</mi></math>;
 at a change of dynamics it peaks. Because the HVG depends only on the order of
 the values, its profile ignores changes of level and scale and responds to changes
 of temporal structure; the NVG profile responds to level shifts as well (fig. <a href="#divergence-profiles">6.2</a>).
@@ -125,60 +124,55 @@ solvable.
    
 </p>
 <!-- l. 31 --><p class="noindent"><span class="paragraphHead" id="the-recursion"> <a id="x8-59000"></a><span class="ec-lmbx-10x-x-109">The recursion.</span></span>
-   For a partition into node sets <!-- l. 31 --><math display="inline">c</math>,
-the modularity with resolution <!-- l. 31 --><math display="inline">γ</math>
-and null model <!-- l. 31 --><math display="inline"><mrow>𝔼[<msub><mrow>A</mrow><mrow>ij</mrow></msub>]</mrow></math>
+   For a partition into node sets <!-- l. 31 --><math display="inline"><mi>c</mi></math>,
+the modularity with resolution <!-- l. 31 --><math display="inline"><mi>γ</mi></math>
+and null model <!-- l. 31 --><math display="inline"><mrow><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>]</mo></mrow></math>
 is a sum over the sets, </p><table class="equation"><tr><td>
 <!-- l. 32 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x8-59001r2"></mstyle><!-- endlabel -->Q =  <mfrac><mrow>1</mrow>
-<mrow>m</mrow></mfrac><msub><mrow>∑
-   </mrow><mrow>c</mrow></msub>[<msub><mrow>L</mrow><mrow>c</mrow></msub> −γ<mspace class="thinspace" width="0.17em"></mspace>𝔼[<msub><mrow>L</mrow><mrow>c</mrow></msub>]],<mspace class="qquad" width="2em"></mspace><msub><mrow>L</mrow><mrow>c</mrow></msub> =<msub><mrow> ∑
-   </mrow><mrow>i&lt;j∈c</mrow></msub><msub><mrow>A</mrow><mrow>ij</mrow></msub>,<mspace class="quad" width="1em"></mspace>𝔼[<msub><mrow>L</mrow><mrow>c</mrow></msub>] =<msub><mrow> ∑
-   </mrow><mrow>i&lt;j∈c</mrow></msub>𝔼[<msub><mrow>A</mrow><mrow>ij</mrow></msub>],
-</mrow></math></td><td class="eq-no">(6.2)</td></tr></table>
-<!-- l. 35 --><p class="noindent">where <!-- l. 36 --><math display="inline">m</math> is
+<mstyle class="label" id="x8-59001r2"></mstyle><!-- endlabel --><mi>Q</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>m</mi></mrow></mfrac><msub><mrow><mo>∑</mo></mrow><mrow><mi>c</mi></mrow></msub><mo>[</mo><msub><mrow><mi>L</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>−</mo><mi>γ</mi><mspace class="thinspace" width="0.17em"></mspace><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>L</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>]</mo><mo>]</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>L</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>∈</mo><mi>c</mi></mrow></msub><msub><mrow><mi>A</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>,</mo><mspace class="quad" width="1em"></mspace><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>L</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>]</mo><mo>=</mo><msub><mrow><mo>∑</mo></mrow><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>∈</mo><mi>c</mi></mrow></msub><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>]</mo><mo>,</mo></mrow></math></td><td class="eq-no">(6.2)</td></tr></table>
+<!-- l. 35 --><p class="noindent">where <!-- l. 36 --><math display="inline"><mi>m</mi></math> is
 the number (total weight) of edges [<a id="x8-59002"></a><a href="#X0-newman_2004_modularity">49</a>, <a id="x8-59003"></a><a href="#X0-newman_2006_modularity">50</a>]. If the sets are the segments
-<!-- l. 36 --><math display="inline">[a,b)</math> of a contiguous partition,
-the best value with <!-- l. 36 --><math display="inline">K</math>
-segments ending at <!-- l. 36 --><math display="inline">b</math>
+<!-- l. 36 --><math display="inline"><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> of a contiguous partition,
+the best value with <!-- l. 36 --><math display="inline"><mi>K</mi></math>
+segments ending at <!-- l. 36 --><math display="inline"><mi>b</mi></math>
                                                                      
 
                                                                      
 obeys </p><table class="equation"><tr><td>
 <!-- l. 37 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x8-59004r3"></mstyle><!-- endlabel --><msub><mrow>F</mrow><mrow>K</mrow></msub>(b) =<msub><mrow> max </mrow><mrow>a≤b−s</mrow></msub>[<msub><mrow>F</mrow><mrow>K−1</mrow></msub>(a) + q(a,b)],<mspace class="qquad" width="2em"></mspace><msub><mrow>F</mrow><mrow>0</mrow></msub>(0) = 0,
-</mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
-<!-- l. 40 --><p class="noindent">with <!-- l. 41 --><math display="inline">q(a,b)</math> the term
-of the segment <!-- l. 41 --><math display="inline">a..b −1</math>
-and <!-- l. 41 --><math display="inline">s</math>
+<mstyle class="label" id="x8-59004r3"></mstyle><!-- endlabel --><msub><mrow><mi>F</mi></mrow><mrow><mi>K</mi></mrow></msub><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo><msub><mrow><mi>max</mi></mrow><mrow><mi>a</mi><mo>≤</mo><mi>b</mi><mo>−</mo><mi>s</mi></mrow></msub><mo>[</mo><msub><mrow><mi>F</mi></mrow><mrow><mi>K</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>a</mi><mo>)</mo><mo>+</mo><mi>q</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>]</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>F</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
+<!-- l. 40 --><p class="noindent">with <!-- l. 41 --><math display="inline"><mi>q</mi><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo></math> the term
+of the segment <!-- l. 41 --><math display="inline"><mi>a</mi><mo>.</mo><mo>.</mo><mi>b</mi><mo>−</mo><mn>1</mn></math>
+and <!-- l. 41 --><math display="inline"><mi>s</mi></math>
 the minimal segment length. The internal edge counts of all segments ending at
-<!-- l. 41 --><math display="inline">b</math> follow from those
-ending at <!-- l. 41 --><math display="inline">b −1</math> by adding
-the edges of node <!-- l. 41 --><math display="inline">b −1</math>
+<!-- l. 41 --><math display="inline"><mi>b</mi></math> follow from those
+ending at <!-- l. 41 --><math display="inline"><mi>b</mi><mo>−</mo><mn>1</mn></math> by adding
+the edges of node <!-- l. 41 --><math display="inline"><mi>b</mi><mo>−</mo><mn>1</mn></math>
 to the earlier nodes and taking suffix sums, and the same holds for the expected counts; all
-<!-- l. 41 --><math display="inline">q(⋅,b)</math> are obtained
-in <!-- l. 41 --><math display="inline">O(N)</math>, and the
-whole table for <!-- l. 41 --><math display="inline"><mrow>K ≤<msub><mrow>K</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></math>
-in <!-- l. 41 --><math display="inline"><mrow>O(<msub><mrow>K</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><msup><mrow>N</mrow><mrow>2</mrow></msup>)</mrow></math> time
-and <!-- l. 41 --><math display="inline"><mrow>O(<msub><mrow>K</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub>N)</mrow></math>
+<!-- l. 41 --><math display="inline"><mi>q</mi><mo>(</mo><mo>⋅</mo><mo>,</mo><mi>b</mi><mo>)</mo></math> are obtained
+in <!-- l. 41 --><math display="inline"><mi>O</mi><mo>(</mo><mi>N</mi><mo>)</mo></math>, and the
+whole table for <!-- l. 41 --><math display="inline"><mrow><mi>K</mi><mo>≤</mo><msub><mrow><mi>K</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub></mrow></math>
+in <!-- l. 41 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><msub><mrow><mi>K</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><msup><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math> time
+and <!-- l. 41 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><msub><mrow><mi>K</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mi>N</mi><mo>)</mo></mrow></math>
 memory (algorithm <a href="#x8-59005r1">6.1</a>). The result is the certified optimum for every
-<!-- l. 41 --><math display="inline">K</math>; the
+<!-- l. 41 --><math display="inline"><mi>K</mi></math>; the
 test suite verifies it against exhaustive enumeration of all contiguous
 partitions.
 </p>
 <p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web4x.svg"/><a id="x8-59005r1"></a><a id="x8-59006r3"></a><a id="x8-59007r1"></a><a id="x8-59008r2"></a><a id="x8-59009r3"></a><a id="x8-59010r4"></a><a id="x8-59011r5"></a><a id="x8-59012r6"></a><a id="x8-59013r7"></a><a id="x8-59014r8"></a>
 <!-- l. 59 --></p><p class="noindent"><span class="paragraphHead" id="null-models"> <a id="x8-60000"></a><span class="ec-lmbx-10x-x-109">Null models.</span></span>
    With the configuration null model
-<!-- l. 59 --><math display="inline"><mrow>𝔼[<msub><mrow>A</mrow><mrow>ij</mrow></msub>] = <msub><mrow>k</mrow><mrow>i</mrow></msub><msub><mrow>k</mrow><mrow>j</mrow></msub>∕2m</mrow></math>,
+<!-- l. 59 --><math display="inline"><mrow><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>]</mo><mo>=</mo><msub><mrow><mi>k</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>∕</mo><mn>2</mn><mi>m</mi></mrow></math>,
 eq. (<a href="#x8-59001r2">6.2</a>) is the Newman–Girvan modularity, and the recursion handles it with
-<!-- l. 59 --><math display="inline"><mrow>𝔼[<msub><mrow>L</mrow><mrow>c</mrow></msub>] = <msubsup><mrow>D</mrow><mrow>c</mrow><mrow>2</mrow></msubsup>∕4m</mrow></math> up to the
-diagonal terms, <!-- l. 59 --><math display="inline"><msub><mrow>D</mrow><mrow>c</mrow></msub></math>
+<!-- l. 59 --><math display="inline"><mrow><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>L</mi></mrow><mrow><mi>c</mi></mrow></msub><mo>]</mo><mo>=</mo><msubsup><mrow><mi>D</mi></mrow><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>∕</mo><mn>4</mn><mi>m</mi></mrow></math> up to the
+diagonal terms, <!-- l. 59 --><math display="inline"><msub><mrow><mi>D</mi></mrow><mrow><mi>c</mi></mrow></msub></math>
 being the degree sum of the segment. For visibility graphs this
 null model is a poor reference: lines of sight are short, so cutting
 <span class="ec-lmri-10x-x-109">any </span>series into balanced pieces removes few edges and increases
-<!-- l. 59 --><math display="inline">Q</math>, and the
-profile <!-- l. 59 --><math display="inline"><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup></math> keeps
-rising with <!-- l. 59 --><math display="inline">K</math>
+<!-- l. 59 --><math display="inline"><mi>Q</mi></math>, and the
+profile <!-- l. 59 --><math display="inline"><msubsup><mrow><mi>Q</mi></mrow><mrow><mi>K</mi></mrow><mrow><mo>∗</mo></mrow></msubsup></math> keeps
+rising with <!-- l. 59 --><math display="inline"><mi>K</mi></math>
 (fig. <a href="#contiguous-modularity-segmentation">6.3</a>). The locality of the edges is part of what every visibility graph looks
 like, and should be part of the null model. Expert et al. [<a id="x8-60001"></a><a id="page.174"></a><a href="#X0-expert_2011_spatial">63</a>] faced the same
 problem in spatial networks and proposed null models in which the probability of
@@ -186,11 +180,10 @@ an edge depends on the distance between its end points. For visibility graphs th
 natural distance is the temporal one, and <span class="ec-lmtt-10x-x-109">modularity_segmentation </span>offers two
 such models: </p><table class="equation"><tr><td>
 <!-- l. 60 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x8-60002r4"></mstyle><!-- endlabel -->𝔼[<msub><mrow>A</mrow><mrow>ij</mrow></msub>] = f(<mrow><mo fence="true" form="prefix">|</mo><mrow>i −j</mrow><mo fence="true" form="postfix">|</mo></mrow>)<mspace class="quad" width="1em"></mspace>(<mstyle class="text"><mtext class="texttt" mathvariant="monospace">"𝚜𝚙𝚊𝚗"</mtext></mstyle>),<mspace class="qquad" width="2em"></mspace>𝔼[<msub><mrow>A</mrow><mrow>ij</mrow></msub>] = <msub><mrow>k</mrow><mrow>i</mrow></msub><msub><mrow>k</mrow><mrow>j</mrow></msub><mspace class="thinspace" width="0.17em"></mspace>g(<mrow><mo fence="true" form="prefix">|</mo><mrow>i −j</mrow><mo fence="true" form="postfix">|</mo></mrow>)<mspace class="quad" width="1em"></mspace>(<mstyle class="text"><mtext class="texttt" mathvariant="monospace">"𝚜𝚙𝚊𝚝𝚒𝚊𝚕"</mtext></mstyle>),
-</mrow></math></td><td class="eq-no">(6.4)</td></tr></table>
-<!-- l. 63 --><p class="noindent">where <!-- l. 64 --><math display="inline">f(d)</math> is the fraction of
-node pairs at distance <!-- l. 64 --><math display="inline">d</math>
-that are linked and <!-- l. 64 --><math display="inline">g(d)</math>
+<mstyle class="label" id="x8-60002r4"></mstyle><!-- endlabel --><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>]</mo><mo>=</mo><mi>f</mi><mo>(</mo><mrow><mo fence="true" form="prefix">|</mo><mrow><mi>i</mi><mo>−</mo><mi>j</mi></mrow><mo fence="true" form="postfix">|</mo></mrow><mo>)</mo><mspace class="quad" width="1em"></mspace><mo>(</mo><mstyle class="text"><mtext class="texttt" mathvariant="monospace">"𝚜𝚙𝚊𝚗"</mtext></mstyle><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>A</mi></mrow><mrow><mi>ij</mi></mrow></msub><mo>]</mo><mo>=</mo><msub><mrow><mi>k</mi></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>k</mi></mrow><mrow><mi>j</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>g</mi><mo>(</mo><mrow><mo fence="true" form="prefix">|</mo><mrow><mi>i</mi><mo>−</mo><mi>j</mi></mrow><mo fence="true" form="postfix">|</mo></mrow><mo>)</mo><mspace class="quad" width="1em"></mspace><mo>(</mo><mstyle class="text"><mtext class="texttt" mathvariant="monospace">"𝚜𝚙𝚊𝚝𝚒𝚊𝚕"</mtext></mstyle><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(6.4)</td></tr></table>
+<!-- l. 63 --><p class="noindent">where <!-- l. 64 --><math display="inline"><mi>f</mi><mo>(</mo><mi>d</mi><mo>)</mo></math> is the fraction of
+node pairs at distance <!-- l. 64 --><math display="inline"><mi>d</mi></math>
+that are linked and <!-- l. 64 --><math display="inline"><mi>g</mi><mo>(</mo><mi>d</mi><mo>)</mo></math>
 the degree-corrected (gravity-type) version, both estimated from the graph itself.
 Under the span null model a segment gains only if its observations see each other
 more often than observations at the same distances elsewhere in the series; a
@@ -199,10 +192,10 @@ stationary series has no such segments.
 </p>
 <!-- l. 66 --><p class="noindent"><span class="paragraphHead" id="the-number-of-segments"> <a id="x8-61000"></a><span class="ec-lmbx-10x-x-109">The number of segments.</span></span>
    Even with a good null model the optimum adapts to noise, so
-<!-- l. 66 --><math display="inline"><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup></math> increases
-slowly with <!-- l. 66 --><math display="inline">K</math>.
+<!-- l. 66 --><math display="inline"><msubsup><mrow><mi>Q</mi></mrow><mrow><mi>K</mi></mrow><mrow><mo>∗</mo></mrow></msubsup></math> increases
+slowly with <!-- l. 66 --><math display="inline"><mi>K</mi></math>.
 <span class="ec-lmtt-10x-x-109">n_segments="auto" </span>adds segments while the gain
-<!-- l. 66 --><math display="inline"><mrow><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup>−<msubsup><mrow>Q</mrow><mrow>K−1</mrow><mrow>∗</mrow></msubsup></mrow></math>
+<!-- l. 66 --><math display="inline"><mrow><msubsup><mrow><mi>Q</mi></mrow><mrow><mi>K</mi></mrow><mrow><mo>∗</mo></mrow></msubsup><mo>−</mo><msubsup><mrow><mi>Q</mi></mrow><mrow><mi>K</mi><mo>−</mo><mn>1</mn></mrow><mrow><mo>∗</mo></mrow></msubsup></mrow></math>
 exceeds the 95% quantile of the gains obtained for surrogate series (section <a href="04-measuring-visibility-graphs.html#surrogate-tests">4.6</a>):
 shuffled surrogates represent an uncorrelated stationary series, IAAFT surrogates
 a stationary linear process with the same spectrum and values. The IAAFT rule
@@ -273,11 +266,11 @@ visibility matrix with the two segments.</span> </span></figcaption><!-- tex4ht:
 <h3 class="sectionHead" id="the-visibility-scalogram"><span class="titlemark">6.6   </span> <a id="x8-650006.6"></a>The visibility scalogram</h3>
 <!-- l. 86 --><p class="noindent">Every window statistic depends on the window width.
 The <span class="ec-lmri-10x-x-109">visibility scalogram </span>computes a statistic for all widths
-<!-- l. 86 --><math display="inline">m</math> in a
+<!-- l. 86 --><math display="inline"><mi>m</mi></math> in a
 geometric grid and all window centres and displays the result as an image with
 time on the horizontal and width on a logarithmic vertical axis, like a
 wavelet scalogram. With the HVG tail exponent minus its i.i.d. value,
-<!-- l. 86 --><math display="inline"><mrow>λ −<mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>,
+<!-- l. 86 --><math display="inline"><mrow><mi>λ</mi><mo>−</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo></mrow></math>,
 persistent stretches appear in blue, chaotic or anti-persistent ones in vermilion, at
 the scale on which the behaviour becomes visible; change points appear as
 vertical edges whose sharpness grows with the width (fig. <a href="#visibility-scalogram">6.6</a>). Other statistics
@@ -288,7 +281,7 @@ pictures.
 <!-- l. 88 --><p class="noindent" id="visibility-scalogram"><img alt="Figure 6.6" class="exfig" src="figures/05_segmentation/plot_05_scalogram_1.png"/> <a id="x8-65001r6"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.6.  </span></span><span class="content"><span class="ec-lmr-10">A  series  of  four  regimes  (noise,  fractional  Gaussian  noise  with</span>
-<!-- l. 88 --><math display="inline">H = 0.85</math><span class="ec-lmr-10">,
+<!-- l. 88 --><math display="inline"><mi>H</mi><mo>=</mo><mn>0.85</mn></math><span class="ec-lmr-10">,
 logistic map, AR(1)) and its HVG tail-exponent scalogram; dashed: true change
 points.</span> </span></figcaption><!-- tex4ht:label?: x8-65001r6  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/05_segmentation/plot_05_scalogram.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_segmentation/plot_05_scalogram.html" target="_blank" rel="noopener">Example <code>plot_05_scalogram.py</code> in the gallery</a></p></figure>
@@ -302,9 +295,9 @@ points.</span> </span></figcaption><!-- tex4ht:label?: x8-65001r6  -->
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Divergence profile</span>: JSD of degree or motif distributions before and
    after each point; HVG ignores level shifts, NVG sees them.
    </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">Contiguous modularity</span>: exact <!-- l. 94 --><math display="inline"><mrow>O(<msub><mrow>K</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><msup><mrow>N</mrow><mrow>2</mrow></msup>)</mrow></math>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Contiguous modularity</span>: exact <!-- l. 94 --><math display="inline"><mrow><mi>O</mi><mo>(</mo><msub><mrow><mi>K</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><msup><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>)</mo></mrow></math>
    dynamic program; span and spatial null models remove the locality bias;
-   surrogate-calibrated <!-- l. 94 --><math display="inline">K</math>;
+   surrogate-calibrated <!-- l. 94 --><math display="inline"><mi>K</mi></math>;
    strong on level changes.
    </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Scalogram</span>: a statistic over all widths and positions.
@@ -317,8 +310,8 @@ points.</span> </span></figcaption><!-- tex4ht:label?: x8-65001r6  -->
 <span class="ec-lmtt-10x-x-109">modularity_segmentation</span>, <span class="ec-lmtt-10x-x-109">community_segmentation</span>, <span class="ec-lmtt-10x-x-109">scalogram</span>
 and <span class="ec-lmtt-10x-x-109">segmentation_scores </span>are in <span class="ec-lmtt-10x-x-109">visibgraph.segment</span>; the result of
 <span class="ec-lmtt-10x-x-109">modularity_segmentation </span>holds the optimal boundaries, the profile
-<!-- l. 102 --><math display="inline"><msubsup><mrow>Q</mrow><mrow>K</mrow><mrow>∗</mrow></msubsup></math> and the optimal
-segmentation for every <!-- l. 102 --><math display="inline">K</math>.
+<!-- l. 102 --><math display="inline"><msubsup><mrow><mi>Q</mi></mrow><mrow><mi>K</mi></mrow><mrow><mo>∗</mo></mrow></msubsup></math> and the optimal
+segmentation for every <!-- l. 102 --><math display="inline"><mi>K</mi></math>.
 </p>
 <!-- l. 104 --><pre class="lstinputlisting" id="listing-10"><span class="label"><a id="x8-66001r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">true = vg.datasets.regime_switching((300, 300, 300, 300), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">noise</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ar</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">chaos</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">periodic</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">random_state=1)</span> 
 </span><span class="label"><a id="x8-66002r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">wf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= vg.window_features(y, width=50, step=5, kind=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hvg</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">features=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">all</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">align=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">center</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 

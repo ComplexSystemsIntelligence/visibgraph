@@ -42,34 +42,34 @@ stream.
 <!-- l. 8 --><p class="noindent">A Shewhart chart [<a id="x7-43001"></a><a href="#X0-shewhart_1931_economic">18</a>, <a id="x7-43002"></a><a href="#X0-montgomery_2009_sqc">19</a>] compares each new observation of a process
 with limits derived from an in-control reference period (Phase
 I). For an individuals chart the centre line is the Phase-I mean
-<!-- l. 8 --><math display="inline">μ</math> and the
-limits are <!-- l. 8 --><math display="inline">μ ±3σ</math>,
-with <!-- l. 8 --><math display="inline">σ</math>
+<!-- l. 8 --><math display="inline"><mi>μ</mi></math> and the
+limits are <!-- l. 8 --><math display="inline"><mi>μ</mi><mo>±</mo><mn>3</mn><mi>σ</mi></math>,
+with <!-- l. 8 --><math display="inline"><mi>σ</mi></math>
 the Phase-I standard deviation or the average moving range divided by
-<!-- l. 8 --><math display="inline"><mrow><msub><mrow>d</mrow><mrow>2</mrow></msub> = 1.128</mrow></math>.
+<!-- l. 8 --><math display="inline"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>=</mo><mn>1.128</mn></mrow></math>.
 The band between the limits is divided into zones: C within
-<!-- l. 8 --><math display="inline">1σ</math> of the centre
-line, B between <!-- l. 8 --><math display="inline">1σ</math>
-and <!-- l. 8 --><math display="inline">2σ</math>, A
-between <!-- l. 8 --><math display="inline">2σ</math>
-and <!-- l. 8 --><math display="inline">3σ</math>,
+<!-- l. 8 --><math display="inline"><mn>1</mn><mi>σ</mi></math> of the centre
+line, B between <!-- l. 8 --><math display="inline"><mn>1</mn><mi>σ</mi></math>
+and <!-- l. 8 --><math display="inline"><mn>2</mn><mi>σ</mi></math>, A
+between <!-- l. 8 --><math display="inline"><mn>2</mn><mi>σ</mi></math>
+and <!-- l. 8 --><math display="inline"><mn>3</mn><mi>σ</mi></math>,
 on either side. Points beyond a limit are the classic signal; <span class="ec-lmri-10x-x-109">run rules </span>add
 patterns of zones that are unlikely when the process is in control. The four
 rules of the Western Electric handbook [<a id="x7-43003"></a><a href="#X0-westernelectric_1956_handbook">20</a>] are: (1) one point beyond
                                                                      
 
                                                                      
-<!-- l. 8 --><math display="inline">3σ</math>; (2) two of three
-consecutive points beyond <!-- l. 8 --><math display="inline">2σ</math>
+<!-- l. 8 --><math display="inline"><mn>3</mn><mi>σ</mi></math>; (2) two of three
+consecutive points beyond <!-- l. 8 --><math display="inline"><mn>2</mn><mi>σ</mi></math>
 on the same side; (3) four of five consecutive points beyond
-<!-- l. 8 --><math display="inline">1σ</math>
+<!-- l. 8 --><math display="inline"><mn>1</mn><mi>σ</mi></math>
 on the same side; (4) eight consecutive points on the same side of the
 centre line. Nelson [<a id="x7-43004"></a><a href="#X0-nelson_1984_tests">21</a>] extended the set to eight tests, adding trends
 (six points steadily increasing or decreasing), alternation (fourteen
 points alternating up and down), stratification (fifteen points within
-<!-- l. 8 --><math display="inline">1σ</math>)
+<!-- l. 8 --><math display="inline"><mn>1</mn><mi>σ</mi></math>)
 and mixtures (eight points on both sides with none within
-<!-- l. 8 --><math display="inline">1σ</math>), and
+<!-- l. 8 --><math display="inline"><mn>1</mn><mi>σ</mi></math>), and
 lengthened the run of rule 4 to nine points.
 </p><!-- l. 10 --><p class="indent">   Ferenczi et al. [<a id="x7-43005"></a><a id="page.120"></a><a href="#X0-ferenczi_2026_sixsigma">2</a>] split each of the four WE rules into an upward and
 a downward check. <span class="ec-lmtt-10x-x-109">western_electric </span>and <span class="ec-lmtt-10x-x-109">nelson_rules </span>return one
@@ -80,7 +80,7 @@ row per violation with the rule, the direction and the triggering window
 <!-- l. 12 --><p class="noindent" id="nelson-rules-on-a-control-chart"><img alt="Figure 5.1" class="exfig" src="figures/04_spc/plot_02_run_rules_1.png"/> <a id="x7-43006r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.1.    </span></span><span class="content"><span class="ec-lmr-10">A    chart    with    three    special    causes    (a    point    beyond</span>
-<!-- l. 12 --><math display="inline">3σ</math><span class="ec-lmr-10">,
+<!-- l. 12 --><math display="inline"><mn>3</mn><mi>σ</mi></math><span class="ec-lmr-10">,
 a run above the centre line, a trend) and the Nelson rules that fire; marker area is
 the HVG degree.</span> </span></figcaption><!-- tex4ht:label?: x7-43006r1  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/04_spc/plot_02_run_rules.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_spc/plot_02_run_rules.html" target="_blank" rel="noopener">Example <code>plot_02_run_rules.py</code> in the gallery</a></p></figure>
@@ -101,11 +101,11 @@ length) in which each WE rule, and any rule, fires at least once.</span> </span>
 <!-- l. 20 --><p class="noindent"><span class="head">
 <a id="x7-44001r1"></a>
 <span class="ec-lmbx-10x-x-109">Definition 5.1 </span>(Labelled visibility graph [<a id="x7-44002"></a><a id="page.126"></a><a href="#X0-ferenczi_2026_sixsigma">2</a>])<span class="ec-lmbx-10x-x-109">. </span> </span> A labelled visibility graph
-is a triple <!-- l. 21 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle> = (<mstyle mathvariant="script"><mtext mathvariant="script">𝒱 </mtext></mstyle>,<mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle>,<mstyle mathvariant="script"><mtext mathvariant="script">L</mtext></mstyle>)</mrow></math>
-in which every node carries a label <!-- l. 21 --><math display="inline"><mrow>ℓ(<msub><mrow>v</mrow><mrow>k</mrow></msub>) ∈<mstyle mathvariant="script"><mtext mathvariant="script">L</mtext></mstyle></mrow></math>
+is a triple <!-- l. 21 --><math display="inline"><mrow><mstyle mathvariant="script"><mtext mathvariant="script">𝒢</mtext></mstyle><mo>=</mo><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">𝒱 </mtext></mstyle><mo>,</mo><mstyle mathvariant="script"><mtext mathvariant="script">E</mtext></mstyle><mo>,</mo><mstyle mathvariant="script"><mtext mathvariant="script">L</mtext></mstyle><mo>)</mo></mrow></math>
+in which every node carries a label <!-- l. 21 --><math display="inline"><mrow><mi>ℓ</mi><mo>(</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo><mo>∈</mo><mstyle mathvariant="script"><mtext mathvariant="script">L</mtext></mstyle></mrow></math>
 from a finite alphabet. In an SPC-labelled graph the label is the zone of the
-observation, <!-- l. 21 --><math display="inline"><mrow>ℓ(<msub><mrow>v</mrow><mrow>k</mrow></msub>) = Z(<msub><mrow>y</mrow><mrow>k</mrow></msub>)</mrow></math>,
-computed with a Phase-I baseline <!-- l. 21 --><math display="inline">(μ,σ)</math>
+observation, <!-- l. 21 --><math display="inline"><mrow><mi>ℓ</mi><mo>(</mo><msub><mrow><mi>v</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo><mo>=</mo><mi>Z</mi><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow></math>,
+computed with a Phase-I baseline <!-- l. 21 --><math display="inline"><mo>(</mo><mi>μ</mi><mo>,</mo><mi>σ</mi><mo>)</mo></math>
 that is estimated once and then frozen.
 </p>
 </div>
@@ -117,34 +117,34 @@ that is estimated once and then frozen.
 codes.</span> </span></figcaption><!-- tex4ht:label?: x7-44003r1  -->
 <div class="tabular">
 <table class="tabular" id="TBL-7"><colgroup id="TBL-7-1g"><col id="TBL-7-1"/><col id="TBL-7-2"/><col id="TBL-7-3"/></colgroup><tr id="TBL-7-1-"><td class="td01" id="TBL-7-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Zone                                                                                                         </span></td><td class="td11" id="TBL-7-1-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Interval                                                                                                    </span></td><td class="td10" id="TBL-7-1-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">Code</span></td>
-</tr><tr id="TBL-7-2-"><td class="td01" id="TBL-7-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">LCL                                                                                                          </span></td><td class="td11" id="TBL-7-2-2" style="text-align:left; white-space:nowrap;"> <!-- l. 28 --><math display="inline">y &lt; μ −3σ</math> </td><td class="td10" id="TBL-7-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0   </span></td>
-</tr><tr id="TBL-7-3-"><td class="td01" id="TBL-7-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">A</span><!-- l. 29 --><math display="inline"><msup><mrow></mrow><mrow>−</mrow></msup></math> </td><td class="td11" id="TBL-7-3-2" style="text-align:left; white-space:nowrap;"> <!-- l. 29 --><math display="inline">μ −3σ ≤y &lt; μ −2σ</math> </td><td class="td10" id="TBL-7-3-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">1   </span></td>
-</tr><tr id="TBL-7-4-"><td class="td01" id="TBL-7-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">B</span><!-- l. 30 --><math display="inline"><msup><mrow></mrow><mrow>−</mrow></msup></math> </td><td class="td11" id="TBL-7-4-2" style="text-align:left; white-space:nowrap;"> <!-- l. 30 --><math display="inline">μ −2σ ≤y &lt; μ −σ</math> </td><td class="td10" id="TBL-7-4-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">2   </span></td>
-</tr><tr id="TBL-7-5-"><td class="td01" id="TBL-7-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">C</span><!-- l. 31 --><math display="inline"><msup><mrow></mrow><mrow>−</mrow></msup></math> </td><td class="td11" id="TBL-7-5-2" style="text-align:left; white-space:nowrap;"> <!-- l. 31 --><math display="inline">μ −σ ≤y ≤μ</math> </td><td class="td10" id="TBL-7-5-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">3   </span></td>
-</tr><tr id="TBL-7-6-"><td class="td01" id="TBL-7-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">C</span><!-- l. 32 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math> </td><td class="td11" id="TBL-7-6-2" style="text-align:left; white-space:nowrap;"> <!-- l. 32 --><math display="inline">μ &lt; y &lt; μ + σ</math> </td><td class="td10" id="TBL-7-6-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">4   </span></td>
-</tr><tr id="TBL-7-7-"><td class="td01" id="TBL-7-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">B</span><!-- l. 33 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math> </td><td class="td11" id="TBL-7-7-2" style="text-align:left; white-space:nowrap;"> <!-- l. 33 --><math display="inline">μ + σ ≤y &lt; μ + 2σ</math> </td><td class="td10" id="TBL-7-7-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">5   </span></td>
-</tr><tr id="TBL-7-8-"><td class="td01" id="TBL-7-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">A</span><!-- l. 34 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math> </td><td class="td11" id="TBL-7-8-2" style="text-align:left; white-space:nowrap;"> <!-- l. 34 --><math display="inline">μ + 2σ ≤y &lt; μ + 3σ</math> </td><td class="td10" id="TBL-7-8-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">6   </span></td>
-</tr><tr id="TBL-7-9-"><td class="td01" id="TBL-7-9-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">UCL                                                                                                          </span></td><td class="td11" id="TBL-7-9-2" style="text-align:left; white-space:nowrap;"> <!-- l. 35 --><math display="inline">y ≥μ + 3σ</math> </td><td class="td10" id="TBL-7-9-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">7   </span></td>
+</tr><tr id="TBL-7-2-"><td class="td01" id="TBL-7-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">LCL                                                                                                          </span></td><td class="td11" id="TBL-7-2-2" style="text-align:left; white-space:nowrap;"> <!-- l. 28 --><math display="inline"><mi>y</mi><mo>&lt;</mo><mi>μ</mi><mo>−</mo><mn>3</mn><mi>σ</mi></math> </td><td class="td10" id="TBL-7-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">0   </span></td>
+</tr><tr id="TBL-7-3-"><td class="td01" id="TBL-7-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">A</span><!-- l. 29 --><math display="inline"><msup><mrow></mrow><mrow><mo>−</mo></mrow></msup></math> </td><td class="td11" id="TBL-7-3-2" style="text-align:left; white-space:nowrap;"> <!-- l. 29 --><math display="inline"><mi>μ</mi><mo>−</mo><mn>3</mn><mi>σ</mi><mo>≤</mo><mi>y</mi><mo>&lt;</mo><mi>μ</mi><mo>−</mo><mn>2</mn><mi>σ</mi></math> </td><td class="td10" id="TBL-7-3-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">1   </span></td>
+</tr><tr id="TBL-7-4-"><td class="td01" id="TBL-7-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">B</span><!-- l. 30 --><math display="inline"><msup><mrow></mrow><mrow><mo>−</mo></mrow></msup></math> </td><td class="td11" id="TBL-7-4-2" style="text-align:left; white-space:nowrap;"> <!-- l. 30 --><math display="inline"><mi>μ</mi><mo>−</mo><mn>2</mn><mi>σ</mi><mo>≤</mo><mi>y</mi><mo>&lt;</mo><mi>μ</mi><mo>−</mo><mi>σ</mi></math> </td><td class="td10" id="TBL-7-4-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">2   </span></td>
+</tr><tr id="TBL-7-5-"><td class="td01" id="TBL-7-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">C</span><!-- l. 31 --><math display="inline"><msup><mrow></mrow><mrow><mo>−</mo></mrow></msup></math> </td><td class="td11" id="TBL-7-5-2" style="text-align:left; white-space:nowrap;"> <!-- l. 31 --><math display="inline"><mi>μ</mi><mo>−</mo><mi>σ</mi><mo>≤</mo><mi>y</mi><mo>≤</mo><mi>μ</mi></math> </td><td class="td10" id="TBL-7-5-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">3   </span></td>
+</tr><tr id="TBL-7-6-"><td class="td01" id="TBL-7-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">C</span><!-- l. 32 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math> </td><td class="td11" id="TBL-7-6-2" style="text-align:left; white-space:nowrap;"> <!-- l. 32 --><math display="inline"><mi>μ</mi><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mi>μ</mi><mo>+</mo><mi>σ</mi></math> </td><td class="td10" id="TBL-7-6-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">4   </span></td>
+</tr><tr id="TBL-7-7-"><td class="td01" id="TBL-7-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">B</span><!-- l. 33 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math> </td><td class="td11" id="TBL-7-7-2" style="text-align:left; white-space:nowrap;"> <!-- l. 33 --><math display="inline"><mi>μ</mi><mo>+</mo><mi>σ</mi><mo>≤</mo><mi>y</mi><mo>&lt;</mo><mi>μ</mi><mo>+</mo><mn>2</mn><mi>σ</mi></math> </td><td class="td10" id="TBL-7-7-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">5   </span></td>
+</tr><tr id="TBL-7-8-"><td class="td01" id="TBL-7-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">A</span><!-- l. 34 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math> </td><td class="td11" id="TBL-7-8-2" style="text-align:left; white-space:nowrap;"> <!-- l. 34 --><math display="inline"><mi>μ</mi><mo>+</mo><mn>2</mn><mi>σ</mi><mo>≤</mo><mi>y</mi><mo>&lt;</mo><mi>μ</mi><mo>+</mo><mn>3</mn><mi>σ</mi></math> </td><td class="td10" id="TBL-7-8-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">6   </span></td>
+</tr><tr id="TBL-7-9-"><td class="td01" id="TBL-7-9-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">UCL                                                                                                          </span></td><td class="td11" id="TBL-7-9-2" style="text-align:left; white-space:nowrap;"> <!-- l. 35 --><math display="inline"><mi>y</mi><mo>≥</mo><mi>μ</mi><mo>+</mo><mn>3</mn><mi>σ</mi></math> </td><td class="td10" id="TBL-7-9-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">7   </span></td>
 </tr></table> </div>
 </figure>
 </div>
 <!-- l. 39 --><p class="indent">   Table <a href="#the-eight-spc-zones-of-ferenczi-kummer-and-abonyi-ferenczisixsigma-and-their-codes">5.1</a> lists the zones. The intervals follow the paper; the paper writes
-C<!-- l. 39 --><math display="inline"><msup><mrow></mrow><mrow>−</mrow></msup></math> as
-<!-- l. 39 --><math display="inline">μ −σ &lt; y ≤μ</math>, which leaves the point
-<!-- l. 39 --><math display="inline">y = μ −σ</math> without a zone, and
-<span class="ec-lmtt-10x-x-109">spc_zones</span>assigns it to C<!-- l. 39 --><math display="inline"><msup><mrow></mrow><mrow>−</mrow></msup></math>.
+C<!-- l. 39 --><math display="inline"><msup><mrow></mrow><mrow><mo>−</mo></mrow></msup></math> as
+<!-- l. 39 --><math display="inline"><mi>μ</mi><mo>−</mo><mi>σ</mi><mo>&lt;</mo><mi>y</mi><mo>≤</mo><mi>μ</mi></math>, which leaves the point
+<!-- l. 39 --><math display="inline"><mi>y</mi><mo>=</mo><mi>μ</mi><mo>−</mo><mi>σ</mi></math> without a zone, and
+<span class="ec-lmtt-10x-x-109">spc_zones</span>assigns it to C<!-- l. 39 --><math display="inline"><msup><mrow></mrow><mrow><mo>−</mo></mrow></msup></math>.
 For continuous data such boundary cases have probability zero;
 for discretized measurements the convention is documented with the
 function. Run rules are read inclusively in the same way: “beyond
-<!-- l. 39 --><math display="inline">kσ</math>” means
-<!-- l. 39 --><math display="inline"> <mrow><mo fence="true" form="prefix">|</mo><mrow>y −μ</mrow><mo fence="true" form="postfix">|</mo></mrow> ≥kσ</math> on
+<!-- l. 39 --><math display="inline"><mi>k</mi><mi>σ</mi></math>” means
+<!-- l. 39 --><math display="inline"> <mrow><mo fence="true" form="prefix">|</mo><mrow><mi>y</mi><mo>−</mo><mi>μ</mi></mrow><mo fence="true" form="postfix">|</mo></mrow><mo>≥</mo><mi>k</mi><mi>σ</mi></math> on
 the given side.
 </p><!-- l. 41 --><p class="indent">   Figure <a href="#a-rule-window-as-a-labelled-hvg">5.3</a> reproduces the case study of the paper: a
 window of ten points containing a rule-2 violation. The two
-A<!-- l. 41 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
+A<!-- l. 41 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
 observations become the hubs of the HVG (degree 4, against 1–3 for the other nodes) and
 see each other over two steps; in the zone-aggregated graph this appears as a self-loop
-of zone A<!-- l. 41 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
+of zone A<!-- l. 41 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
 with mean span 2, the signature that the paper uses to separate clustered
 extremes from isolated outliers and from sustained runs.
 </p>
@@ -154,9 +154,9 @@ extremes from isolated outliers and from sustained runs.
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.3.    </span></span><span class="content"><span class="ec-lmr-10">Case    study    of    a    rule-2    violation    (benchmark    series
 120,    samples    10–19):    control    chart    with    marker    area    proportional
 to   the   degree,   labelled   HVG   with   the   lines   of   sight   of   the   two
-A</span><!-- l. 43 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
+A</span><!-- l. 43 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
 <span class="ec-lmr-10">points,         and         the         zone-aggregated         HVG         with         the
-A</span><!-- l. 43 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
+A</span><!-- l. 43 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
 <span class="ec-lmr-10">self-visibility.</span> </span></figcaption><!-- tex4ht:label?: x7-44005r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/04_spc/plot_01_labelled_hvg.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_spc/plot_01_labelled_hvg.html" target="_blank" rel="noopener">Example <code>plot_01_labelled_hvg.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="aggregate-networks-and-the-zone-ladder"><span class="titlemark">5.3   </span> <a id="x7-450005.3"></a>Aggregate networks and the zone ladder</h3>
@@ -164,16 +164,16 @@ A</span><!-- l. 43 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></
    
 </p>
 <!-- l. 49 --><p class="noindent"><span class="paragraphHead" id="the-state-transition-network"> <a id="x7-46000"></a><span class="ec-lmbx-10x-x-109">The state transition network</span></span>
-<!-- l. 49 --><math display="inline"><mrow><msub><mrow>G</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">state</mtext></mstyle></mrow></msub> = (<mstyle mathvariant="script"><mtext mathvariant="script">L</mtext></mstyle>,<msub><mrow>E</mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">state</mtext></mstyle></mrow></msub>)</mrow></math> has
-an edge <!-- l. 49 --><math display="inline">a →b</math>
+<!-- l. 49 --><math display="inline"><mrow><msub><mrow><mi>G</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">state</mtext></mstyle></mrow></msub><mo>=</mo><mo>(</mo><mstyle mathvariant="script"><mtext mathvariant="script">L</mtext></mstyle><mo>,</mo><msub><mrow><mi>E</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">state</mtext></mstyle></mrow></msub><mo>)</mo></mrow></math> has
+an edge <!-- l. 49 --><math display="inline"><mi>a</mi><mo>→</mo><mi>b</mi></math>
 for every pair of consecutive observations in zones
-<!-- l. 49 --><math display="inline">a</math> and
-<!-- l. 49 --><math display="inline">b</math>.
+<!-- l. 49 --><math display="inline"><mi>a</mi></math> and
+<!-- l. 49 --><math display="inline"><mi>b</mi></math>.
 With <span class="ec-lmri-10x-x-109">frequency </span>weighting the weight is the number of transitions; self-loops
 measure persistence, the signature of runs. The paper also mentions a weighting
 by the hierarchical distance between zones without giving a formula;
 <span class="ec-lmtt-10x-x-109">state_transition_network </span>implements it as the frequency multiplied by
-<!-- l. 49 --><math display="inline"> <mrow><mo fence="true" form="prefix">|</mo><mrow>a −b</mrow><mo fence="true" form="postfix">|</mo></mrow></math>, the
+<!-- l. 49 --><math display="inline"> <mrow><mo fence="true" form="prefix">|</mo><mrow><mi>a</mi><mo>−</mo><mi>b</mi></mrow><mo fence="true" form="postfix">|</mo></mrow></math>, the
 number of zone boundaries crossed, so that large jumps dominate and persistence
 gets zero weight; the third option is the transition probability of a first-order
 Markov chain.
@@ -181,9 +181,9 @@ Markov chain.
 </p>
 <!-- l. 51 --><p class="noindent"><span class="paragraphHead" id="the-zoneaggregated-visibility-graph"> <a id="x7-47000"></a><span class="ec-lmbx-10x-x-109">The zone-aggregated visibility graph</span></span>
    sums the visibility edges over the pairs of zones: the weight of the edge
-<!-- l. 51 --><math display="inline">{a,b}</math> is the number
-of edges <!-- l. 51 --><math display="inline">(i,j)</math>
-with <!-- l. 51 --><math display="inline"><mrow>{<msub><mrow>ℓ</mrow><mrow>i</mrow></msub>,<msub><mrow>ℓ</mrow><mrow>j</mrow></msub>}= {a,b}</mrow></math>,
+<!-- l. 51 --><math display="inline"><mo>{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>}</mo></math> is the number
+of edges <!-- l. 51 --><math display="inline"><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo></math>
+with <!-- l. 51 --><math display="inline"><mrow><mo>{</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>ℓ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>}</mo><mo>=</mo><mo>{</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>}</mo></mrow></math>,
 and the edge carries the mean, minimum and maximum span. Self-loops record
 <span class="ec-lmri-10x-x-109">self-visibility</span>: observations of the same zone that see each other.
    
@@ -193,11 +193,11 @@ and the edge carries the mean, minimum and maximum span. Self-loops record
 vertical ladder from LCL to UCL with node area proportional to occupancy;
 transitions are arcs on the left, visibility arcs on the right, coloured by mean
 span. Each rule leaves a recognizable trace. A rule-4 window has a heavy self-loop
-of C<!-- l. 53 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
+of C<!-- l. 53 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
 on the transition side; a rule-1 window has an occupied limit
 zone with long lines of sight to everything; rule 2 shows
-A<!-- l. 53 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math> self-visibility;
-rule 3 a dense B<!-- l. 53 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
+A<!-- l. 53 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math> self-visibility;
+rule 3 a dense B<!-- l. 53 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
 block.
 </p>
 <figure class="figure">
@@ -214,27 +214,26 @@ because they are frequent, and an extreme value is a hub because it is extreme.
 To see what the graph adds, the observed counts must be compared
 with what the labels alone imply. Consider the null model in which the
 labels are permuted at random over the nodes of the fixed graph. With
-<!-- l. 59 --><math display="inline"><msub><mrow>n</mrow><mrow>a</mrow></msub></math> nodes of
-class <!-- l. 59 --><math display="inline">a</math>
-among <!-- l. 59 --><math display="inline">N</math> and
-<!-- l. 59 --><math display="inline">E</math> edges, an edge
-joins classes <!-- l. 59 --><math display="inline">a≠b</math> with
-probability <!-- l. 59 --><math display="inline"><mrow>2<msub><mrow>n</mrow><mrow>a</mrow></msub><msub><mrow>n</mrow><mrow>b</mrow></msub>∕(N(N −1))</mrow></math> and
-two nodes of class <!-- l. 59 --><math display="inline">a</math>
-with probability <!-- l. 59 --><math display="inline"><mrow><msub><mrow>n</mrow><mrow>a</mrow></msub>(<msub><mrow>n</mrow><mrow>a</mrow></msub> −1)∕(N(N −1))</mrow></math>,
+<!-- l. 59 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub></math> nodes of
+class <!-- l. 59 --><math display="inline"><mi>a</mi></math>
+among <!-- l. 59 --><math display="inline"><mi>N</mi></math> and
+<!-- l. 59 --><math display="inline"><mi>E</mi></math> edges, an edge
+joins classes <!-- l. 59 --><math display="inline"><mi>a</mi><mo>≠</mo><mi>b</mi></math> with
+probability <!-- l. 59 --><math display="inline"><mrow><mn>2</mn><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub><msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>∕</mo><mo>(</mo><mi>N</mi><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>)</mo></mrow></math> and
+two nodes of class <!-- l. 59 --><math display="inline"><mi>a</mi></math>
+with probability <!-- l. 59 --><math display="inline"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>−</mo><mn>1</mn><mo>)</mo><mo>∕</mo><mo>(</mo><mi>N</mi><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>)</mo></mrow></math>,
 so </p><table class="equation"><tr><td>
 <!-- l. 60 --><math class="equation" display="block"><mrow>
-<mstyle class="label" id="x7-49001r1"></mstyle><!-- endlabel -->𝔼[<msub><mrow>C</mrow><mrow>ab</mrow></msub>] = E<mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow>2<msub><mrow>n</mrow><mrow>a</mrow></msub><msub><mrow>n</mrow><mrow>b</mrow></msub></mrow>
-<mrow>N(N −1)</mrow></mfrac><mspace class="quad" width="1em"></mspace>(a≠b),<mspace class="qquad" width="2em"></mspace>𝔼[<msub><mrow>C</mrow><mrow>aa</mrow></msub>] = E<mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow><msub><mrow>n</mrow><mrow>a</mrow></msub>(<msub><mrow>n</mrow><mrow>a</mrow></msub> −1)</mrow>
-<mrow>N(N −1)</mrow></mfrac> ,
-</mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
-<!-- l. 63 --><p class="noindent">where <!-- l. 64 --><math display="inline"><msub><mrow>C</mrow><mrow>ab</mrow></msub></math>
+<mstyle class="label" id="x7-49001r1"></mstyle><!-- endlabel --><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>C</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>]</mo><mo>=</mo><mi>E</mi><mspace class="thinspace" width="0.17em"></mspace> <mfrac><mrow><mn>2</mn><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub><msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub></mrow>
+<mrow><mi>N</mi><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mspace class="quad" width="1em"></mspace><mo>(</mo><mi>a</mi><mo>≠</mo><mi>b</mi><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>C</mi></mrow><mrow><mi>aa</mi></mrow></msub><mo>]</mo><mo>=</mo><mi>E</mi><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>−</mo><mn>1</mn><mo>)</mo></mrow>
+<mrow><mi>N</mi><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
+<!-- l. 63 --><p class="noindent">where <!-- l. 64 --><math display="inline"><msub><mrow><mi>C</mi></mrow><mrow><mi>ab</mi></mrow></msub></math>
 is the number of edges between the classes. <span class="ec-lmtt-10x-x-109">label_enrichment</span>
 reports the observed counts, the expectations eq. (<a href="#x7-49001r1">5.1</a>), the ratio
-<!-- l. 64 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub>((<msub><mrow>C</mrow><mrow>ab</mrow></msub> + <mfrac><mrow>1</mrow>
-<mrow>2</mrow></mfrac>)∕(𝔼[<msub><mrow>C</mrow><mrow>ab</mrow></msub>] + <mfrac><mrow>1</mrow>
-<mrow>2</mrow></mfrac>))</mrow></math> and, on request,
-permutation <!-- l. 64 --><math display="inline">z</math>-scores.
+<!-- l. 64 --><math display="inline"><mrow><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub><mo>(</mo><mo>(</mo><msub><mrow><mi>C</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>+</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mo>∕</mo><mo>(</mo><mi>𝔼</mi><mo>[</mo><msub><mrow><mi>C</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>]</mo><mo>+</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mo>)</mo></mrow></math> and, on request,
+permutation <!-- l. 64 --><math display="inline"><mi>z</mi></math>-scores.
 A positive value means that two zones see each other more often than their
 frequencies explain.
                                                                      
@@ -242,17 +241,17 @@ frequencies explain.
                                                                      
 </p><!-- l. 66 --><p class="indent">   Figure <a href="#visibility-enrichment-between-zones">5.5</a> averages the enrichment over 300
 benchmark windows per class. Rule-2 windows show strong
-A<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>–A<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
+A<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>–A<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
 over-visibility; rule-3 windows an over-visible
-B<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math> block; rule-4
-windows a positive C<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
+B<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math> block; rule-4
+windows a positive C<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
 block; control windows are nearly neutral. In the single
 rule-2 window of the parameter study, the permutation
-<!-- l. 66 --><math display="inline">z</math>-scores rank
-A<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>–A<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
-(<!-- l. 66 --><math display="inline">z = 2.10</math>) and
-B<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>–A<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
-(<!-- l. 66 --><math display="inline">z = 2.03</math>)
+<!-- l. 66 --><math display="inline"><mi>z</mi></math>-scores rank
+A<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>–A<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
+(<!-- l. 66 --><math display="inline"><mi>z</mi><mo>=</mo><mn>2.10</mn></math>) and
+B<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>–A<!-- l. 66 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
+(<!-- l. 66 --><math display="inline"><mi>z</mi><mo>=</mo><mn>2.03</mn></math>)
 first. The enrichment is thus a direct, quantitative form of the paper’s
 observation that rule violations leave signatures in the labelled graph, freed from
 the trivial part of the correspondence.
@@ -260,9 +259,9 @@ the trivial part of the correspondence.
 <figure class="figure">
 <!-- l. 68 --><p class="noindent" id="visibility-enrichment-between-zones"><img alt="Figure 5.5" class="exfig" src="figures/04_spc/plot_04_label_enrichment_1.png"/> <a id="x7-49002r5"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.5. </span></span><span class="content"><span class="ec-lmr-10">Mean </span><!-- l. 68 --><math display="inline"><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow>2</mrow></msub></math>
-<span class="ec-lmr-10">enrichment of visibility between zones (C</span><!-- l. 68 --><math display="inline"><msup><mrow></mrow><mrow>−</mrow></msup></math>
-<span class="ec-lmr-10">to A</span><!-- l. 68 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.5. </span></span><span class="content"><span class="ec-lmr-10">Mean </span><!-- l. 68 --><math display="inline"><msub><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --></mrow><mrow><mn>2</mn></mrow></msub></math>
+<span class="ec-lmr-10">enrichment of visibility between zones (C</span><!-- l. 68 --><math display="inline"><msup><mrow></mrow><mrow><mo>−</mo></mrow></msup></math>
+<span class="ec-lmr-10">to A</span><!-- l. 68 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
 <span class="ec-lmr-10">shown) in 20-point event windows, 300 windows per class.</span> </span></figcaption><!-- tex4ht:label?: x7-49002r5  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/04_spc/plot_04_label_enrichment.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_spc/plot_04_label_enrichment.html" target="_blank" rel="noopener">Example <code>plot_04_label_enrichment.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="visibility-and-the-average-run-length"><span class="titlemark">5.5   </span> <a id="x7-500005.5"></a>Visibility and the average run length</h3>
@@ -273,16 +272,16 @@ the statement precise for a control limit.
 <div class="newtheorem">
 <!-- l. 74 --><p class="noindent"><span class="head">
 <a id="x7-50001r1"></a>
-<span class="ec-lmbx-10x-x-109">Proposition 5.1 </span>(Run lengths from visibility spans)<span class="ec-lmbx-10x-x-109">. </span> </span> Let <!-- l. 75 --><math display="inline">u</math>
-be a level and let <!-- l. 75 --><math display="inline">i &lt; j</math>
-be consecutive exceedances, <!-- l. 75 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>i</mrow></msub> ≥u</mrow></math>,
-<!-- l. 75 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>j</mrow></msub> ≥u</mrow></math>
-and <!-- l. 75 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>k</mrow></msub> &lt; u</mrow></math>
-for <!-- l. 75 --><math display="inline">i &lt; k &lt; j</math>.
-Then <!-- l. 75 --><math display="inline">i</math>
-and <!-- l. 75 --><math display="inline">j</math>
+<span class="ec-lmbx-10x-x-109">Proposition 5.1 </span>(Run lengths from visibility spans)<span class="ec-lmbx-10x-x-109">. </span> </span> Let <!-- l. 75 --><math display="inline"><mi>u</mi></math>
+be a level and let <!-- l. 75 --><math display="inline"><mi>i</mi><mo>&lt;</mo><mi>j</mi></math>
+be consecutive exceedances, <!-- l. 75 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>≥</mo><mi>u</mi></mrow></math>,
+<!-- l. 75 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>≥</mo><mi>u</mi></mrow></math>
+and <!-- l. 75 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>&lt;</mo><mi>u</mi></mrow></math>
+for <!-- l. 75 --><math display="inline"><mi>i</mi><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mi>j</mi></math>.
+Then <!-- l. 75 --><math display="inline"><mi>i</mi></math>
+and <!-- l. 75 --><math display="inline"><mi>j</mi></math>
 are adjacent in the HVG and in the NVG. Consequently the times between
-successive alarms of the limit <!-- l. 75 --><math display="inline">u</math>
+successive alarms of the limit <!-- l. 75 --><math display="inline"><mi>u</mi></math>
 are exactly the spans of the visibility edges that join consecutive exceedances,
 and their mean is the empirical ARL of the limit.
 </p>
@@ -291,11 +290,11 @@ and their mean is the empirical ARL of the limit.
 </p>
 <div class="proof">
 <!-- l. 79 --><p class="indent"> <span class="head">
-<span class="ec-lmri-10x-x-109">Proof.</span> </span>For <!-- l. 79 --><math display="inline">i &lt; k &lt; j</math>,
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>For <!-- l. 79 --><math display="inline"><mi>i</mi><mo>&lt;</mo><mi>k</mi><mo>&lt;</mo><mi>j</mi></math>,
                                                                      
 
                                                                      
-<!-- l. 79 --><math display="inline"><mrow><msub><mrow>y</mrow><mrow>k</mrow></msub> &lt; u ≤min(<msub><mrow>y</mrow><mrow>i</mrow></msub>,<msub><mrow>y</mrow><mrow>j</mrow></msub>)</mrow></math>,
+<!-- l. 79 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>&lt;</mo><mi>u</mi><mo>≤</mo><mi>min</mi><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo></mrow></math>,
 which is the horizontal criterion eq. (<a href="02-foundations.html#x4-14006r2">2.2</a>). The HVG is a subgraph of the
 NVG (proposition <a href="02-foundations.html#x4-15001r1">2.1</a>).                                                                  □
 </p>
@@ -303,10 +302,10 @@ NVG (proposition <a href="02-foundations.html#x4-15001r1">2.1</a>).            
 <!-- l. 82 --><p class="indent">   For a lower limit the same holds in the bottom graph. <span class="ec-lmtt-10x-x-109">visibility_run_lengths</span>
 reads the run lengths off the edges, and the test suite checks that they coincide with
 those computed directly from the series. For in-control normal data the one-sided
-ARL of the <!-- l. 82 --><math display="inline">3σ</math>
-limit is <!-- l. 82 --><math display="inline"><mrow>1∕(1 −<mi mathvariant="normal">Φ</mi>(3)) = 740.8</mrow></math>
+ARL of the <!-- l. 82 --><math display="inline"><mn>3</mn><mi>σ</mi></math>
+limit is <!-- l. 82 --><math display="inline"><mrow><mn>1</mn><mo>∕</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mo>(</mo><mn>3</mn><mo>)</mo><mo>)</mo><mo>=</mo><mn>740.8</mn></mrow></math>
 (370.4 for both limits together [<a id="x7-50002"></a><a id="page.141"></a><a href="#X0-montgomery_2009_sqc">19</a>]); fig. <a href="#run-lengths-from-hvg-spans">5.6</a> reproduces it from the HVG of
-<!-- l. 82 --><math display="inline"><mrow>5 ⋅1<msup><mrow>0</mrow><mrow>5</mrow></msup></mrow></math>
+<!-- l. 82 --><math display="inline"><mrow><mn>5</mn><mo>⋅</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mn>5</mn></mrow></msup></mrow></math>
 observations, together with the geometric distribution of the run lengths and the
 ARL of lower limits.
 </p>
@@ -314,12 +313,12 @@ ARL of lower limits.
 <!-- l. 84 --><p class="noindent" id="run-lengths-from-hvg-spans"><img alt="Figure 5.6" class="exfig" src="figures/04_spc/plot_05_run_lengths_1.png"/> <a id="x7-50003r6"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.6.         </span></span><span class="content"><span class="ec-lmr-10">Left:         run         lengths         of         the         upper</span>
-<!-- l. 84 --><math display="inline">3σ</math>
+<!-- l. 84 --><math display="inline"><mn>3</mn><mi>σ</mi></math>
 <span class="ec-lmr-10">limit                read                off                the                HVG                of</span>
-<!-- l. 84 --><math display="inline"><mrow>5 ⋅1<msup><mrow>0</mrow><mrow>5</mrow></msup></mrow></math>
+<!-- l. 84 --><math display="inline"><mrow><mn>5</mn><mo>⋅</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mn>5</mn></mrow></msup></mrow></math>
 <span class="ec-lmr-10">normal values, against the geometric law. Right: one-sided ARL against the limit,
 mean                   HVG                   span                   (dots)                   and</span>
-<!-- l. 84 --><math display="inline"><mrow>1∕(1 −<mi mathvariant="normal">Φ</mi>(k))</mrow></math>
+<!-- l. 84 --><math display="inline"><mrow><mn>1</mn><mo>∕</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">Φ</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>)</mo></mrow></math>
 <span class="ec-lmr-10">(line).</span> </span></figcaption><!-- tex4ht:label?: x7-50003r6  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/04_spc/plot_05_run_lengths.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_spc/plot_05_run_lengths.html" target="_blank" rel="noopener">Example <code>plot_05_run_lengths.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="the-sixsigma-benchmark"><span class="titlemark">5.6   </span> <a id="x7-510005.6"></a>The six-sigma benchmark</h3>
@@ -328,9 +327,9 @@ values. For every series the Phase-I statistics (mean, sample standard deviation
 are computed and frozen; then either nothing is injected (control, 1000
 series) or exactly one WE violation of rule 1–4, upward or downward
 with equal probability (1000 series per rule). A rule-1 point is pushed
-<!-- l. 88 --><math display="inline">0.05</math>–<!-- l. 88 --><math display="inline">0.8σ</math>
+<!-- l. 88 --><math display="inline"><mn>0.05</mn></math>–<!-- l. 88 --><math display="inline"><mn>0.8</mn><mi>σ</mi></math>
 beyond a limit; for rules 2–4 the injected values are kept below
-<!-- l. 88 --><math display="inline">2.9σ</math> so
+<!-- l. 88 --><math display="inline"><mn>2.9</mn><mi>σ</mi></math> so
 that they do not also trigger rule 1. The ground truth is the injector, not a
 detector. <span class="ec-lmtt-10x-x-109">load_six_sigma_benchmark </span>ports the published generator line by line
 and draws from private NumPy and Python generators in the order
@@ -386,18 +385,18 @@ together.
 <div class="table">
 <!-- l. 105 --><p class="indent"> </p><figure class="float" id="x7-52003r2"><span id="test-accuracy-mean-standard-deviation-over-five-splits-on-the-regenerated-benchmark-five-classes-chance-level-is-the-we-rule-engine-reaches-on-whole-series"></span>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 5.2.                     </span></span><span class="content"><span class="ec-lmr-10">Test                     accuracy                     (mean</span>
-<!-- l. 106 --><math display="inline">±</math>
+<!-- l. 106 --><math display="inline"><mo>±</mo></math>
 <span class="ec-lmr-10">standard deviation over five splits) on the regenerated benchmark, five classes.
 Chance level is 0.20; the WE rule engine reaches 0.546 on whole series.</span> </span></figcaption><!-- tex4ht:label?: x7-52003r2  -->
 <div class="tabular">
 <table class="tabular" id="TBL-8"><colgroup id="TBL-8-1g"><col id="TBL-8-1"/><col id="TBL-8-2"/><col id="TBL-8-3"/><col id="TBL-8-4"/><col id="TBL-8-5"/></colgroup><tr id="TBL-8-1-"><td class="td01" id="TBL-8-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" colspan="2" id="TBL-8-1-2" style="text-align:center; white-space:nowrap;"> <div class="multicolumn" style="text-align:center; white-space:nowrap;"><span class="ec-lmr-10">whole series</span></div> </td><td class="td11" colspan="2" id="TBL-8-1-4" style="text-align:center; white-space:nowrap;"> <div class="multicolumn" style="text-align:center; white-space:nowrap;"><span class="ec-lmr-10">event windows (10 points)</span></div>
 </td></tr><tr id="TBL-8-2-"><td class="td01" id="TBL-8-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Feature set                      </span></td><td class="td11" id="TBL-8-2-2" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">tree                                                     </span></td><td class="td11" id="TBL-8-2-3" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">forest                                                    </span></td><td class="td11" id="TBL-8-2-4" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">tree                                                     </span></td><td class="td10" id="TBL-8-2-5" style="text-align:center; white-space:nowrap;"> <span class="ec-lmr-10">forest                                                  </span></td>
-</tr><tr id="TBL-8-3-"><td class="td01" id="TBL-8-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">structure (paper)              </span></td><td class="td11" id="TBL-8-3-2" style="text-align:center; white-space:nowrap;"> <!-- l. 110 --><math display="inline">0.205 ±0.012</math> </td><td class="td11" id="TBL-8-3-3" style="text-align:center; white-space:nowrap;"> <!-- l. 110 --><math display="inline">0.209 ±0.008</math> </td><td class="td11" id="TBL-8-3-4" style="text-align:center; white-space:nowrap;"> <!-- l. 110 --><math display="inline">0.226 ±0.012</math> </td><td class="td10" id="TBL-8-3-5" style="text-align:center; white-space:nowrap;"> <!-- l. 110 --><math display="inline">0.233 ±0.013</math></td>
-</tr><tr id="TBL-8-4-"><td class="td01" id="TBL-8-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">zone counts                     </span></td><td class="td11" id="TBL-8-4-2" style="text-align:center; white-space:nowrap;"> <!-- l. 111 --><math display="inline">0.451 ±0.015</math> </td><td class="td11" id="TBL-8-4-3" style="text-align:center; white-space:nowrap;"> <!-- l. 111 --><math display="inline">0.531 ±0.007</math> </td><td class="td11" id="TBL-8-4-4" style="text-align:center; white-space:nowrap;"> <!-- l. 111 --><math display="inline">0.786 ±0.007</math> </td><td class="td10" id="TBL-8-4-5" style="text-align:center; white-space:nowrap;"> <!-- l. 111 --><math display="inline">0.800 ±0.006</math></td>
-</tr><tr id="TBL-8-5-"><td class="td01" id="TBL-8-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">structure + counts (paper) </span></td><td class="td11" id="TBL-8-5-2" style="text-align:center; white-space:nowrap;"> <!-- l. 112 --><math display="inline">0.407 ±0.008</math> </td><td class="td11" id="TBL-8-5-3" style="text-align:center; white-space:nowrap;"> <!-- l. 112 --><math display="inline">0.505 ±0.010</math> </td><td class="td11" id="TBL-8-5-4" style="text-align:center; white-space:nowrap;"> <!-- l. 112 --><math display="inline">0.754 ±0.008</math> </td><td class="td10" id="TBL-8-5-5" style="text-align:center; white-space:nowrap;"> <!-- l. 112 --><math display="inline">0.817 ±0.007</math></td>
-</tr><tr id="TBL-8-6-"><td class="td01" id="TBL-8-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">counts + zone visibility      </span></td><td class="td11" id="TBL-8-6-2" style="text-align:center; white-space:nowrap;"> <!-- l. 113 --><math display="inline">0.425 ±0.004</math> </td><td class="td11" id="TBL-8-6-3" style="text-align:center; white-space:nowrap;"> <!-- l. 113 --><math display="inline">0.557 ±0.012</math> </td><td class="td11" id="TBL-8-6-4" style="text-align:center; white-space:nowrap;"> <!-- l. 113 --><math display="inline">0.802 ±0.006</math> </td><td class="td10" id="TBL-8-6-5" style="text-align:center; white-space:nowrap;"> <!-- l. 113 --><math display="inline">0.850 ±0.008</math></td>
-</tr><tr id="TBL-8-7-"><td class="td01" id="TBL-8-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">counts + transitions          </span></td><td class="td11" id="TBL-8-7-2" style="text-align:center; white-space:nowrap;"> <!-- l. 114 --><math display="inline">0.433 ±0.021</math> </td><td class="td11" id="TBL-8-7-3" style="text-align:center; white-space:nowrap;"> <!-- l. 114 --><math display="inline">0.554 ±0.010</math> </td><td class="td11" id="TBL-8-7-4" style="text-align:center; white-space:nowrap;"> <!-- l. 114 --><math display="inline">0.776 ±0.009</math> </td><td class="td10" id="TBL-8-7-5" style="text-align:center; white-space:nowrap;"> <!-- l. 114 --><math display="inline">0.858 ±0.006</math></td>
-</tr><tr id="TBL-8-8-"><td class="td01" id="TBL-8-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">all                                  </span></td><td class="td11" id="TBL-8-8-2" style="text-align:center; white-space:nowrap;"> <!-- l. 115 --><math display="inline">0.445 ±0.019</math> </td><td class="td11" id="TBL-8-8-3" style="text-align:center; white-space:nowrap;"> <!-- l. 115 --><math display="inline">0.566 ±0.017</math> </td><td class="td11" id="TBL-8-8-4" style="text-align:center; white-space:nowrap;"> <!-- l. 115 --><math display="inline">0.794 ±0.012</math> </td><td class="td10" id="TBL-8-8-5" style="text-align:center; white-space:nowrap;"> <!-- l. 115 --><math display="inline">0.866 ±0.007</math></td>
+</tr><tr id="TBL-8-3-"><td class="td01" id="TBL-8-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">structure (paper)              </span></td><td class="td11" id="TBL-8-3-2" style="text-align:center; white-space:nowrap;"> <!-- l. 110 --><math display="inline"><mn>0.205</mn><mo>±</mo><mn>0.012</mn></math> </td><td class="td11" id="TBL-8-3-3" style="text-align:center; white-space:nowrap;"> <!-- l. 110 --><math display="inline"><mn>0.209</mn><mo>±</mo><mn>0.008</mn></math> </td><td class="td11" id="TBL-8-3-4" style="text-align:center; white-space:nowrap;"> <!-- l. 110 --><math display="inline"><mn>0.226</mn><mo>±</mo><mn>0.012</mn></math> </td><td class="td10" id="TBL-8-3-5" style="text-align:center; white-space:nowrap;"> <!-- l. 110 --><math display="inline"><mn>0.233</mn><mo>±</mo><mn>0.013</mn></math></td>
+</tr><tr id="TBL-8-4-"><td class="td01" id="TBL-8-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">zone counts                     </span></td><td class="td11" id="TBL-8-4-2" style="text-align:center; white-space:nowrap;"> <!-- l. 111 --><math display="inline"><mn>0.451</mn><mo>±</mo><mn>0.015</mn></math> </td><td class="td11" id="TBL-8-4-3" style="text-align:center; white-space:nowrap;"> <!-- l. 111 --><math display="inline"><mn>0.531</mn><mo>±</mo><mn>0.007</mn></math> </td><td class="td11" id="TBL-8-4-4" style="text-align:center; white-space:nowrap;"> <!-- l. 111 --><math display="inline"><mn>0.786</mn><mo>±</mo><mn>0.007</mn></math> </td><td class="td10" id="TBL-8-4-5" style="text-align:center; white-space:nowrap;"> <!-- l. 111 --><math display="inline"><mn>0.800</mn><mo>±</mo><mn>0.006</mn></math></td>
+</tr><tr id="TBL-8-5-"><td class="td01" id="TBL-8-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">structure + counts (paper) </span></td><td class="td11" id="TBL-8-5-2" style="text-align:center; white-space:nowrap;"> <!-- l. 112 --><math display="inline"><mn>0.407</mn><mo>±</mo><mn>0.008</mn></math> </td><td class="td11" id="TBL-8-5-3" style="text-align:center; white-space:nowrap;"> <!-- l. 112 --><math display="inline"><mn>0.505</mn><mo>±</mo><mn>0.010</mn></math> </td><td class="td11" id="TBL-8-5-4" style="text-align:center; white-space:nowrap;"> <!-- l. 112 --><math display="inline"><mn>0.754</mn><mo>±</mo><mn>0.008</mn></math> </td><td class="td10" id="TBL-8-5-5" style="text-align:center; white-space:nowrap;"> <!-- l. 112 --><math display="inline"><mn>0.817</mn><mo>±</mo><mn>0.007</mn></math></td>
+</tr><tr id="TBL-8-6-"><td class="td01" id="TBL-8-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">counts + zone visibility      </span></td><td class="td11" id="TBL-8-6-2" style="text-align:center; white-space:nowrap;"> <!-- l. 113 --><math display="inline"><mn>0.425</mn><mo>±</mo><mn>0.004</mn></math> </td><td class="td11" id="TBL-8-6-3" style="text-align:center; white-space:nowrap;"> <!-- l. 113 --><math display="inline"><mn>0.557</mn><mo>±</mo><mn>0.012</mn></math> </td><td class="td11" id="TBL-8-6-4" style="text-align:center; white-space:nowrap;"> <!-- l. 113 --><math display="inline"><mn>0.802</mn><mo>±</mo><mn>0.006</mn></math> </td><td class="td10" id="TBL-8-6-5" style="text-align:center; white-space:nowrap;"> <!-- l. 113 --><math display="inline"><mn>0.850</mn><mo>±</mo><mn>0.008</mn></math></td>
+</tr><tr id="TBL-8-7-"><td class="td01" id="TBL-8-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">counts + transitions          </span></td><td class="td11" id="TBL-8-7-2" style="text-align:center; white-space:nowrap;"> <!-- l. 114 --><math display="inline"><mn>0.433</mn><mo>±</mo><mn>0.021</mn></math> </td><td class="td11" id="TBL-8-7-3" style="text-align:center; white-space:nowrap;"> <!-- l. 114 --><math display="inline"><mn>0.554</mn><mo>±</mo><mn>0.010</mn></math> </td><td class="td11" id="TBL-8-7-4" style="text-align:center; white-space:nowrap;"> <!-- l. 114 --><math display="inline"><mn>0.776</mn><mo>±</mo><mn>0.009</mn></math> </td><td class="td10" id="TBL-8-7-5" style="text-align:center; white-space:nowrap;"> <!-- l. 114 --><math display="inline"><mn>0.858</mn><mo>±</mo><mn>0.006</mn></math></td>
+</tr><tr id="TBL-8-8-"><td class="td01" id="TBL-8-8-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">all                                  </span></td><td class="td11" id="TBL-8-8-2" style="text-align:center; white-space:nowrap;"> <!-- l. 115 --><math display="inline"><mn>0.445</mn><mo>±</mo><mn>0.019</mn></math> </td><td class="td11" id="TBL-8-8-3" style="text-align:center; white-space:nowrap;"> <!-- l. 115 --><math display="inline"><mn>0.566</mn><mo>±</mo><mn>0.017</mn></math> </td><td class="td11" id="TBL-8-8-4" style="text-align:center; white-space:nowrap;"> <!-- l. 115 --><math display="inline"><mn>0.794</mn><mo>±</mo><mn>0.012</mn></math> </td><td class="td10" id="TBL-8-8-5" style="text-align:center; white-space:nowrap;"> <!-- l. 115 --><math display="inline"><mn>0.866</mn><mo>±</mo><mn>0.007</mn></math></td>
 </tr></table> </div>
 </figure>
 </div>
@@ -444,8 +443,8 @@ test split and the twelve most important features.</span> </span></figcaption><!
 qualitative findings: rule 1 is recognized almost perfectly, the remaining confusions
 are between neighbouring rules and with the control class. The most important
 features are the occupancies of the limit and A zones and visibility counts such as
-A<!-- l. 131 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>–A<!-- l. 131 --><math display="inline"><msup><mrow></mrow><mrow>+</mrow></msup></math>
-and C<!-- l. 131 --><math display="inline"><msup><mrow></mrow><mrow>−</mrow></msup></math>–C<!-- l. 131 --><math display="inline"><msup><mrow></mrow><mrow>−</mrow></msup></math>,
+A<!-- l. 131 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>–A<!-- l. 131 --><math display="inline"><msup><mrow></mrow><mrow><mo>+</mo></mrow></msup></math>
+and C<!-- l. 131 --><math display="inline"><msup><mrow></mrow><mrow><mo>−</mo></mrow></msup></math>–C<!-- l. 131 --><math display="inline"><msup><mrow></mrow><mrow><mo>−</mo></mrow></msup></math>,
 the signatures of rules 2 and 4.
    
 </p>

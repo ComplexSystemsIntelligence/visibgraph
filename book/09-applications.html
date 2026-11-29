@@ -35,20 +35,20 @@ population (section <a href="07-visualization.html#dashboard-and-interactive-fi
 </p>
 </div>
 <h3 class="sectionHead" id="visibility-along-the-route-to-chaos"><span class="titlemark">9.1   </span> <a id="x11-830009.1"></a>Visibility along the route to chaos</h3>
-<!-- l. 8 --><p class="noindent">The logistic map <!-- l. 8 --><math display="inline"><mrow><msub><mrow>x</mrow><mrow>t+1</mrow></msub> = r<msub><mrow>x</mrow><mrow>t</mrow></msub>(1 −<msub><mrow>x</mrow><mrow>t</mrow></msub>)</mrow></math>
+<!-- l. 8 --><p class="noindent">The logistic map <!-- l. 8 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>r</mi><msub><mrow><mi>x</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>(</mo><mn>1</mn><mo>−</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>)</mo></mrow></math>
 [<a id="x11-83001"></a><a id="page.221"></a><a href="#X0-may_1976_logistic">42</a>] passes through a cascade of period doublings to chaos as
-<!-- l. 8 --><math display="inline">r</math> grows,
+<!-- l. 8 --><math display="inline"><mi>r</mi></math> grows,
 with periodic windows inside the chaotic band. Luque et al. [<a id="x11-83002"></a><a href="#X0-luque_2011_feigenbaum">71</a>] described the
 HVGs of its orbits — the Feigenbaum graphs — and showed that their properties
 follow the bifurcation structure universally. Figure <a href="#visibility-along-the-route-to-chaos1">9.1</a> computes, for 400 values of
-<!-- l. 8 --><math display="inline">r</math> between 3.4
+<!-- l. 8 --><math display="inline"><mi>r</mi></math> between 3.4
 and 4, the HVG of an orbit of 4000 points after a transient. The mean degree follows the
-period through <!-- l. 8 --><math display="inline"><mrow><mover accent="true"><mrow>k</mrow><mo accent="true">¯</mo></mover> = 4(1 − <mfrac><mrow>1</mrow>
-<mrow>2T</mrow></mfrac>)</mrow></math>
+period through <!-- l. 8 --><math display="inline"><mrow><mover accent="true"><mrow><mi>k</mi></mrow><mo accent="true">¯</mo></mover><mo>=</mo><mn>4</mn><mo>(</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>2</mn><mi>T</mi></mrow></mfrac><mo>)</mo></mrow></math>
 (proposition <a href="02-foundations.html#x4-16007r5">2.5</a>): 3 for period 2, 3.5 for period 4, 3.33 in the period-3 window
-near <!-- l. 8 --><math display="inline">r = 3.83</math>,
+near <!-- l. 8 --><math display="inline"><mi>r</mi><mo>=</mo><mn>3.83</mn></math>,
 and close to 4 in the chaotic band. The tail exponent stays below the i.i.d. value
-<!-- l. 8 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>
+<!-- l. 8 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo></mrow></math>
 throughout the chaotic region. The bifurcation diagram is recovered from the
 graphs alone.
 </p>
@@ -57,8 +57,8 @@ graphs alone.
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.1. </span></span><span class="content"><span class="ec-lmr-10">Logistic map: bifurcation diagram (top), mean degree of the HVG
 of the orbit with the periodic references (middle), and HVG tail exponent with</span>
-<!-- l. 10 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits -->(3∕2)</mrow></math>
-<span class="ec-lmr-10">(bottom), against </span><!-- l. 10 --><math display="inline">r</math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x11-83003r1  -->
+<!-- l. 10 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>3</mn><mo>∕</mo><mn>2</mn><mo>)</mo></mrow></math>
+<span class="ec-lmr-10">(bottom), against </span><!-- l. 10 --><math display="inline"><mi>r</mi></math><span class="ec-lmr-10">.</span></span></figcaption><!-- tex4ht:label?: x11-83003r1  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/visibgraph/blob/gh-pages/notebooks/auto_examples/07_applications/plot_01_bifurcation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_applications/plot_01_bifurcation.html" target="_blank" rel="noopener">Example <code>plot_01_bifurcation.py</code> in the gallery</a></p></figure>
 <h3 class="sectionHead" id="monitoring-the-tennessee-eastman-process"><span class="titlemark">9.2   </span> <a id="x11-840009.2"></a>Monitoring the Tennessee Eastman process</h3>
 <!-- l. 14 --><p class="noindent">The Tennessee Eastman process [<a id="x11-84001"></a><a id="page.224"></a><a href="#X0-downs_1993_tep">72</a>] is a standard benchmark of industrial
@@ -70,7 +70,7 @@ estimated on the normal training run (500 samples) with the sample
 standard deviation and frozen; every variable of the test run is labelled
 with its SPC zones; for causal windows of 20 samples three statistics
 are computed: the share of variables with an observation beyond the
-<!-- l. 14 --><math display="inline">3σ</math>
+<!-- l. 14 --><math display="inline"><mn>3</mn><mi>σ</mi></math>
 limits, the share of observations in zone A or beyond, and the average edge
 overlap of the multiplex HVG of the standardized variables.
 </p>
@@ -133,7 +133,7 @@ cross-validation.</span> </span></figcaption><!-- tex4ht:label?: x11-85001r3  --
 </span><span class="label"><a id="x11-85004r34"></a></span><span style="color:#000000">                                        <span class="ec-lmtt-9">label_features=(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">counts</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">visibility</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">transitions</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
 <span class="label"><a id="x11-85005r35"></a></span><span style="color:#000000">                     <span class="ec-lmtt-9">RandomForestClassifier(n_estimators=300, random_state=0))</span> 
 </span><span class="label"><a id="x11-85006r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= cross_val_score(pipe, X, y, cv=5)</span> 
-</span><span class="label"><a id="x11-85007r37"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HVG</span></span><span style="color:#008662"> <span class="ec-lmtt-9">features + frozen-baseline SPC labels: accuracy {scores.mean():.3f}</span> <!-- l. 37 --><math display="inline">±</math> <span class="ec-lmtt-9">{scores.std():.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+</span><span class="label"><a id="x11-85007r37"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HVG</span></span><span style="color:#008662"> <span class="ec-lmtt-9">features + frozen-baseline SPC labels: accuracy {scores.mean():.3f}</span> <!-- l. 37 --><math display="inline"><mo>±</mo></math> <span class="ec-lmtt-9">{scores.std():.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre>
 <div class="box summarybox">
 <!-- l. 28 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Applications</span>

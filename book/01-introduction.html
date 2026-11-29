@@ -98,9 +98,9 @@ changes.
 of a series have network counterparts [<a href="#X0-lacasa_2008_vg">1</a>, <a id="x3-8001"></a><a href="#X0-luque_2009_hvg">9</a>, <a id="x3-8002"></a><a href="#X0-lacasa_2010_chaos">11</a>]. A periodic series maps
 to a regular graph whose mean degree is a function of the period [<a id="x3-8003"></a><a href="#X0-nunez_2012_periodicity">10</a>].
 Uncorrelated noise maps to an HVG with the exponential degree distribution
-<!-- l. 22 --><math display="inline"><mrow>P(k) = <mfrac><mrow>1</mrow>
-<mrow>3</mrow></mfrac><msup><mrow>(<mfrac><mrow>2</mrow>
-<mrow>3</mrow></mfrac>)</mrow><mrow>k−2</mrow></msup></mrow></math>,
+<!-- l. 22 --><math display="inline"><mrow><mi>P</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>3</mn></mrow></mfrac><msup><mrow><mo>(</mo><mfrac><mrow><mn>2</mn></mrow>
+<mrow><mn>3</mn></mrow></mfrac><mo>)</mo></mrow><mrow><mi>k</mi><mo>−</mo><mn>2</mn></mrow></msup></mrow></math>,
 independent of the distribution of the values [<a href="#X0-luque_2009_hvg">9</a>]. Correlated stochastic processes
 give steeper, chaotic processes flatter exponential tails [<a href="#X0-lacasa_2010_chaos">11</a>]. Fractional Brownian
 motion maps to a scale-free NVG whose exponent depends linearly on the Hurst
@@ -212,8 +212,8 @@ the gallery.
 <h3 class="sectionHead" id="conventions"><span class="titlemark">1.6   </span> <a id="x3-110001.6"></a>Conventions</h3>
 <!-- l. 77 --><p class="noindent">The book and the software use the same notation (table <a href="02-foundations.html#notation-used-in-the-book-the-docstrings-and-the-code">2.1</a>). Nodes
 are numbered from 0 in code and from 1 in formulas. An edge
-<!-- l. 77 --><math display="inline">(i,j)</math> is always
-stored with <!-- l. 77 --><math display="inline">i &lt; j</math>;
+<!-- l. 77 --><math display="inline"><mo>(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo>)</mo></math> is always
+stored with <!-- l. 77 --><math display="inline"><mi>i</mi><mo>&lt;</mo><mi>j</mi></math>;
 directed graphs read it in the direction of time. Every plotting function returns
 the Matplotlib axes or figure it drew on [<a id="x3-11001"></a><a id="page.22"></a><a href="#X0-hunter_2007_matplotlib">26</a>]. Every algorithm that the book
 describes as exact is checked in the test suite of the package against a
