@@ -1,0 +1,34 @@
+\chapter{Applications}\label{ch:apps}
+\begin{roadmap}
+This chapter applies the toolbox to three problems of different kinds: the route to chaos of the logistic map, read off the visibility graphs of its orbits; the monitoring of the Tennessee Eastman process with SPC-labelled and multiplex visibility graphs; and the classification of control chart patterns with visibility features in a scikit-learn pipeline. Further applications appear in earlier chapters: the Nile change point (\cref{sec:seg:nile}), the sunspot cycles (\cref{sec:viz:horizons}) and the lynx population (\cref{sec:viz:dashboard}).
+\end{roadmap}
+
+\section{Visibility along the route to chaos}\label{sec:apps:chaos}
+
+The logistic map $x_{t+1}=rx_t(1-x_t)$ \cite{may:1976:logistic} passes through a cascade of period doublings to chaos as $r$ grows, with periodic windows inside the chaotic band. Luque et al.\ \cite{luque:2011:feigenbaum} described the HVGs of its orbits --- the Feigenbaum graphs --- and showed that their properties follow the bifurcation structure universally. \Cref{fig:apps:bifurcation} computes, for 400 values of $r$ between 3.4 and 4, the HVG of an orbit of 4000 points after a transient. The mean degree follows the period through $\bar k=4(1-\frac{1}{2T})$ (\cref{prop:found:periodic}): 3 for period 2, 3.5 for period 4, 3.33 in the period-3 window near $r=3.83$, and close to 4 in the chaotic band. The tail exponent stays below the i.i.d.\ value $\ln(3/2)$ throughout the chaotic region. The bifurcation diagram is recovered from the graphs alone.
+
+\exfig{07_applications/plot_01_bifurcation_1}[Visibility along the route to chaos]{Logistic map: bifurcation diagram (top), mean degree of the HVG of the orbit with the periodic references (middle), and HVG tail exponent with $\ln(3/2)$ (bottom), against $r$.}{apps:bifurcation}
+
+\section{Monitoring the Tennessee Eastman process}\label{sec:apps:tep}
+
+The Tennessee Eastman process \cite{downs:1993:tep} is a standard benchmark of industrial process monitoring: 52 variables (41 measurements and 11 manipulated variables) sampled every three minutes, with test runs of 960 samples in which a fault is introduced after eight hours (sample 160) \cite{chiang:2001:fdd}. We monitor a run with fault 1, a step in the A/C feed ratio, as follows. The Phase-I baseline of every variable is estimated on the normal training run (500 samples) with the sample standard deviation and frozen; every variable of the test run is labelled with its SPC zones; for causal windows of 20 samples three statistics are computed: the share of variables with an observation beyond the $3\sigma$ limits, the share of observations in zone A or beyond, and the average edge overlap of the multiplex HVG of the standardized variables.
+
+\exfig{07_applications/plot_02_tennessee_eastman_1}[Tennessee Eastman, fault 1]{Tennessee Eastman process, fault 1: observations in zone A or beyond for the 20 most affected variables (top), shares of variables beyond the limits and of observations in zone A or beyond (middle), multiplex edge overlap (bottom); dashed: introduction of the fault.}{apps:tep}
+
+\Cref{fig:apps:tep} shows the result. Before the fault 5\% of the variables touch a limit within a window and 4.7\% of the observations lie in zone A or beyond; after the fault the shares rise to 39\% and 32\%, and the heatmap shows which variables leave their zones first. The multiplex edge overlap hardly changes for this fault (0.21 before, 0.22 after): the step changes the levels of many variables but not how their order structures co-vary. Across the faults shipped with the package the zone-based statistic responds most strongly to fault 6 (A feed loss) and identifies the reactor cooling water flow (XMV10) as the variable most affected by faults 4 and 11, both of which act on the reactor cooling water. Two cautions apply. Process variables are autocorrelated, which inflates run rules 2--4 that assume independent observations; zone counts with a standard-deviation baseline remain calm before the fault, while a moving-range baseline, which underestimates the variability of slowly drifting variables, produces frequent false alarms. And the statistics shown are monitoring indicators, not a fault diagnosis method; they complement multivariate statistical monitoring rather than replace it.
+
+\section{Visibility features in a pipeline}\label{sec:apps:sklearn}
+
+The classic control chart patterns --- normal, cyclic, increasing and decreasing trends, upward and downward shifts --- are a standard test of pattern recognition on control charts. With \code{VisibilityFeatures} in a scikit-learn pipeline, a random forest is cross-validated on 360 series of 60 points (\cref{fig:apps:sklearn}). The results confirm the conclusion of \cref{ch:spc} from a different angle. The structural features of the HVG alone reach only 0.49 accuracy in five-fold cross-validation, adding motifs does not help, and SPC zone counts computed with a baseline estimated from each series itself do not help either (0.49): trends and shifts change the level, which neither the HVG nor a per-series baseline can see. With the zones computed from the frozen in-control baseline (mean 30, standard deviation 2) the accuracy rises to 0.98, and the label-aware features (zone counts, zone visibility and transitions) reach 0.99. The frozen Phase-I baseline, a principle of statistical process control that the six-sigma approach carries over to visibility graphs, is what makes the labels informative.
+
+\exfig[0.62\textwidth]{07_applications/plot_03_sklearn_pipeline_1}[Control chart patterns]{Confusion matrix of the six control chart patterns, HVG features with frozen-baseline SPC labels and label-aware visibility counts, random forest, five-fold cross-validation.}{apps:sklearn}
+
+\pysnippet{examples/07_applications/plot_03_sklearn_pipeline.py}{pipeline}
+
+\begin{summarybox}{Applications}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Route to chaos}: the mean degree of the HVG recovers the periods of the logistic map; the tail exponent marks chaos.
+\item \textbf{Tennessee Eastman}: frozen baselines and SPC zones per variable; zone statistics and multiplex overlap in causal windows.
+\item \textbf{Control chart patterns}: visibility features in a pipeline; frozen-baseline labels raise the accuracy from 0.49 to 0.99.
+\end{itemize}
+\end{summarybox}

@@ -1,0 +1,102 @@
+\chapter{The visibility graph family}\label{ch:family}
+\begin{roadmap}
+The natural and horizontal criteria are the two ends of a larger family. This chapter presents its members in the order in which they modify the basic idea: reading the edges in the direction of time and weighting them; tolerating blocking observations (limited penetrable graphs); restricting the angle of view (parametric graphs); combining views from above and below (difference, bottom and dual-perspective graphs); restricting the horizon and building graphs window by window or online; several channels at once (multiplex graphs); and two-dimensional fields (image visibility graphs). The chapter ends with three other series-to-network mappings that serve as points of comparison.
+\end{roadmap}
+
+\section{Directed and weighted graphs}\label{sec:family:directed}
+
+A visibility graph is undirected by construction, but time has a direction. Orienting every edge from the earlier to the later observation splits the degree into the number of visible observations in the past, $\kin_i=\abs{\{j<i:(j,i)\in\Es\}}$, and in the future, $\kout_i=\abs{\{j>i:(i,j)\in\Es\}}$ \cite{lacasa:2012:irreversibility}. For a time-reversible process the two distributions coincide; for the HVG of uncorrelated data both are $2^{-k}$ (\cref{prop:found:dhvg}). Their divergence is the irreversibility measure of \cref{sec:measures:irreversibility}. \Cref{fig:family:directed} contrasts a reversible linear process with the logistic map: the chaotic map, which stretches and folds, produces different numbers of links to the past and to the future.
+
+\exfig{02_family/plot_01_directed_weighted_1}[In- and out-degrees]{In- and out-degree distributions of the directed HVG of an AR(1) process (reversible) and of the logistic map at $r=4$ (irreversible), with the Kullback--Leibler divergence of the two.}{family:directed}
+
+Edge weights add the geometry of the lines of sight. \code{visibgraph} derives them from the edge array on demand (\code{G.weight(name)}): the \emph{span} $\tau_{ij}=t_j-t_i$, the time during which two observations see each other and the edge weight proposed by Ferenczi, Kummer and Abonyi \cite{ferenczi:2026:sixsigma}; the index span $j-i$; the Euclidean length; the slope and its angle $\arctan s_{ij}$; the absolute angle; the absolute difference $\abs{y_j-y_i}$; and the view angle of \cref{sec:family:parametric}. The weighted degree (strength) $\sum_j w_{ij}$ with span weights is the total visibility time of an observation; peaks have large strengths.
+
+\section{Limited penetrable graphs}\label{sec:family:penetrable}
+
+Visibility is fragile: a single spike blocks every line of sight across it. The \emph{limited penetrable} graphs tolerate up to $\rho$ blocking observations \cite{zhou:2012:lpvg,gao:2016:mlphvg}. In the horizontal version (LPHVG) nodes $i<j$ are adjacent if at most $\rho$ intermediate observations satisfy $y_k\ge\min(y_i,y_j)$; in the natural version (LPVG) if at most $\rho$ lie on or above the line of sight. With $\rho=0$ they reduce to the HVG and NVG. For uncorrelated series the LPHVG has the exponential degree distribution \cite{wang:2018:lphvg}
+\begin{equation}
+P(k)=\frac{1}{2\rho+3}\Bigl(\frac{2\rho+2}{2\rho+3}\Bigr)^{k-2\rho-2},\qquad k\ge2\rho+2,
+\label{eq:family:lphvg}
+\end{equation}
+with tail exponent $\lambda=\ln\frac{2\rho+3}{2\rho+2}$ and mean degree $4(\rho+1)$. \Cref{fig:family:lphvg} reproduces the law for $\rho=0,\dots,3$; the measured mean degrees, given in the legend, are within 0.01 of $4(\rho+1)$.
+
+\exfig[0.7\textwidth]{02_family/plot_02_penetrable_1}[LPHVG of white noise]{Degree distributions of the LPHVG of $6\cdot10^4$ i.i.d.\ values (dots) against \cref{eq:family:lphvg} (lines) for $\rho=0,\dots,3$.}{family:lphvg}
+
+The algorithms exploit the structure of the criteria. For the LPHVG, seen from node $i$, nothing beyond the $(\rho+1)$-th later observation that is at least as high as $y_i$ can be visible, which bounds the scan; within the bound the blockers of each candidate are counted with a vectorized comparison or a sorted list. For the LPVG an observation $j$ is visible from $i$ if fewer than $\rho+1$ intermediate slopes $s_{ik}$ are at least $s_{ij}$; keeping the $\rho+1$ largest slopes seen so far in a heap decides this in $O(\log\rho)$ per candidate. Both builders are tested against the brute-force definition. \Cref{fig:family:spikes} shows the intended use: six spikes cut the HVG of a correlated series into isolated pieces, while the LPHVG with $\rho=1$ looks through them.
+
+\exfig{02_family/plot_02_penetrable_2}[Robustness to spikes]{HVG (top) and LPHVG with $\rho=1$ (bottom) of an AR(1) series with six added spikes.}{family:spikes}
+
+\section{Parametric graphs}\label{sec:family:parametric}
+
+Bezsudnov and Snarskii \cite{bezsudnov:2014:pnvg} restricted the natural graph by the angle of view. Orient each natural visibility edge in the direction of time; its \emph{view angle} is the angle between the edge and the downward vertical,
+\begin{equation}
+\theta_{ij}=\frac\pi2+\arctan\frac{y_j-y_i}{t_j-t_i}\in(0,\pi).
+\label{eq:family:viewangle}
+\end{equation}
+The parametric natural visibility graph PNVG$(\alpha)$ keeps the edges with $\theta_{ij}<\alpha$. At $\alpha=\pi$ it is the NVG; at $\alpha=\pi/2$ only descending lines of sight survive; as $\alpha$ decreases the graph falls apart into components. Because the angle depends on the units of the two axes, the series should be standardized before graphs of different series are compared. \Cref{fig:family:pnvg} shows the mean degree and the relative number of components against $\alpha$ for noise, a strongly correlated AR(1) process and the logistic map: the curves separate the three dynamics over the whole range of angles.
+
+\exfig{02_family/plot_03_parametric_1}[Parametric visibility graph]{Mean degree (left) and number of connected components per node (right) of PNVG$(\alpha)$ against the view angle, for three standardized series of 3000 values.}{family:pnvg}
+
+\section{Seen from above, seen from below}\label{sec:family:dual}
+
+The ordinary visibility graph looks at the series from above: peaks are hubs, troughs are nearly invisible. The \emph{bottom} visibility graph, the graph of $-y$ drawn on $y$, looks from below and makes the troughs hubs. Comparing the degree distributions of the two quantifies the asymmetry between peaks and pits of a process. The \emph{dual-perspective} graph of Zheng et al.\ \cite{zheng:2021:wdpvg} is the union of the top and bottom graphs; it responds to both kinds of extremes and was introduced for the temporal community detection of unevenly sampled biological series. Only consecutive observations can be seen from both sides, since a non-adjacent pair would need all intermediate observations both below and above the line. The \emph{difference visibility graph} of Zhu, Li and Wen \cite{zhu:2014:dvg} keeps the natural visibility edges that are not horizontal visibility edges --- the lines of sight that need a slope; its degree sequence was proposed as a noise-robust feature of EEG epochs. \Cref{fig:family:dual} shows the three graphs of a short Hénon series.
+
+\exfig{02_family/plot_04_difference_dual_1}[Top, bottom and difference graphs]{Top NVG, bottom NVG and difference graph (NVG minus HVG) of seventy values of the Hénon map.}{family:dual}
+
+\section{Horizons, windows and streams}\label{sec:family:windows}
+
+Three practical variants concern the reach of the graph in time. A \emph{limited horizon} (\code{max\_span}) keeps only edges whose span does not exceed a given length; the criterion itself is unchanged, so the result is the global graph without its long edges. It caps the cost for long, trending series and focuses measures on local structure.
+
+\emph{Sliding windows} cut the series into overlapping pieces of width $m$, moved by a step $s$, and describe each piece by its own graph \cite{stephen:2015:vgts,ferenczi:2026:sixsigma}. By the hereditary property (\cref{prop:found:hereditary}) every window graph is an induced subgraph of the global graph; \code{window\_graphs} and \code{window\_features} build the global graph once and cut the windows out of it. For the HVG this replaces $N/s$ constructions of cost $O(m)$ each (or $O(m^2)$ with a naive algorithm) by one construction of cost $O(N)$ followed by the extraction of $O(m)$ edges per window.
+
+\emph{Online} construction adds observations one at a time, as in monitoring. For the HVG the stack of \cref{alg:found:hvg} is all the state that is needed: \code{OnlineHVG.append} links the new observation to the stacked ones it overtops and to the first one that is at least as high, in amortized constant time, and returns the new edges. For the natural graph an efficient online construction based on a binary search tree encoding was proposed by Fano Yela et al.\ \cite{fanoyela:2020:online}; in \code{visibgraph} natural graphs of streams are handled by windows.
+
+\section{Multivariate series: multiplex graphs}\label{sec:family:multiplex}
+
+An $M$-variate series $\{y^{[\alpha]}_t\}$, $\alpha=1,\dots,M$, maps to a multiplex network with $M$ layers on the common set of time points: layer $\alpha$ is the visibility graph of component $\alpha$ \cite{lacasa:2015:multiplex}. Two scalar descriptors summarize how the layers relate. The \emph{average edge overlap}
+\begin{equation}
+\omega=\frac{\sum_{i<j}\sum_\alpha a^{[\alpha]}_{ij}}{M\sum_{i<j}\bigl(1-\prod_\alpha(1-a^{[\alpha]}_{ij})\bigr)}
+\label{eq:family:overlap}
+\end{equation}
+is the mean fraction of layers that contain an edge present in at least one layer; it ranges from $1/M$ (disjoint edge sets) to 1 (identical layers). The \emph{interlayer mutual information}
+\begin{equation}
+I_{\alpha\beta}=\sum_{k,k'}P(k^{[\alpha]}{=}k,\,k^{[\beta]}{=}k')\log\frac{P(k^{[\alpha]}{=}k,\,k^{[\beta]}{=}k')}{P(k^{[\alpha]}{=}k)\,P(k^{[\beta]}{=}k')}
+\label{eq:family:mi}
+\end{equation}
+measures the dependence of the degree sequences of two layers; its average over pairs of layers, and the weighted graph of the layers with weights $I_{\alpha\beta}$, describe the information shared by the components \cite{lacasa:2015:multiplex}. \Cref{fig:family:multiplex} shows the three components of the Lorenz system \cite{lorenz:1963:deterministic}, and \cref{fig:family:coupling} the monotone growth of both measures with the coupling of two noisy channels to a common driver.
+
+\exfig{02_family/plot_05_multiplex_1}[Multiplex visibility graph]{The Lorenz system as a three-layer multiplex HVG: arc diagrams of the layers and the interlayer mutual information.}{family:multiplex}
+
+\exfig[0.62\textwidth]{02_family/plot_05_multiplex_2}[Multiplex measures and coupling]{Average edge overlap and mean interlayer mutual information of two channels driven by a common AR(1) process with weight $c$.}{family:coupling}
+
+\section{Images and spatial fields}\label{sec:family:images}
+
+Lacasa and Iacovacci \cite{lacasa:2017:fields} extended the visibility criteria to scalar fields on lattices: in the image visibility graph $\mathrm{IVG}_n$ two pixels are linked if they see each other along one of $n$ directions --- rows and columns ($n=4$) or also the two diagonals ($n=8$) --- under the natural or horizontal criterion. Every line of the lattice is an ordinary series, so for an uncorrelated field each line contributes the HVG statistics: the mean degree of $\mathrm{IHVG}_4$ is close to 8 and that of $\mathrm{IHVG}_8$ close to 16 away from the borders (about 7.9 and 15.8 in the interior of a $200\times200$ field of uniform noise; the shortfall is the finite length of the lines). The \emph{degree image}, the degree of every pixel arranged as the field, highlights edges and textures; feature vectors built from such graphs have been used for image classification \cite{iacovacci:2020:images}. \Cref{fig:family:image} shows a structured field and its degree image, \cref{fig:family:smoothing} how smoothing lowers the degree.
+
+\exfig{02_family/plot_06_image_1}[Image visibility graph]{A structured field (left) and the degree image of its $\mathrm{IHVG}_8$ (right).}{family:image}
+
+\exfig[0.62\textwidth]{02_family/plot_06_image_2}[Image graphs of smoothed noise]{Mean interior degree of $\mathrm{IHVG}_4$ and $\mathrm{IHVG}_8$ of white noise after Gaussian filtering of increasing width.}{family:smoothing}
+
+\section{Other routes from series to networks}\label{sec:family:others}
+
+Three other mappings are implemented for comparison (\cref{fig:family:others}). The \emph{ordinal partition network} \cite{small:2013:opn,mccullough:2015:opn} has a node for every ordinal pattern \cite{bandt:2002:permutation} of $d$ consecutive values and a weighted edge for every transition between consecutive patterns; for deterministic dynamics some patterns never occur (forbidden patterns), so the number of nodes itself is informative. The \emph{quantile graph} \cite{campanharo:2011:duality} has a node for every quantile bin of the values and edges weighted by the transition probabilities between bins; a random walk on it maps back to a series, which reproduces the marginal distribution and the one-step transitions but not the determinism of a chaotic map (its HVG tail exponent is that of a correlated stochastic process). The \emph{recurrence network} \cite{marwan:2009:recurrence} links two delay vectors whose distance is below a threshold. All three need parameters --- order and delay, number of bins, embedding and threshold --- and lose the one-to-one correspondence between nodes and observations that makes visibility graphs easy to read.
+
+\exfig{02_family/plot_07_other_networks_1}[Four networks of one series]{Four networks of the logistic map: HVG of sixty observations, ordinal partition network of order 4, quantile graph with eight bins, recurrence network in the delay plane.}{family:others}
+
+\begin{summarybox}{The family}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Directed}: links to the past and to the future; irreversibility. \textbf{Weighted}: span, angle, length, slope.
+\item \textbf{LPVG, LPHVG}: up to $\rho$ blockers; mean degree $4(\rho+1)$ for i.i.d.\ series; robust to spikes.
+\item \textbf{PNVG}$(\alpha)$: edges with view angle below $\alpha$; components as a function of $\alpha$.
+\item \textbf{Bottom, dual-perspective, difference}: troughs, peaks and troughs, sloping lines of sight.
+\item \textbf{Horizons, windows, online}: hereditary window graphs; $O(1)$ amortized online HVG.
+\item \textbf{Multiplex}: edge overlap $\omega$ and interlayer mutual information. \textbf{Images}: $\mathrm{IVG}_4$, $\mathrm{IVG}_8$, degree images.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in visibgraph}\label{sec:family:using}
+
+\begin{sloppypar}Every member of the family has its builder (\code{lphvg}, \code{lpvg}, \code{pnvg}, \code{difference\_visibility\_graph}, \code{bottom\_visibility\_graph}, \code{dual\_perspective\_visibility\_graph}, \code{multiplex\_visibility\_graph}, \code{image\_visibility\_graph}), and \code{visibility\_graph(y, kind=...)} dispatches by name, including the prefixes \code{"bottom-"} and \code{"dual-"}. Multiplex graphs are \code{MultiplexVisibilityGraph} objects with the methods \code{edge\_overlap}, \code{interlayer\_mutual\_information}, \code{layer\_graph}, \code{aggregate} and \code{window}; image graphs are \code{FieldVisibilityGraph} objects with \code{degree\_image}. The other mappings are in \code{visibgraph.networks}.\end{sloppypar}
+
+\pysnippet{examples/02_family/plot_04_difference_dual.py}{dual}
+\pysnippet{examples/02_family/plot_05_multiplex.py}{lorenz}

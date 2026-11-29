@@ -1,0 +1,35 @@
+\chapter{Interoperability}\label{ch:interop}
+\begin{roadmap}
+A toolbox is useful only if its results flow into the rest of an analysis. This chapter describes how \code{visibgraph} connects to the Python ecosystem: the data model, pandas input and the \code{series.vg} accessor, conversion to and from NetworkX, igraph and \code{ts2vg}, graph files for Gephi, Cytoscape and yEd, scikit-learn transformers and classifiers, and change-point libraries.
+\end{roadmap}
+
+\section{Data model}\label{sec:interop:model}
+
+A \code{VisibilityGraph} is deliberately thin: two float arrays (values and time stamps), an integer edge array, optional integer labels with names, and a dictionary of parameters. Everything else is derived. The arrays are NumPy arrays \cite{harris:2020:numpy}, sparse matrices are SciPy CSR matrices \cite{virtanen:2020:scipy}, and tables are pandas DataFrames \cite{mckinney:2010:pandas}. Exported graphs carry only plain Python scalars as attributes, so that no information is lost in any file format.
+
+\section{pandas}\label{sec:interop:pandas}
+
+Every builder accepts a \code{pandas.Series}. A numeric index becomes the time axis; a \code{DatetimeIndex} is converted to seconds since the first observation, so that spans and natural visibility use physical time. Importing \code{visibgraph} registers the accessor \code{series.vg} with the methods \code{graph}, \code{nvg}, \code{hvg}, \code{degree} (a Series with the original index), \code{features}, \code{zones} (a categorical Series of SPC zones) and \code{window\_features} (indexed by the timestamp of the last observation of each window); the listing of \cref{sec:found:using} shows them. Node and edge tables are available as \code{G.node\_frame()} and \code{G.edge\_frame()}.
+
+\section{Graph libraries and files}\label{sec:interop:graphs}
+
+\code{G.to\_networkx()} returns a NetworkX graph \cite{hagberg:2008:networkx} --- directed for directed visibility graphs --- whose nodes carry \code{time}, \code{value}, \code{degree} and \code{label} and whose edges carry the requested weights; \code{io.from\_networkx} reverses the conversion. \code{io.to\_igraph} and \code{io.from\_igraph} do the same for igraph \cite{csardi:2006:igraph}, whose community detection and layout algorithms are fast on large graphs, and \code{io.from\_ts2vg} converts the graphs of the \code{ts2vg} package \cite{bergillos:ts2vg}. \code{io.write\_graph} and \code{io.read\_graph} handle GraphML, GEXF (Gephi), GML, Pajek, node-link JSON and CSV edge lists with a node table; round trips preserve the series, the edges and the labels.
+
+\pysnippet{examples/01_basics/plot_05_import_export.py}{export}
+
+\section{scikit-learn}\label{sec:interop:sklearn}
+
+\code{visibgraph.ml.VisibilityFeatures} is a scikit-learn transformer \cite{pedregosa:2011:sklearn}: it maps every row of an array --- a series or a window --- to a vector of visibility features. Its parameters select the visibility criterion, the structural features (\code{"paper"}, \code{"all"} or a list), SPC labels with a baseline estimated per series or fixed, the label-aware blocks (counts, zone visibility, transitions) and the motif profile; \code{get\_feature\_names\_out} returns the column names. Because it follows the estimator conventions, it can be placed in pipelines, tuned by grid search and evaluated by cross-validation without leakage. \code{WERuleClassifier} wraps the Western Electric rule engine as a classifier, the natural baseline for learned detectors (\cref{sec:spc:classification}). An example of a pipeline is given in \cref{sec:apps:sklearn}.
+
+\section{Change-point libraries}\label{sec:interop:ruptures}
+
+The feature tables of \code{window\_features} are ordinary numeric arrays, so any change-point library can segment them. \code{visibgraph} contains PELT and binary segmentation with the squared-error cost, enough for the analyses of this book; the \code{ruptures} package \cite{truong:ruptures,truong:2020:review} adds further costs and search methods and accepts the same tables (\code{ruptures.Pelt(model="l2").fit(table).predict(pen=...)}).
+
+\begin{summarybox}{Interoperability}
+\begin{itemize}[leftmargin=*]
+\item \textbf{pandas}: Series input with time from the index; \code{series.vg} accessor; node and edge tables.
+\item \textbf{Graphs}: NetworkX, igraph and ts2vg in both directions; GraphML, GEXF, GML, Pajek, JSON, CSV.
+\item \textbf{Learning}: \code{VisibilityFeatures} transformer and \code{WERuleClassifier} in scikit-learn pipelines.
+\item \textbf{Change points}: built-in PELT and binary segmentation; tables ready for \code{ruptures}.
+\end{itemize}
+\end{summarybox}

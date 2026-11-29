@@ -1,0 +1,21 @@
+{
+  "title": "visibgraph: visibility graphs of time series in Python",
+  "upload_type": "software",
+  "version": "1.0",
+  "publication_date": "2026-11-29",
+  "description": "<p><b>visibgraph</b> builds, measures, segments and visualizes visibility graphs of time series: the whole visibility graph family (natural, horizontal, directed, weighted, limited penetrable, parametric, difference, bottom and dual-perspective, sliding-window, online, multiplex and image visibility graphs), exact reference results, degree, motif, irreversibility and feature measures with surrogate tests, SPC-labelled visibility graphs with Western Electric and Nelson rules (Ferenczi, Kummer and Abonyi, Scientific Reports, 2026), segmentation including an exact contiguous-modularity dynamic program, and a broad set of static and interactive views. Graphs convert to NetworkX, igraph, pandas and scikit-learn. The companion book <i>Visibility Graphs of Time Series in Python: The visibgraph toolbox</i> is released under CC BY 4.0.</p>",
+  "creators": [
+    {"name": "Abonyi, János", "affiliation": "University of Pannonia, Veszprém, Hungary", "orcid": "0000-0001-8593-1493"},
+    {"name": "Ferenczi, Martin", "affiliation": "University of Pannonia, Veszprém, Hungary"},
+    {"name": "Kummer, Alex", "affiliation": "University of Pannonia, Veszprém, Hungary"}
+  ],
+  "keywords": ["visibility graph", "horizontal visibility graph", "time series analysis", "complex networks", "statistical process control", "Western Electric rules", "segmentation", "visualization", "Python"],
+  "license": "MIT",
+  "language": "eng",
+  "related_identifiers": [
+    {"identifier": "10.1038/s41598-026-48718-6", "relation": "isSupplementTo", "scheme": "doi", "resource_type": "publication-article"},
+    {"identifier": "https://github.com/ComplexSystemsIntelligence/visibgraph", "relation": "isSupplementTo", "scheme": "url"}
+  ],
+  "grants": [],
+  "notes": "Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project."
+}

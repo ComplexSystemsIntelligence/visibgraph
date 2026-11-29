@@ -1,0 +1,26 @@
+\chapter{From the published scripts to visibgraph}\label{app:migration}
+
+The data generator of the six-sigma study is published with the paper \cite{ferenczi:2026:code}. \Cref{tab:migration:functions} maps its functions and the concepts of the paper \cite{ferenczi:2026:sixsigma} to the package. The generator is ported line by line: \code{load\_six\_sigma\_benchmark()} draws from private generators (\code{numpy.random.RandomState} and \code{random.Random} seeded with 42) in the order of the original script, which used the global generators, and reproduces the published file \code{generated\_timeseries\_WE.csv} value for value. The reference detector \code{detect\_we} reports the first violation in the priority order 4, 3, 2, 1 and, for each rule, the first triggering window from the left, testing the upward before the downward direction; \code{classify\_we} implements exactly this behaviour, while \code{western\_electric} reports all violations.
+
+\begin{table}[htbp]\centering\small
+\caption{Functions of \code{Data\_Generation\_Westrules.py} and concepts of the paper, and their counterparts in \code{visibgraph}.}\label{tab:migration:functions}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}X@{}}\toprule
+Published script or concept & \code{visibgraph} \\\midrule
+\code{calculate\_statistics(ts)} & \code{estimate\_baseline(ts)} (sample standard deviation, \code{ddof=1}); \code{Baseline.limits(k)} \\
+\code{sample\_in\_sigma\_band}, \code{clamp\_within\_limit} & internal helpers of \code{datasets.benchmark} \\
+\code{inject\_rule0\_control} \dots\ \code{inject\_rule4} & \code{datasets.inject\_we\_violation(ts, rule, mean, std, nr, pr)} \\
+\code{generate\_series\_for\_injection}, \code{generate\_dataset} & \code{datasets.load\_six\_sigma\_benchmark(n\_per\_class, length, seed)} \\
+\code{save\_dataset\_to\_csv} & \code{SixSigmaBenchmark.to\_frame().to\_csv(...)} \\
+\code{detect\_we(segment)} & \code{classify\_we(y, baseline)}; all violations: \code{western\_electric(y, baseline)} \\
+\code{quick\_eval} & \code{WERuleClassifier} with scikit-learn metrics \\
+SPC zoning function $Z$ & \code{spc\_zones(y, baseline)}, \code{SPC\_ZONES} \\
+labelled HVG $G=(V,E,D)$ & \code{hvg(y, labels=..., label\_names=...)} \\
+direction-aware WE rules & \code{western\_electric}, rows with \code{direction} \\
+sliding windows and structural metrics & \code{window\_features(..., features="paper", labels=...)}, \code{graph\_features}, \code{PAPER\_FEATURES} \\
+state transition network & \code{state\_transition\_network(labels, weighting=...)} \\
+zone-aggregated HVG & \code{label\_aggregated\_graph}, \code{label\_visibility\_matrix} \\
+edge weight = span of visibility & \code{G.weight("span")}, \code{G.spans()} \\
+mean span between labelled states and ARL & \code{visibility\_run\_lengths} (\cref{prop:spc:arl}) \\
+decision tree on graph metrics and zone counts & \code{ml.VisibilityFeatures} in a scikit-learn pipeline \\\bottomrule
+\end{tabularx}
+\end{table}

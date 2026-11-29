@@ -1,0 +1,75 @@
+\chapter{Visualization}\label{ch:viz}
+\begin{roadmap}
+A visibility graph is a picture before it is a set of numbers, and good pictures make its findings convincing to others. This chapter states the design principles of the visualization module and walks through its views: the series with its lines of sight, arc diagrams and visibility matrices, two new condensed views (horizon charts and barrier profiles), control charts with SPC zones, zone ladders and label matrices, network drawings, distributions and profiles, window and segmentation views, multiplex and image views, the dashboard and interactive figures.
+\end{roadmap}
+
+\section{Design principles}\label{sec:viz:principles}
+
+Four principles guide the views of \code{visibgraph.viz}.
+\begin{enumerate}
+\item \emph{Keep the time axis.} A visibility graph has one node per observation; most views draw the nodes at their time stamps, so that every feature of the graph can be traced back to the series. Network layouts that discard time are offered, but as one view among several.
+\item \emph{Encode the span.} The length of a line of sight is its most informative attribute: short edges form the dense local band that every series has, long edges carry the global structure. Edges are coloured on a light-to-dark blue scale by the logarithm of their span, and long edges are drawn last, on top.
+\item \emph{One palette everywhere.} Pannon blue for structure, the colour-blind-safe Okabe--Ito colours for categories, gray for context; the eight SPC zones have a fixed severity scale --- C green, B amber, A vermilion, beyond the limits wine red --- that is the same on both sides of the centre line, lighter below than above.
+\item \emph{Scale gracefully.} Every view that draws edges accepts a maximum number of edges and keeps the longest ones; condensed views (horizons, barriers, matrices, scalograms) replace the edges by $O(N)$ summaries for long series.
+\end{enumerate}
+Every plotting function accepts an \code{ax} argument, returns the axes (or the figure for multi-panel views) and never calls \code{plt.show()}, so the views can be combined freely \cite{hunter:2007:matplotlib}.
+
+\section{Lines of sight}\label{sec:viz:sight}
+
+The most direct picture draws the series and every line of sight: straight lines between the tops of the observations for natural visibility, horizontal lines at the height of the lower end point for horizontal visibility, the same from below for bottom graphs (\cref{fig:viz:sight}). \code{plot\_visibility} draws the observations as bars, stems or a line depending on the length, colours them by degree or label on request, and highlights the lines of sight of chosen observations. For long series only the longest lines are drawn (\cref{fig:viz:sightlong}).
+
+\exfig{06_visualization/plot_01_sight_lines_1}[Lines of sight of four graphs]{Lines of sight of four graphs of one series: NVG with observations coloured by degree; HVG with the lines of sight of the maximum; LPHVG; bottom HVG with the lines of sight of the minimum.}{viz:sight}
+
+\exfig{06_visualization/plot_01_sight_lines_2}[Lines of sight of a long series]{The 800 longest lines of sight of the NVG of 1500 values of the Lorenz $x$ component.}{viz:sightlong}
+
+\section{Arc diagrams and visibility matrices}\label{sec:viz:arcs}
+
+An \emph{arc diagram} places the nodes on the time axis and draws every edge as a half circle whose height grows with the square root of its span; with the series drawn above the axis and the arcs below, peaks and their reach can be matched by eye (\cref{fig:viz:arcs}). Arcs can be coloured by span, by the slope of the line of sight (falling vermilion, rising blue), or by the labels of the end points --- solid when both ends are in the same zone, light otherwise --- which turns self-visibility into a visible pattern.
+
+\exfig{06_visualization/plot_02_arcs_and_matrices_1}[Arc diagrams]{Arc diagrams of the NVG of a series that switches from the logistic map to an AR(1) process, coloured by span, by slope and by SPC zone.}{viz:arcs}
+
+The \emph{visibility matrix} puts a dot at $(t_i,t_j)$ and $(t_j,t_i)$ for every edge (\cref{fig:viz:matrix}). It is the visibility analogue of a recurrence plot: blocks along the diagonal are stretches whose observations see each other, long horizontal and vertical lines are hubs, white crosses are barriers, and the segments of a segmentation can be overlaid as squares (\cref{fig:seg:dp,fig:seg:nile}). Noise gives a narrow diagonal band, chaos a band with long-range spikes, a random walk large blocks.
+
+\exfig{06_visualization/plot_02_arcs_and_matrices_2}[Visibility matrices]{Visibility matrices of the NVG of white noise, the logistic map and a random walk (300 values each).}{viz:matrix}
+
+\section{Horizons and barriers}\label{sec:viz:horizons}
+
+Two new views condense the edge set into $N$ numbers per series. The \emph{horizon chart} draws, for every observation, a horizontal bar at its height from its farthest visible neighbour in the past to the farthest in the future, $[t_i-\hl_i,\,t_i+\hr_i]$ in time units, coloured by the total horizon; dominant peaks show as long dark bars, observations in valleys as short light ones. The \emph{barrier chart} plots the barrier profile \cref{eq:measures:cut} of the top graph upwards and that of the bottom graph downwards: dips mark the observations that block the view, peaks in the top profile, troughs in the bottom one. \Cref{fig:viz:horizon,fig:viz:barrier} show both for the yearly sunspot numbers 1700--1988 \cite{tong:1996:nonlinear}: the strongest solar maxima are barriers that divide the record into epochs.
+
+\exfig{06_visualization/plot_03_horizons_and_barriers_1}[Horizon chart]{Visibility horizons of the yearly sunspot numbers (NVG).}{viz:horizon}
+
+\exfig{06_visualization/plot_03_horizons_and_barriers_2}[Barrier chart]{Sunspot numbers and their barrier profiles: lines of sight crossing each gap in the top NVG (blue, upwards) and in the bottom NVG (vermilion, downwards).}{viz:barrier}
+
+\section{Labelled views}\label{sec:viz:labelled}
+
+Three views are designed for labelled graphs. \code{plot\_control\_chart} draws a Shewhart chart with the zones as coloured bands, the points coloured by zone, marker areas proportional to the visibility degree (hubs of the graph stand out on the chart), and rule violations as shaded windows (\cref{fig:spc:rules,fig:spc:case}). \code{plot\_zone\_ladder} (\cref{fig:spc:ladders}) puts the state transition network and the zone-aggregated visibility graph side by side on the ordered alphabet. \code{plot\_label\_matrix} shows a label visibility matrix --- counts, densities, mean spans --- or the $\log_2$ enrichment of \cref{sec:spc:enrichment} on a diverging scale.
+
+\section{The graph as a network}\label{sec:viz:networks}
+
+Drawn as a network, a visibility graph loses the time axis but shows its topology (\cref{fig:viz:layouts}). Force-directed layouts cluster the stretches of the series that see each other; the circular layout keeps the time order around the circle; the time layout places every node at (time, value), so that the series itself becomes the drawing. Nodes can be coloured by time, degree or label and sized by degree. \code{plot\_network} draws the small weighted graphs of the package: layer graphs of multiplexes, transition networks, ordinal partition networks.
+
+\exfig{06_visualization/plot_04_networks_1}[Network layouts]{The NVG of eighty values of the logistic map in three layouts: Kamada--Kawai coloured by time, circular coloured by degree, and time layout coloured by SPC zone.}{viz:layouts}
+
+\section{Distributions, windows and scales}\label{sec:viz:distributions}
+
+\code{plot\_degree\_distribution} draws degree distributions on a semi-logarithmic scale, where exponential tails are straight lines, with the i.i.d.\ reference and optionally the fitted tail exponents (\cref{fig:measures:lambda}); \code{plot\_motif\_profile} draws motif profiles as grouped bars against the exact i.i.d.\ profile (\cref{fig:measures:motifs}). For windowed analyses, \code{plot\_feature\_timeline} shows the standardized window features as a heatmap with detected and true change points, \code{plot\_divergence} a divergence profile, \code{plot\_segmentation} a series with its segments shaded, \code{plot\_modularity\_profile} the profile $Q^*_K$, and \code{plot\_scalogram} a visibility scalogram (\cref{ch:seg}). \code{plot\_multiplex} stacks the arc diagrams of the layers of a multiplex next to their mutual information matrix (\cref{fig:family:multiplex}), and \code{plot\_degree\_image} shows a field with its degree image (\cref{fig:family:image}).
+
+\section{Dashboard and interactive figures}\label{sec:viz:dashboard}
+
+\code{plot\_dashboard} collects six views of one series: lines of sight, arc diagram, visibility matrix, degree distribution with the fitted tail exponent and the i.i.d.\ reference, motif profile against the exact i.i.d.\ profile, and the relation between value and horizon. \Cref{fig:viz:dashboard} shows it for the Canadian lynx trappings 1821--1934 \cite{campbell:1977:lynx,brockwell:1991:timeseries}: a strongly non-random motif profile, a degree tail steeper than the i.i.d.\ reference, and the peaks of the population cycle as hubs.
+
+\exfig{06_visualization/plot_05_dashboard_1}[Dashboard of the lynx series]{HVG dashboard of the Canadian lynx trappings 1821--1934.}{viz:dashboard}
+
+With plotly installed, \code{visibgraph.interactive} draws the series with its lines of sight as an interactive figure --- zoom into a stretch, hover an observation to see its degree, label and horizons --- and the arc diagram; \code{write\_html} stores a figure as a self-contained page.
+
+\pysnippet{examples/06_visualization/plot_06_interactive.py}{interactive}
+
+\begin{summarybox}{Visualization}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Time-axis views}: lines of sight, arc diagrams, horizon charts, barrier charts, control charts.
+\item \textbf{Matrices}: visibility matrix with segments; label matrices and enrichment.
+\item \textbf{Aggregates}: zone ladder, transition and layer networks.
+\item \textbf{Distributions and scales}: degree and motif profiles with exact references; feature timelines, divergence profiles, scalograms.
+\item \textbf{Overview}: dashboard; interactive plotly figures.
+\end{itemize}
+\end{summarybox}

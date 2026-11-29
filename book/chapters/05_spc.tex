@@ -1,0 +1,155 @@
+\chapter{Labelled visibility graphs and statistical process control}\label{ch:spc}
+\begin{roadmap}
+This chapter develops the six-sigma approach to visibility graphs of Ferenczi, Kummer and Abonyi \cite{ferenczi:2026:sixsigma}. It recalls control charts and run rules, defines SPC-labelled visibility graphs, and builds the two aggregate networks of the paper, which a new view, the zone ladder, draws side by side. Two new results follow: an enrichment analysis that separates what the graph adds to the labels from what the labels already imply, and a proposition that turns the spans of visibility edges into run lengths of a control limit. The second half regenerates the published benchmark value for value, shows how ambiguous whole-series classification is on it, evaluates the classification study under two protocols with repeated splits, and ends with a causal monitor that watches a stream.
+\end{roadmap}
+
+\section{Control charts and run rules}\label{sec:spc:charts}
+
+A Shewhart chart \cite{shewhart:1931:economic,montgomery:2009:sqc} compares each new observation of a process with limits derived from an in-control reference period (Phase I). For an individuals chart the centre line is the Phase-I mean $\mu$ and the limits are $\mu\pm3\sigma$, with $\sigma$ the Phase-I standard deviation or the average moving range divided by $d_2=1.128$. The band between the limits is divided into zones: C within $1\sigma$ of the centre line, B between $1\sigma$ and $2\sigma$, A between $2\sigma$ and $3\sigma$, on either side. Points beyond a limit are the classic signal; \emph{run rules} add patterns of zones that are unlikely when the process is in control. The four rules of the Western Electric handbook \cite{westernelectric:1956:handbook} are: (1) one point beyond $3\sigma$; (2) two of three consecutive points beyond $2\sigma$ on the same side; (3) four of five consecutive points beyond $1\sigma$ on the same side; (4) eight consecutive points on the same side of the centre line. Nelson \cite{nelson:1984:tests} extended the set to eight tests, adding trends (six points steadily increasing or decreasing), alternation (fourteen points alternating up and down), stratification (fifteen points within $1\sigma$) and mixtures (eight points on both sides with none within $1\sigma$), and lengthened the run of rule 4 to nine points.
+
+Ferenczi et al.\ \cite{ferenczi:2026:sixsigma} split each of the four WE rules into an upward and a downward check. \code{western\_electric} and \code{nelson\_rules} return one row per violation with the rule, the direction and the triggering window (\cref{fig:spc:rules}).
+
+\exfig{04_spc/plot_02_run_rules_1}[Nelson rules on a control chart]{A chart with three special causes (a point beyond $3\sigma$, a run above the centre line, a trend) and the Nelson rules that fire; marker area is the HVG degree.}{spc:rules}
+
+Run rules buy sensitivity with false alarms, and the false alarms of several rules add up. \Cref{fig:spc:falsealarms} simulates in-control normal series with a known baseline: the share of series in which at least one WE rule fires grows quickly with the length of the series. This simple fact will matter for the benchmark in \cref{sec:spc:benchmark}.
+
+\exfig[0.62\textwidth]{04_spc/plot_02_run_rules_2}[False alarms of run rules]{Share of in-control normal series (known baseline, 2000 series per length) in which each WE rule, and any rule, fires at least once.}{spc:falsealarms}
+
+\section{SPC-labelled visibility graphs}\label{sec:spc:labelled}
+
+\begin{definition}[Labelled visibility graph \cite{ferenczi:2026:sixsigma}]\label{def:spc:labelled}
+A labelled visibility graph is a triple $\G=(\Vs,\Es,\Ls)$ in which every node carries a label $\ell(v_k)\in\Ls$ from a finite alphabet. In an SPC-labelled graph the label is the zone of the observation, $\ell(v_k)=Z(y_k)$, computed with a Phase-I baseline $(\mu,\sigma)$ that is estimated once and then frozen.
+\end{definition}
+
+\begin{table}[htbp]\centering\small
+\caption{The eight SPC zones of Ferenczi, Kummer and Abonyi \cite{ferenczi:2026:sixsigma} and their codes.}\label{tab:spc:zones}
+\begin{tabular}{@{}llc@{}}\toprule
+Zone & Interval & Code \\\midrule
+LCL & $y<\mu-3\sigma$ & 0 \\
+A$^-$ & $\mu-3\sigma\le y<\mu-2\sigma$ & 1 \\
+B$^-$ & $\mu-2\sigma\le y<\mu-\sigma$ & 2 \\
+C$^-$ & $\mu-\sigma\le y\le\mu$ & 3 \\
+C$^+$ & $\mu<y<\mu+\sigma$ & 4 \\
+B$^+$ & $\mu+\sigma\le y<\mu+2\sigma$ & 5 \\
+A$^+$ & $\mu+2\sigma\le y<\mu+3\sigma$ & 6 \\
+UCL & $y\ge\mu+3\sigma$ & 7 \\\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:spc:zones} lists the zones. The intervals follow the paper; the paper writes C$^-$ as $\mu-\sigma<y\le\mu$, which leaves the point $y=\mu-\sigma$ without a zone, and \code{spc\_zones} assigns it to C$^-$. For continuous data such boundary cases have probability zero; for discretized measurements the convention is documented with the function. Run rules are read inclusively in the same way: ``beyond $k\sigma$'' means $\abs{y-\mu}\ge k\sigma$ on the given side.
+
+\Cref{fig:spc:case} reproduces the case study of the paper: a window of ten points containing a rule-2 violation. The two A$^+$ observations become the hubs of the HVG (degree 4, against 1--3 for the other nodes) and see each other over two steps; in the zone-aggregated graph this appears as a self-loop of zone A$^+$ with mean span 2, the signature that the paper uses to separate clustered extremes from isolated outliers and from sustained runs.
+
+\exfig{04_spc/plot_01_labelled_hvg_1}[A rule-2 window as a labelled HVG]{Case study of a rule-2 violation (benchmark series 120, samples 10--19): control chart with marker area proportional to the degree, labelled HVG with the lines of sight of the two A$^+$ points, and the zone-aggregated HVG with the A$^+$ self-visibility.}{spc:case}
+
+\section{Aggregate networks and the zone ladder}\label{sec:spc:aggregate}
+
+Two networks on the alphabet summarize a labelled series \cite{ferenczi:2026:sixsigma}.
+
+\paragraph{The state transition network} $G_{\mathrm{state}}=(\Ls,E_{\mathrm{state}})$ has an edge $a\to b$ for every pair of consecutive observations in zones $a$ and $b$. With \emph{frequency} weighting the weight is the number of transitions; self-loops measure persistence, the signature of runs. The paper also mentions a weighting by the hierarchical distance between zones without giving a formula; \code{state\_transition\_network} implements it as the frequency multiplied by $\abs{a-b}$, the number of zone boundaries crossed, so that large jumps dominate and persistence gets zero weight; the third option is the transition probability of a first-order Markov chain.
+
+\paragraph{The zone-aggregated visibility graph} sums the visibility edges over the pairs of zones: the weight of the edge $\{a,b\}$ is the number of edges $(i,j)$ with $\{\ell_i,\ell_j\}=\{a,b\}$, and the edge carries the mean, minimum and maximum span. Self-loops record \emph{self-visibility}: observations of the same zone that see each other.
+
+\paragraph{The zone ladder} (\cref{fig:spc:ladders}) draws both networks in one frame of reference: the zones form a vertical ladder from LCL to UCL with node area proportional to occupancy; transitions are arcs on the left, visibility arcs on the right, coloured by mean span. Each rule leaves a recognizable trace. A rule-4 window has a heavy self-loop of C$^+$ on the transition side; a rule-1 window has an occupied limit zone with long lines of sight to everything; rule 2 shows A$^+$ self-visibility; rule 3 a dense B$^+$ block.
+
+\exfig{04_spc/plot_03_zone_ladders_1}[Zone ladders]{Zone ladders of 25-point windows: a control series and upward violations of the four WE rules. Left of each ladder: transitions (loops: persistence); right: zone-aggregated visibility (loops: number of edges and mean span).}{spc:ladders}
+
+\section{What the graph adds: visibility enrichment}\label{sec:spc:enrichment}
+
+Labels and graph are functions of the same values. Part of their agreement is therefore built in: zones that are frequent in a window are linked often simply because they are frequent, and an extreme value is a hub because it is extreme. To see what the graph adds, the observed counts must be compared with what the labels alone imply. Consider the null model in which the labels are permuted at random over the nodes of the fixed graph. With $n_a$ nodes of class $a$ among $N$ and $E$ edges, an edge joins classes $a\ne b$ with probability $2n_an_b/(N(N-1))$ and two nodes of class $a$ with probability $n_a(n_a-1)/(N(N-1))$, so
+\begin{equation}
+\E[C_{ab}]=E\,\frac{2n_an_b}{N(N-1)}\quad(a\ne b),\qquad \E[C_{aa}]=E\,\frac{n_a(n_a-1)}{N(N-1)},
+\label{eq:spc:enrichment}
+\end{equation}
+where $C_{ab}$ is the number of edges between the classes. \code{label\_enrichment} reports the observed counts, the expectations \cref{eq:spc:enrichment}, the ratio $\log_2((C_{ab}+\frac12)/(\E[C_{ab}]+\frac12))$ and, on request, permutation $z$-scores. A positive value means that two zones see each other more often than their frequencies explain.
+
+\Cref{fig:spc:enrichment} averages the enrichment over 300 benchmark windows per class. Rule-2 windows show strong A$^+$--A$^+$ over-visibility; rule-3 windows an over-visible B$^+$ block; rule-4 windows a positive C$^+$ block; control windows are nearly neutral. In the single rule-2 window of the parameter study, the permutation $z$-scores rank A$^+$--A$^+$ ($z=2.10$) and B$^+$--A$^+$ ($z=2.03$) first. The enrichment is thus a direct, quantitative form of the paper's observation that rule violations leave signatures in the labelled graph, freed from the trivial part of the correspondence.
+
+\exfig{04_spc/plot_04_label_enrichment_1}[Visibility enrichment between zones]{Mean $\log_2$ enrichment of visibility between zones (C$^-$ to A$^+$ shown) in 20-point event windows, 300 windows per class.}{spc:enrichment}
+
+\section{Visibility and the average run length}\label{sec:spc:arl}
+
+The paper interprets the mean span of the visibility edges between labelled states as an estimate of the average run length (ARL). The following proposition makes the statement precise for a control limit.
+
+\begin{proposition}[Run lengths from visibility spans]\label{prop:spc:arl}
+Let $u$ be a level and let $i<j$ be consecutive exceedances, $y_i\ge u$, $y_j\ge u$ and $y_k<u$ for $i<k<j$. Then $i$ and $j$ are adjacent in the HVG and in the NVG. Consequently the times between successive alarms of the limit $u$ are exactly the spans of the visibility edges that join consecutive exceedances, and their mean is the empirical ARL of the limit.
+\end{proposition}
+
+\begin{proof}
+For $i<k<j$, $y_k<u\le\min(y_i,y_j)$, which is the horizontal criterion \cref{eq:found:hvg}. The HVG is a subgraph of the NVG (\cref{prop:found:basic}).
+\end{proof}
+
+For a lower limit the same holds in the bottom graph. \code{visibility\_run\_lengths} reads the run lengths off the edges, and the test suite checks that they coincide with those computed directly from the series. For in-control normal data the one-sided ARL of the $3\sigma$ limit is $1/(1-\Phi(3))=740.8$ (370.4 for both limits together \cite{montgomery:2009:sqc}); \cref{fig:spc:arl} reproduces it from the HVG of $5\cdot10^5$ observations, together with the geometric distribution of the run lengths and the ARL of lower limits.
+
+\exfig{04_spc/plot_05_run_lengths_1}[Run lengths from HVG spans]{Left: run lengths of the upper $3\sigma$ limit read off the HVG of $5\cdot10^5$ normal values, against the geometric law. Right: one-sided ARL against the limit, mean HVG span (dots) and $1/(1-\Phi(k))$ (line).}{spc:arl}
+
+\section{The six-sigma benchmark}\label{sec:spc:benchmark}
+
+The benchmark of the paper \cite{ferenczi:2026:sixsigma,ferenczi:2026:code} consists of 5000 series of 100 standard normal values. For every series the Phase-I statistics (mean, sample standard deviation) are computed and frozen; then either nothing is injected (control, 1000 series) or exactly one WE violation of rule 1--4, upward or downward with equal probability (1000 series per rule). A rule-1 point is pushed $0.05$--$0.8\sigma$ beyond a limit; for rules 2--4 the injected values are kept below $2.9\sigma$ so that they do not also trigger rule 1. The ground truth is the injector, not a detector. \code{load\_six\_sigma\_benchmark} ports the published generator line by line and draws from private NumPy and Python generators in the order of the original, so that with the default arguments it reproduces the published file value for value (the test suite compares it with reference values).
+
+\exfig{04_spc/plot_06_benchmark_1}[The six-sigma benchmark]{One series of every class of the benchmark on its frozen zones; injected points in vermilion.}{spc:benchmark}
+
+A series of 100 in-control points, however, contains run-rule violations by chance (\cref{fig:spc:falsealarms}). The deterministic rule engine of the reference code, which reports the first violation in the priority order 4, 3, 2, 1, assigns only 373 of the 1000 control series to the control class: 627 contain at least one WE violation that nobody injected. Conversely, many injected series also contain a natural violation of a higher-priority rule. \Cref{fig:spc:engine} shows the result: the engine agrees with the injected class in 54.6\% of the series. The whole-series task is intrinsically ambiguous, and no detector can resolve the ambiguity, because the competing violations are real.
+
+\exfig[0.55\textwidth]{04_spc/plot_06_benchmark_2}[Rule engine on the benchmark]{Classes assigned by the WE rule engine (frozen baselines) against the injected classes.}{spc:engine}
+
+\section{The classification study revisited}\label{sec:spc:classification}
+
+The paper trains a decision tree \cite{breiman:1984:cart} on the eight structural measures of labelled HVGs (\cref{sec:measures:features}) and the zone counts, and reports an overall accuracy of about 85\%, with rule 1 the easiest class and confusions between rules 2--3 and 3--4. The split ratio, the tree depth and the definition of the windows (features from the current window, labels from a future horizon) are not specified in enough detail to repeat the experiment exactly. We therefore evaluate two protocols that bracket the possibilities, on five classes (rules 0--4, directions pooled), with stratified 70/30 splits repeated with five seeds, a decision tree with default settings and a random forest \cite{breiman:2001:rf} of 200 trees:
+\begin{itemize}
+\item \textbf{whole series}: the HVG of all 100 points of every series;
+\item \textbf{event windows}: one window of 10 points per series that contains the injected pattern (a random window for control series), as in the case study.
+\end{itemize}
+Six feature sets are compared: the structural measures alone, the zone counts alone, both (the set of the paper), and the label-aware representations of \code{label\_features} --- counts plus zone-aggregated visibility counts (36 zone pairs), counts plus transition counts (64 ordered pairs), and all together.
+
+\begin{table}[htbp]\centering\small
+\caption{Test accuracy (mean $\pm$ standard deviation over five splits) on the regenerated benchmark, five classes. Chance level is 0.20; the WE rule engine reaches 0.546 on whole series.}\label{tab:spc:results}
+\setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{whole series} & \multicolumn{2}{c}{event windows (10 points)} \\
+Feature set & tree & forest & tree & forest \\\midrule
+structure (paper) & $0.205\pm0.012$ & $0.209\pm0.008$ & $0.226\pm0.012$ & $0.233\pm0.013$ \\
+zone counts & $0.451\pm0.015$ & $0.531\pm0.007$ & $0.786\pm0.007$ & $0.800\pm0.006$ \\
+structure + counts (paper) & $0.407\pm0.008$ & $0.505\pm0.010$ & $0.754\pm0.008$ & $0.817\pm0.007$ \\
+counts + zone visibility & $0.425\pm0.004$ & $0.557\pm0.012$ & $0.802\pm0.006$ & $0.850\pm0.008$ \\
+counts + transitions & $0.433\pm0.021$ & $0.554\pm0.010$ & $0.776\pm0.009$ & $0.858\pm0.006$ \\
+all & $0.445\pm0.019$ & $0.566\pm0.017$ & $0.794\pm0.012$ & $0.866\pm0.007$ \\\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:spc:results} and \cref{fig:spc:results} summarize the results; four conclusions follow.
+\begin{enumerate}
+\item \emph{The unlabelled structure carries almost no information about the rule class.} The eight structural measures alone stay at chance level under both protocols. This is expected: the injections preserve the order structure of the window to a large extent, and the HVG sees only order.
+\item \emph{The labels carry most of the information.} Zone counts alone reach 0.80 in event windows; adding the structural measures helps the forest slightly (0.82) and hurts the single tree.
+\item \emph{Label-aware graph representations add real information.} Counting visibility edges between zones --- the zone-aggregated HVG of the paper --- raises the forest from 0.80 to 0.85, transitions to 0.86, both to 0.87. In this sense the visibility structure does encode SPC information beyond the labels, but in its labelled, aggregated form rather than through global network measures.
+\item \emph{The protocol dominates.} The accuracy of about 85\% reported in the paper is reached only with short event windows; on whole series, where natural violations compete with the injected one, every method stays between 0.4 and 0.57, close to the rule engine. The window width study confirms the trend: with label-aware features and a forest the accuracy falls from 0.91 at 8 points to 0.86 at 10, 0.79 at 15, 0.75 at 20 and 0.68 at 30 points.
+\end{enumerate}
+
+\exfig{04_spc/plot_07_reproduction_1}[Classification accuracy by protocol and features]{Test accuracy of decision trees and random forests for six feature sets under the two protocols (mean and standard deviation over five splits); dashed: WE rule engine on whole series; dotted: chance.}{spc:results}
+
+\exfig{04_spc/plot_07_reproduction_2}[Confusions and important features]{Event windows, all features, random forest: confusion matrix on a test split and the twelve most important features.}{spc:confusion}
+
+The confusion matrix of the best model (\cref{fig:spc:confusion}) agrees with the paper's qualitative findings: rule 1 is recognized almost perfectly, the remaining confusions are between neighbouring rules and with the control class. The most important features are the occupancies of the limit and A zones and visibility counts such as A$^+$--A$^+$ and C$^-$--C$^-$, the signatures of rules 2 and 4.
+
+\section{Monitoring a stream}\label{sec:spc:monitoring}
+
+A classifier trained on labelled windows can watch a stream causally. In \cref{fig:spc:monitoring} a random forest learns the label-aware features of 10-point event windows (600 series per class) and scans a new in-control stream of 2000 points into which eight violations were injected with the benchmark's own injector. The HVG of the stream is built once and every window graph is cut out of it (\cref{prop:found:hereditary}). With an alarm threshold of 0.5 on the probability of ``any rule'' all eight violations are flagged, at the price of 315 alarming windows outside the injected stretches (of 1894); a threshold of 0.9 flags seven of eight with 117 such windows. The WE rule engine raises 34 alarm episodes on the same stream and hits all eight injections. Neither the rule engine nor the learned monitor can avoid the alarms caused by natural violations; the learned monitor ranks windows by a probability and thereby offers a tunable trade-off.
+
+\exfig{04_spc/plot_08_monitoring_1}[Monitoring a stream]{A stream with eight injected violations (vermilion), the alarms of the WE rule engine (black bars) and the probability of ``any rule'' estimated from 10-point labelled HVG windows.}{spc:monitoring}
+
+\begin{summarybox}{Labelled visibility graphs and SPC}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Labelled HVG}: nodes carry SPC zones from a frozen Phase-I baseline; direction-aware WE and Nelson rules.
+\item \textbf{Aggregates}: state transition network and zone-aggregated HVG, drawn together as a zone ladder.
+\item \textbf{Enrichment}: observed versus exactly expected visibility between zones under relabelling --- what the graph adds.
+\item \textbf{Run lengths}: consecutive exceedances always see each other; edge spans give the ARL of a limit.
+\item \textbf{Benchmark}: regenerated value for value; 627 of 1000 control series contain natural violations.
+\item \textbf{Classification}: structure alone is at chance; labels and label-aware visibility reach 0.87 in event windows; whole series stay below 0.57.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in visibgraph}\label{sec:spc:using}
+
+Baselines are \code{Baseline} objects (\code{estimate\_baseline} with the sample standard deviation, the moving range or a robust estimate); \code{spc\_zones} returns the codes of \cref{tab:spc:zones}, and every builder accepts \code{labels} and \code{label\_names}. The labelled analyses are in \code{visibgraph.labelled}, the rules and run lengths in \code{visibgraph.spc}, the benchmark in \code{visibgraph.datasets}, and the transformer \code{VisibilityFeatures(labels="spc", label\_features=...)} and the classifier \code{WERuleClassifier} in \code{visibgraph.ml}.
+
+\pysnippet{examples/04_spc/plot_01_labelled_hvg.py}{labelled}
+\pysnippet{examples/04_spc/plot_07_reproduction.py}{features}

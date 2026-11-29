@@ -1,0 +1,64 @@
+cff-version: 1.2.0
+message: "If you use visibgraph, please cite it as below, together with the original publications of the methods you use."
+type: software
+title: "visibgraph: visibility graphs of time series in Python"
+version: "1.0"
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/visibgraph"
+url: "https://complexsystemsintelligence.github.io/visibgraph"
+authors:
+  - family-names: Abonyi
+    given-names: János
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+  - family-names: Ferenczi
+    given-names: Martin
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+  - family-names: Kummer
+    given-names: Alex
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+keywords:
+  - visibility graph
+  - horizontal visibility graph
+  - time series analysis
+  - complex networks
+  - statistical process control
+  - Western Electric rules
+  - segmentation
+  - visualization
+references:
+  - type: article
+    title: "Six-sigma approach-based visibility graphs"
+    authors:
+      - family-names: Ferenczi
+        given-names: Martin
+      - family-names: Kummer
+        given-names: Alex
+      - family-names: Abonyi
+        given-names: János
+    journal: "Scientific Reports"
+    volume: 16
+    start: 17774
+    year: 2026
+    doi: 10.1038/s41598-026-48718-6
+  - type: article
+    title: "From time series to complex networks: The visibility graph"
+    authors:
+      - family-names: Lacasa
+        given-names: Lucas
+      - family-names: Luque
+        given-names: Bartolo
+      - family-names: Ballesteros
+        given-names: Fernando
+      - family-names: Luque
+        given-names: Jordi
+      - family-names: Nuño
+        given-names: Juan Carlos
+    journal: "Proceedings of the National Academy of Sciences"
+    volume: 105
+    issue: 13
+    start: 4972
+    end: 4975
+    year: 2008
+    doi: 10.1073/pnas.0709247105

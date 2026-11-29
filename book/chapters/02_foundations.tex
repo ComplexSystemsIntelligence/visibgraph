@@ -1,0 +1,218 @@
+\chapter{Foundations}\label{ch:found}
+\begin{roadmap}
+This chapter lays the ground for the rest of the book. It fixes the notation, defines the natural and horizontal visibility graphs, and collects their structural properties, among them the hereditary property on which all window-based methods of the toolbox rest. It then states the exact results for uncorrelated and periodic series that serve as references throughout the book, and describes the algorithms that build the graphs: divide and conquer for the natural graph, a single pass with a stack for the horizontal one. The chapter ends with the data structure and the conventions of the \code{visibgraph} API.
+\end{roadmap}
+
+\section{Notation}\label{sec:found:notation}
+
+\begin{table}[htbp]\centering\small
+\caption{Notation used in the book, the docstrings and the code.}\label{tab:found:notation}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}\toprule
+Symbol & Meaning & Code \\\midrule
+$y_1,\dots,y_N$ & values of the series & \code{G.y} \\
+$t_1<\dots<t_N$ & time stamps (index positions by default) & \code{G.t} \\
+$\G=(\Vs,\Es)$ & visibility graph, node $i$ for observation $(t_i,y_i)$ & \code{VisibilityGraph} \\
+$(i,j)\in\Es$, $i<j$ & edge (line of sight) & \code{G.edges} \\
+$E=\abs{\Es}$ & number of edges & \code{G.n\_edges} \\
+$k_i$, $\kin_i$, $\kout_i$ & degree, links to the past, links to the future & \code{degree}, \code{in\_degree}, \code{out\_degree} \\
+$P(k)$ & degree distribution & \code{degree\_distribution} \\
+$\lambda$, $\gamma$ & exponential tail exponent, power-law exponent & \code{exponential\_fit}, \code{power\_law\_fit} \\
+$\tau_{ij}=t_j-t_i$ & span of an edge & \code{G.spans()}, \code{weight("span")} \\
+$\hl_i$, $\hr_i$ & visibility horizons to the past and future & \code{horizons} \\
+$\rho$ & penetrable distance & \code{rho} \\
+$\alpha$ & view angle of the parametric graph & \code{alpha} \\
+$\Ls$, $\ell_i$ & label alphabet, label of node $i$ & \code{G.labels}, \code{G.label\_names} \\
+$\mu$, $\sigma$ & frozen Phase-I baseline of a control chart & \code{Baseline} \\
+$m$ & window width & \code{width} \\
+$Q$ & modularity & \code{modularity\_segmentation} \\\bottomrule
+\end{tabularx}
+\end{table}
+
+\Cref{tab:found:notation} lists the symbols. A series is a finite sequence of observations $(t_i,y_i)$, $i=1,\dots,N$, with strictly increasing time stamps; without explicit time stamps $t_i=i$. All graphs in this book are simple (no loops, no multiple edges); edges are written $(i,j)$ with $i<j$.
+
+\section{Two visibility criteria}\label{sec:found:criteria}
+
+\begin{definition}[Natural visibility graph \cite{lacasa:2008:vg}]\label{def:found:nvg}
+The natural visibility graph of a series has a node for every observation; nodes $i<j$ are adjacent if every observation between them lies strictly below the straight line joining $(t_i,y_i)$ and $(t_j,y_j)$:
+\begin{equation}
+y_k < y_i+(y_j-y_i)\,\frac{t_k-t_i}{t_j-t_i}\qquad\text{for all } k \text{ with } i<k<j.
+\label{eq:found:nvg}
+\end{equation}
+\end{definition}
+
+\begin{definition}[Horizontal visibility graph \cite{luque:2009:hvg}]\label{def:found:hvg}
+The horizontal visibility graph has a node for every observation; nodes $i<j$ are adjacent if every observation between them is strictly lower than both:
+\begin{equation}
+y_k < \min(y_i,y_j)\qquad\text{for all } k \text{ with } i<k<j.
+\label{eq:found:hvg}
+\end{equation}
+\end{definition}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=6.4mm,y=7mm]
+  \foreach \x/\h in {0/2.2,1/1.0,2/1.6,3/3.4,4/0.8,5/2.6,6/1.4,7/2.0}{
+    \fill[fcgray!45] (\x-0.18,0) rectangle (\x+0.18,\h);}
+  \draw[fcgray] (-0.6,0) -- (7.6,0);
+  % natural lines of sight of node 3
+  \draw[fcverm, thick] (3,3.4) -- (0,2.2);
+  \draw[fcverm, thick] (3,3.4) -- (1,1.0);
+  \draw[fcverm, thick] (3,3.4) -- (2,1.6);
+  \draw[fcverm, thick] (3,3.4) -- (4,0.8);
+  \draw[fcverm, thick] (3,3.4) -- (5,2.6);
+  \draw[fcverm, thick] (3,3.4) -- (7,2.0);
+  % a blocked natural line
+  \draw[fcblue, thick, dashed] (5,2.6) -- (7,2.0);
+  \draw[fcblue, thick, dotted] (2,1.6) -- (5,2.6);
+  \node[note, anchor=south] at (3,3.45) {hub};
+  \node[note, anchor=south west, align=left] at (3.9,3.25) {natural lines of\\sight of the hub};
+  % horizontal panel
+  \begin{scope}[xshift=72mm]
+  \foreach \x/\h in {0/2.2,1/1.0,2/1.6,3/3.4,4/0.8,5/2.6,6/1.4,7/2.0}{
+    \fill[fcgray!45] (\x-0.18,0) rectangle (\x+0.18,\h);}
+  \draw[fcgray] (-0.6,0) -- (7.6,0);
+  \draw[fcbrand, thick] (0,1.0) -- (1,1.0);
+  \draw[fcbrand, thick] (0,1.6) -- (2,1.6);
+  \draw[fcbrand, thick] (0,2.2) -- (3,2.2);
+  \draw[fcbrand, thick] (1,1.0) -- (2,1.0);
+  \draw[fcbrand, thick] (2,1.6) -- (3,1.6);
+  \draw[fcbrand, thick] (3,0.8) -- (4,0.8);
+  \draw[fcbrand, thick] (3,2.6) -- (5,2.6);
+  \draw[fcbrand, thick] (4,0.8) -- (5,0.8);
+  \draw[fcbrand, thick] (5,1.4) -- (6,1.4);
+  \draw[fcbrand, thick] (5,2.0) -- (7,2.0);
+  \draw[fcbrand, thick] (6,1.4) -- (7,1.4);
+  \node[note, anchor=north] at (3.5,-0.1) {each line at the height of its lower end};
+  \end{scope}
+  \node[note, anchor=north] at (3.5,-0.1) {blocked: dotted line passes below bar 3};
+\end{tikzpicture}
+\caption{The two criteria on eight observations. Left: the natural lines of sight of the highest observation (vermilion); the dotted blue line between observations 2 and 5 is blocked by observation 3, the dashed blue line between 5 and 7 passes above observation 6. Right: horizontal visibility; every line is drawn at the height of its lower end point and must clear all bars in between.}\label{fig:found:criteria}
+\end{figure}
+
+\Cref{fig:found:criteria} illustrates the two criteria. Seen from node $i$, condition \cref{eq:found:nvg} says that the slope to $j$ exceeds the slope to every intermediate node,
+\begin{equation}
+s_{ij}>\max_{i<k<j}s_{ik},\qquad s_{ij}=\frac{y_j-y_i}{t_j-t_i},
+\label{eq:found:slopes}
+\end{equation}
+which is the form used by the algorithms. Both criteria are strict: an intermediate observation that touches the line of sight blocks it. With continuous data ties have probability zero; with discrete data the strict reading matters and is applied consistently by all builders.
+
+\section{Structural properties}\label{sec:found:properties}
+
+The following properties are immediate from the definitions and are used throughout the book.
+
+\begin{proposition}[Basic properties \cite{lacasa:2008:vg,luque:2009:hvg}]\label{prop:found:basic}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Consecutive observations always see each other, so both graphs contain the Hamiltonian path $1-2-\dots-N$ and are connected.
+\item Every horizontal visibility edge is a natural visibility edge: the HVG is a subgraph of the NVG.
+\item The NVG is invariant under affine transformations $t\mapsto at+b$, $y\mapsto cy+d$ with $a,c>0$. The HVG is invariant under every strictly increasing transformation of the values and does not depend on the time stamps.
+\item The HVG is outerplanar \cite{gutin:2011:hvgcharacterization}; hence it has at most $2N-3$ edges.
+\end{enumerate}
+\end{proposition}
+
+The fourth property explains why the HVG is sparse and why its mean degree cannot exceed four for long series. The natural graph can be dense: a convex series makes every pair of observations visible.
+
+A property that is less often stated explicitly, but on which every window-based method rests, is that visibility is decided locally.
+
+\begin{proposition}[Hereditary property]\label{prop:found:hereditary}
+For all criteria of this book (natural, horizontal, limited penetrable, parametric, difference, bottom, dual-perspective), whether nodes $i<j$ are adjacent depends only on the observations $i,i+1,\dots,j$. Consequently the visibility graph of a window of consecutive observations $a,\dots,b-1$ is the subgraph of the global graph induced by the nodes $a,\dots,b-1$.
+\end{proposition}
+
+\begin{proof}
+Conditions \cref{eq:found:nvg,eq:found:hvg} and their variants quantify only over $k$ with $i<k<j$. If $a\le i<j<b$, all these $k$ lie in the window, so the condition evaluates identically on the window and on the whole series. Edges with an end point outside the window do not belong to the window graph.
+\end{proof}
+
+In practice the proposition means that a long series needs one global construction, after which the graph of any window is cut out of it (\code{G.window(start, stop)}). For the HVG the global construction costs $O(N)$ (\cref{sec:found:algorithms}), so the graphs of all sliding windows of width $m$ are available at a total cost proportional to the number of edges inside the windows rather than to $N m$ constructions.
+
+\section{Exact results}\label{sec:found:exact}
+
+Three exact results make the visibility graph a calibrated instrument; \cref{fig:found:exact,fig:found:periodic} reproduce them numerically.
+
+\begin{proposition}[Uncorrelated series \cite{luque:2009:hvg}]\label{prop:found:iid}
+Let $y_1,y_2,\dots$ be independent and identically distributed with a continuous distribution. The degree distribution of the HVG (in the limit $N\to\infty$, or with periodic boundary conditions) is
+\begin{equation}
+P(k)=\frac13\Bigl(\frac23\Bigr)^{k-2},\qquad k=2,3,\dots,
+\label{eq:found:iid}
+\end{equation}
+for every continuous distribution; the mean degree is 4.
+\end{proposition}
+
+Since only the order of the values matters and all orders of an i.i.d.\ continuous sample are equally likely, the distribution of the values drops out. The exponential law \cref{eq:found:iid} with $\lambda=\ln(3/2)$ is the reference against which correlated and chaotic series are compared (\cref{ch:measures}).
+
+\begin{proposition}[Directed graph \cite{lacasa:2012:irreversibility}]\label{prop:found:dhvg}
+For the same series, the in-degree (links to the past) and the out-degree (links to the future) of the directed HVG both follow $P(k)=2^{-k}$, $k=1,2,\dots$.
+\end{proposition}
+
+\exfig{01_basics/plot_03_exact_results_1}[HVG of uncorrelated series]{Left: degree distributions of the HVG of $10^5$ i.i.d.\ values from three different distributions, against \cref{eq:found:iid} (dashed). Right: in- and out-degree distributions of the directed HVG against $2^{-k}$.}{found:exact}
+
+\begin{proposition}[Periodic series \cite{nunez:2012:periodicity}]\label{prop:found:periodic}
+The HVG of an infinite periodic series of period $T$ without repeated values within a period has mean degree
+\begin{equation}
+\bar k(T)=4\Bigl(1-\frac{1}{2T}\Bigr).
+\label{eq:found:periodic}
+\end{equation}
+\end{proposition}
+
+The proof is constructive: the graph is a concatenation of identical motifs of $T+1$ nodes in which the two end nodes contribute half their degree, and a motif with $T$ effective nodes has $2(T-1)+1$ edges \cite{nunez:2012:periodicity}. Every aperiodic series --- random or chaotic --- reaches the limit $\bar k=4$. This universality has a consequence that is easy to overlook and that we return to in \cref{sec:measures:degree}: the mean degree carries no information about an aperiodic series, so any estimator that depends only on it, such as a geometric fit of the whole degree distribution, returns $\lambda=\ln(3/2)$ for every aperiodic dynamics.
+
+\exfig[0.62\textwidth]{01_basics/plot_03_exact_results_2}[Mean degree of periodic series]{Mean degree of the HVG of periodic series against the period $T$: measured on $2\cdot10^4$ observations (dots) and \cref{eq:found:periodic} (line).}{found:periodic}
+
+\section{Algorithms}\label{sec:found:algorithms}
+
+\paragraph{Horizontal visibility in linear time.} The HVG is built in one pass over the series with a stack (\cref{alg:found:hvg}). The stack holds the observations that may still be seen by a future observation; they are strictly decreasing from bottom to top. A new observation sees every stacked observation it overtops --- they are removed, because it now blocks them --- and the first stacked observation that is at least as high, which blocks the view further back. An equal one is removed as well, since it is blocked for all later observations by the new one. Every observation is pushed and popped at most once, so the cost is $O(N)$, and at most $2N-3$ edges are produced.
+
+\begin{algobox}{Horizontal visibility graph with a stack}{found:hvg}
+\begin{algorithm}[H]
+\KwIn{series $y_1,\dots,y_N$}
+\KwOut{edges of the HVG}
+$S\leftarrow$ empty stack\;
+\For{$j=1,\dots,N$}{
+  \While{$S\neq\emptyset$ \textbf{and} $y_{\mathrm{top}(S)}<y_j$}{output edge $(\mathrm{pop}(S),j)$\;}
+  \If{$S\neq\emptyset$}{output edge $(\mathrm{top}(S),j)$\;
+    \lIf{$y_{\mathrm{top}(S)}=y_j$}{$\mathrm{pop}(S)$}}
+  $\mathrm{push}(S,j)$\;
+}
+\end{algorithm}
+\end{algobox}
+
+\paragraph{Natural visibility by divide and conquer.} The maximum of a stretch of the series blocks every line of sight across it: a line from a point left of the maximum to a point right of it lies, at the position of the maximum, below the higher end point and therefore not above the maximum. Lan et al.\ \cite{lan:2015:fast} turned this observation into a divide-and-conquer algorithm (\cref{alg:found:nvg}). The visible neighbours of the maximum are found by scanning outwards and keeping the running maximum of the slopes \cref{eq:found:slopes}; the two halves are then independent subproblems. The average cost is $O(N\log N)$ for series without strong trends; a monotone series, whose maximum always sits at an end, degrades it to $O(N^2)$. The implementation vectorizes the scans with NumPy \cite{harris:2020:numpy} and replaces recursion by an explicit stack.
+
+\begin{algobox}{Natural visibility graph by divide and conquer}{found:nvg}
+\begin{algorithm}[H]
+\KwIn{series $(t_i,y_i)_{i=1}^N$}
+\KwOut{edges of the NVG}
+push the interval $[1,N]$ on a stack\;
+\While{the stack is not empty}{
+  pop $[a,b]$; \lIf{$b\le a$}{continue}
+  $m\leftarrow\argmax_{a\le i\le b} y_i$\;
+  \For{the right side $j=m+1,\dots,b$ and the left side $j=m-1,\dots,a$}{
+    $s_j\leftarrow (y_j-y_m)/\abs{t_j-t_m}$; output $(m,j)$ if $s_j$ exceeds all slopes between $m$ and $j$\;}
+  push $[a,m-1]$ and $[m+1,b]$\;
+}
+\end{algorithm}
+\end{algobox}
+
+\exfig[0.66\textwidth]{01_basics/plot_02_algorithms_1}[Construction time]{Measured construction time against the length of the series: divide and conquer, a vectorized scan from every node, and the stack algorithm of the HVG, on white noise; divide and conquer on a random walk for comparison. Dashed and dotted lines: slopes 1 and 2.}{found:algorithms}
+
+\Cref{fig:found:algorithms} shows the measured cost. Three NVG algorithms are available: \code{"dc"} (default), \code{"scan"} (exact for any input, $O(N^2)$ with vectorized inner loops) and \code{"naive"} (the definition checked for every pair, used in the tests). All of them, and the HVG and limited penetrable builders, are checked in the test suite against a brute-force evaluation of the definitions on random series with ties and irregular time stamps, and against the independent implementation of the \code{ts2vg} package \cite{bergillos:ts2vg}. Online construction, which adds observations one at a time, is discussed in \cref{sec:family:windows}.
+
+\begin{summarybox}{Foundations}
+\begin{itemize}[leftmargin=*]
+\item \textbf{NVG}: straight lines of sight above all intermediate observations; affine invariant; can be dense.
+\item \textbf{HVG}: horizontal lines of sight; depends only on the order of the values; outerplanar, at most $2N-3$ edges; a subgraph of the NVG.
+\item \textbf{Hereditary property}: window graphs are induced subgraphs of the global graph.
+\item \textbf{References}: $P(k)=\frac13(\frac23)^{k-2}$ for i.i.d.\ series, $2^{-k}$ for the directed degrees, $\bar k=4(1-\frac{1}{2T})$ for period $T$, $\bar k\to4$ for every aperiodic series.
+\item \textbf{Algorithms}: HVG by a stack in $O(N)$; NVG by divide and conquer in $O(N\log N)$ on average.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in visibgraph}\label{sec:found:using}
+
+Every builder returns a \code{VisibilityGraph}. It stores the series \code{y}, the time stamps \code{t}, the edges as an $(E,2)$ integer array with $i<j$ in lexicographic order, the name of the criterion (\code{kind}), its parameters, and optional node labels. Degrees, spans, weights, adjacency matrices, Laplacians, node and edge tables and NetworkX graphs are computed from these arrays on demand; set operations (\code{union}, \code{intersection}, \code{difference}) combine graphs of the same series, \code{reverse} gives the graph of the time-reversed series and \code{window} the graph of a stretch (\cref{prop:found:hereditary}). The builders accept lists, NumPy arrays and pandas Series; the numeric or datetime index of a Series becomes the time axis, and the accessor \code{series.vg} builds graphs directly from a Series.
+
+\pysnippet{examples/01_basics/plot_04_time_and_windows.py}{pandas}
+
+Irregular sampling changes the natural graph, because the slopes depend on the time differences (\cref{fig:found:irregular}); the horizontal graph is unaffected. The hereditary property is checked directly:
+
+\pysnippet{examples/01_basics/plot_04_time_and_windows.py}{windows}
+
+\exfig{01_basics/plot_04_time_and_windows_1}[Irregular sampling]{The same forty values with regular (top) and irregular (bottom) time stamps: the natural visibility graphs differ.}{found:irregular}

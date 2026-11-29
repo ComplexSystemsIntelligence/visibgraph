@@ -1,0 +1,109 @@
+\chapter{Measuring visibility graphs}\label{ch:measures}
+\begin{roadmap}
+A visibility graph becomes useful through the numbers computed from it. This chapter collects the measures implemented in \code{visibgraph} and states what each one reveals about the series: the degree distribution and its exponents, including a pitfall in the estimation of the tail exponent; the Hurst exponent from the natural graph; time irreversibility; sequential motifs with their exact probabilities; the global and node features used in the six-sigma study and beyond; visibility horizons and the barrier profile; distances between series. The last section turns the measures into statistical tests with surrogate data.
+\end{roadmap}
+
+\section{Degree statistics}\label{sec:measures:degree}
+
+The degree $k_i$ of a node is the number of observations visible from it. Its distribution $P(k)$ is the most studied property of visibility graphs. For the HVG of uncorrelated data it is the geometric law \cref{eq:found:iid}, a straight line of slope $-\ln(3/2)$ on a semi-logarithmic plot. Luque et al.\ \cite{luque:2009:hvg} and Lacasa and Toral \cite{lacasa:2010:chaos} observed that the HVGs of other processes also have exponential tails, $P(k)\propto e^{-\lambda k}$, and that the exponent orders them: correlated stochastic processes have $\lambda>\ln(3/2)$ --- their large values come in clusters that block each other --- while low-dimensional chaotic processes have $\lambda<\ln(3/2)$.
+
+\paragraph{Estimating the tail exponent.} For a geometric tail on $k\ge k_{\min}$ the maximum-likelihood estimate is
+\begin{equation}
+\hat\lambda=\ln\Bigl(1+\frac{1}{\bar k_{\ge k_{\min}}-k_{\min}}\Bigr),\qquad
+\mathrm{se}(\hat\lambda)\approx\frac{1-q}{\sqrt{q\,n_{\mathrm{tail}}}},\quad q=e^{-\hat\lambda},
+\label{eq:measures:lambda}
+\end{equation}
+where $\bar k_{\ge k_{\min}}$ is the mean of the $n_{\mathrm{tail}}$ degrees in the tail; the standard error treats the degrees as independent and is therefore optimistic. The choice of $k_{\min}$ is not a detail.
+
+\begin{proposition}[A pitfall]\label{prop:measures:pitfall}
+For the HVG of any aperiodic series the geometric fit of the whole distribution, $k_{\min}=2$, converges to $\hat\lambda=\ln(3/2)$, whatever the dynamics.
+\end{proposition}
+
+\begin{proof}
+With $k_{\min}=2$, \cref{eq:measures:lambda} depends on the data only through the mean degree, $\hat\lambda=\ln(1+1/(\bar k-2))$, and $\bar k\to4$ for every aperiodic series (\cref{sec:found:exact}).
+\end{proof}
+
+The tail has to be fitted above the bulk of the distribution. \code{exponential\_fit} uses by default the degrees above the median; \cref{fig:measures:lambda} shows the estimates of five processes against $k_{\min}$. All curves meet at $\ln(3/2)$ for $k_{\min}=2$ and separate above: with the default cut-off the estimates are $0.404$ for white noise, $0.546$ for an AR(1) process with coefficient $0.8$, $0.436$ for fractional Gaussian noise with $H=0.8$, and $0.288$ and $0.342$ for the logistic and Hénon maps \cite{may:1976:logistic,henon:1976:map}. Anti-correlated processes can also give values below $\ln(3/2)$ at small $k_{\min}$, so a low exponent alone is no proof of chaos; the surrogate tests of \cref{sec:measures:surrogates} are the safeguard.
+
+\exfig{03_measures/plot_01_chaos_vs_noise_1}[Tail exponents of five processes]{Left: HVG degree distributions of five processes ($5\cdot10^4$ values each) with the fitted tail exponents. Right: the estimate against the start of the fitted tail; at $k_{\min}=2$ all estimates coincide with $\ln(3/2)$ (\cref{prop:measures:pitfall}).}{measures:lambda}
+
+\paragraph{Power-law tails and the Hurst exponent.} Fractional Brownian motion \cite{mandelbrot:1968:fbm} maps to a scale-free natural visibility graph. Lacasa et al.\ \cite{lacasa:2009:hurst} found the linear relation $\gamma=3-2H$ between the exponent of $P(k)\propto k^{-\gamma}$ and the Hurst exponent (and $\gamma=5-2H$ for fractional Gaussian noise). \code{power\_law\_fit} estimates $\gamma$ by the discrete maximum-likelihood approximation $\hat\gamma=1+n[\sum_i\ln(k_i/(k_{\min}-\frac12))]^{-1}$ with $k_{\min}$ fixed or chosen by the Kolmogorov--Smirnov criterion \cite{clauset:2009:powerlaw}; \code{hurst\_exponent} inverts the relation. The calibration in \cref{fig:measures:hurst}, on series of $10^4$ points simulated exactly by circulant embedding \cite{davies:1987:hurst}, shows that the estimate orders the series correctly but is biased downwards --- from $0.45$ at $H=0.5$ to $0.80$ at $H=0.9$ with $k_{\min}=10$ --- and depends on the cut-off. It is a comparative rather than an absolute estimator.
+
+\exfig[0.6\textwidth]{03_measures/plot_02_hurst_1}[Hurst exponent from the NVG]{Calibration of the NVG Hurst estimate on simulated fractional Brownian motion ($N=10^4$, five series per value, tail from $k=10$); dashed: identity.}{measures:hurst}
+
+\section{Time irreversibility}\label{sec:measures:irreversibility}
+
+A stationary process is reversible if the joint distributions of $(y_t,\dots,y_{t+n})$ and $(y_{t+n},\dots,y_t)$ coincide for all $n$; Gaussian linear processes are reversible, dissipative chaos is not. Lacasa et al.\ \cite{lacasa:2012:irreversibility} proposed the Kullback--Leibler divergence between the out-degree and in-degree distributions of the directed HVG,
+\begin{equation}
+D=\sum_k P_{\mathrm{out}}(k)\log\frac{P_{\mathrm{out}}(k)}{P_{\mathrm{in}}(k)},
+\label{eq:measures:kld}
+\end{equation}
+which vanishes for reversible processes. \code{irreversibility} computes \cref{eq:measures:kld} over the common support of the two empirical distributions, or the Jensen--Shannon divergence, which is always finite and symmetric. In \cref{fig:measures:irreversibility} the logistic and Hénon maps have divergences two orders of magnitude above those of IAAFT surrogates and are significant at the smallest attainable level ($p=0.025$ with 39 surrogates); white noise, AR(1) and fractional Gaussian noise are not. The Lorenz $x$ component sampled with step $0.05$ is not significantly irreversible at this length --- the directed HVG measures the asymmetry of the sampled series, which depends on the sampling. Refinements of the measure, such as the degree-vector method of Mori, Liu and Chen \cite{mori:2021:degreevector}, address classes of irreversible series that the degree distributions miss.
+
+\exfig{03_measures/plot_03_irreversibility_1}[Irreversibility and surrogates]{Irreversibility \cref{eq:measures:kld} of six processes (4000 values) against 39 IAAFT surrogates each; vermilion: significant at the 5\% level.}{measures:irreversibility}
+
+\section{Sequential motifs}\label{sec:measures:motifs}
+
+Iacovacci and Lacasa \cite{iacovacci:2016:motifs} decomposed a visibility graph into the small subgraphs induced by $n$ consecutive nodes. Each such subgraph contains the path of consecutive nodes; the \emph{motif} is the set of the remaining edges among the $\binom{n-1}{2}$ non-consecutive pairs, and the \emph{motif profile} is the relative frequency of every motif along the series. Because of the hereditary property, the motif of a window depends only on the window.
+
+\begin{proposition}[Exact HVG motif probabilities]\label{prop:measures:motifs}
+For an i.i.d.\ continuous series the probability of an HVG motif of size $n$ is the fraction of the $n!$ orderings of $n$ distinct values whose HVG contains exactly the edges of the motif. For $n=4$ the five admissible motifs --- no extra edge, $\{1,3\}$, $\{2,4\}$, $\{1,3\},\{1,4\}$ and $\{1,4\},\{2,4\}$ in the numbering $1..4$ --- have probabilities $\frac13,\frac14,\frac14,\frac1{12},\frac1{12}$; the motif with both $\{1,3\}$ and $\{2,4\}$ is forbidden, since it would require $y_2<y_3$ and $y_3<y_2$.
+\end{proposition}
+
+\code{iid\_motif\_profile("hvg", n)} computes these probabilities by enumeration (14 admissible motifs of 64 edge patterns for $n=5$); the profiles of chaotic, correlated and periodic series deviate from them in characteristic ways (\cref{fig:measures:motifs}). The natural graph is not order-invariant, so its i.i.d.\ profile depends on the distribution of the values; it is estimated by simulation. Exact theories for the NVG profiles of deterministic and stochastic processes were developed by Iacovacci and Lacasa \cite{iacovacci:2016:nvgmotifs}.
+
+\exfig{03_measures/plot_04_motifs_1}[Sequential motif profiles]{Left: HVG motif profiles (size 4) of the logistic map, an AR(1) process and a noisy period-5 signal against the exact i.i.d.\ profile. Right: NVG motif profiles.}{measures:motifs}
+
+\section{Global and node features}\label{sec:measures:features}
+
+Ferenczi, Kummer and Abonyi \cite{ferenczi:2026:sixsigma} describe a (window) graph by eight structural measures, which \code{graph\_features(G, "paper")} computes:
+\begin{itemize}
+\item \emph{density} $2E/(N(N-1))$ and \emph{average degree} $2E/N$;
+\item \emph{diameter}, the largest shortest-path distance (the graph is connected);
+\item the \emph{number of communities} and the \emph{modularity} $Q$ of the partition found by modularity maximization \cite{newman:2004:modularity,newman:2006:modularity} --- greedy agglomeration \cite{clauset:2004:greedy} by default, Louvain \cite{blondel:2008:louvain} on request;
+\item \emph{average clustering}, the mean over nodes of the fraction of pairs of neighbours that are linked, and \emph{transitivity}, three times the number of triangles divided by the number of connected triples;
+\item \emph{degree assortativity}, the Pearson correlation of the degrees at the two ends of an edge.
+\end{itemize}
+\code{graph\_features(G, "all")} adds the maximum and spread of the degrees, the degree entropy, the tail exponent, the mean and maximum span, the average path length, the number of articulation points, the irreversibility, the mean horizon and the algebraic connectivity. \Cref{fig:measures:features} compares six processes: the features separate them, but they are strongly correlated with each other, and their values depend on the window length; comparisons are meaningful only between graphs of equal size.
+
+\exfig{03_measures/plot_05_features_1}[Feature fingerprints of six processes]{Standardized HVG features of six processes (mean of five series of 400 values); each row is a fingerprint.}{measures:features}
+
+\paragraph{Node features, horizons and barriers.} \code{node\_features} returns a table with one row per observation: value, degree, in- and out-degree, clustering, horizons and mean span (and betweenness on request). The \emph{visibility horizons} $\hl_i=i-\min\{j:(j,i)\in\Es\}$ and $\hr_i=\max\{j:(i,j)\in\Es\}-i$ measure how far an observation sees into the past and the future. The \emph{barrier profile}
+\begin{equation}
+c_t=\abs{\{(i,j)\in\Es: i\le t<j\}},\qquad t=1,\dots,N-1,
+\label{eq:measures:cut}
+\end{equation}
+counts the lines of sight that cross the gap between observations $t$ and $t+1$; it is computed in $O(E)$ by a difference array. A dominant peak blocks most lines across it, so the profile dips at peaks; in the bottom graph it dips at deep troughs. Both quantities are the basis of the horizon and barrier charts of \cref{ch:viz}.
+
+\section{Distances between series}\label{sec:measures:distances}
+
+Two series can be compared through their graphs regardless of their length, level and scale: \code{graph\_distance} uses the Jensen--Shannon divergence of the degree distributions, of the motif profiles, or the mean of the two, and \code{distance\_matrix} computes all pairs. \Cref{fig:measures:distance} applies the distance to the six classic control chart patterns. The unlabelled graphs separate cyclic series from the others but hardly distinguish trends from shifts: these patterns change the level, which the HVG does not see at all and the NVG sees only weakly; the leave-one-out 1-nearest-neighbour accuracy stays below 50\%. \Cref{sec:apps:sklearn} shows that SPC labels with a frozen baseline remove this blind spot.
+
+\exfig{03_measures/plot_06_series_distance_1}[Distances between series]{NVG distance (mean of the degree and motif Jensen--Shannon divergences) between 150 control chart patterns and its MDS map.}{measures:distance}
+
+\section{Surrogate tests}\label{sec:measures:surrogates}
+
+Every number computed from a finite graph fluctuates, and many have no closed-form null distribution. Surrogate data \cite{theiler:1992:surrogates} provide one: series that share selected properties with the original and are random otherwise. \code{visibgraph.surrogates} generates shuffled series (null of an i.i.d.\ process), phase-randomized series (a Gaussian linear process with the same spectrum), IAAFT surrogates (same values and approximately the same spectrum; a linear Gaussian process observed through a static monotone function \cite{schreiber:1996:iaaft}) and block bootstrap series. \code{surrogate\_test} computes a statistic for the series and for $n$ surrogates and returns the rank-based $p$-value
+\begin{equation}
+p=\frac{1+\#\{\text{surrogates at least as extreme}\}}{1+n},
+\label{eq:measures:pvalue}
+\end{equation}
+which is exact for exchangeable data; with $n=39$ the smallest attainable one-sided value is $0.025$.
+
+\begin{summarybox}{Measures}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Tail exponent} $\lambda$: correlated $>\ln(3/2)>$ chaotic --- fit the tail, not the whole distribution.
+\item \textbf{Hurst}: $\gamma=3-2H$ for fBm; biased, comparative.
+\item \textbf{Irreversibility}: KLD of out- and in-degrees of the directed HVG; test with surrogates.
+\item \textbf{Motifs}: exact HVG profiles by enumeration; $\frac13,\frac14,\frac14,\frac1{12},\frac1{12}$ for $n=4$.
+\item \textbf{Features}: the eight measures of the six-sigma study and eleven more; node tables, horizons, barrier profile.
+\item \textbf{Distances} through degree and motif distributions; \textbf{surrogate tests} with rank $p$-values.
+\end{itemize}
+\end{summarybox}
+
+\section{Using it in visibgraph}\label{sec:measures:using}
+
+\begin{sloppypar}All measures are functions of a \code{VisibilityGraph} in \code{visibgraph.measures}; the most common ones are available at the top level (\code{vg.exponential\_fit}, \code{vg.irreversibility}, \code{vg.motif\_profile}, \code{vg.graph\_features}, \code{vg.node\_features}, \code{vg.horizons}, \code{vg.cut\_profile}). Exact references are \code{hvg\_iid\_distribution}, \code{dhvg\_iid\_distribution}, \code{lphvg\_iid\_distribution}, \code{periodic\_mean\_degree} and \code{iid\_motif\_profile}.\end{sloppypar}
+
+\pysnippet{examples/03_measures/plot_01_chaos_vs_noise.py}{lambda}
+\pysnippet{examples/03_measures/plot_03_irreversibility.py}{irrev}

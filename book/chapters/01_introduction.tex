@@ -1,0 +1,77 @@
+\chapter{Introduction}\label{ch:intro}
+\begin{roadmap}
+This chapter explains why it pays to look at a time series as a network, introduces the two basic visibility criteria on a small example, and sketches what the rest of the book does with them: the family of visibility graphs, their measures, their labelling with the zones of statistical process control, segmentation, and visualization. It closes with an overview of the \code{visibgraph} package and of the conventions that the book and the software share.
+\end{roadmap}
+
+\section{Time series as networks}\label{sec:intro:networks}
+
+A time series is a sequence of numbers ordered in time. Classical analysis describes it through moments, correlation functions and spectra, or through models that generate it. Nonlinear time series analysis adds descriptions of the underlying dynamics --- dimensions, Lyapunov exponents, recurrences --- and statistical process control compares it with the limits of an in-control state. Over the last two decades a further family of methods has appeared that maps the series to a network and describes the network instead \cite{zou:2019:review,silva:2021:review}. The mapping changes the language of the analysis: the questions become which observations are connected, which ones are central, whether the network falls apart into communities, how far the connections reach. Network science has a rich vocabulary for such questions, and the answers often have a direct meaning in the series.
+
+Several mappings are in use. Recurrence networks link two time points whose states are close in a reconstructed phase space \cite{marwan:2009:recurrence}; ordinal partition networks link consecutive ordinal patterns \cite{small:2013:opn,mccullough:2015:opn}; quantile graphs link the value classes visited one after the other \cite{campanharo:2011:duality}. Visibility graphs \cite{lacasa:2008:vg} differ from all of them in three respects that make them particularly convenient. They keep one node for every observation, so every statement about the graph can be traced back to a moment in time. They need no embedding dimension, no delay, no threshold and no binning: the mapping is parameter-free. And for important classes of series --- uncorrelated noise, periodic signals --- the properties of the graph are known exactly \cite{luque:2009:hvg,nunez:2012:periodicity}, so the graph can be read against a calibrated reference.
+
+\section{Two ways of seeing}\label{sec:intro:seeing}
+
+Draw the observations $y_1,\dots,y_N$ as vertical bars at the times $t_1<\dots<t_N$. In the \emph{natural visibility graph} (NVG) two observations are connected if the straight line between the tops of their bars passes above all bars in between \cite{lacasa:2008:vg}. In the \emph{horizontal visibility graph} (HVG) the line must be horizontal: every bar in between must be lower than both \cite{luque:2009:hvg}. \Cref{fig:intro:first} shows both graphs of a series of fifteen observations. The highest observation sees far in both directions and becomes a hub; observations in a valley see only their neighbours. The HVG keeps a subset of the NVG edges, and both graphs contain the path of consecutive observations, so they are always connected.
+
+\exfig{01_basics/plot_01_first_steps_1}[Natural and horizontal visibility]{Natural (left) and horizontal (right) visibility graph of a series of fifteen observations. Lines of sight are coloured by their temporal length; the lines of sight of the highest observation are drawn in vermilion. The HVG is a subgraph of the NVG.}{intro:first}
+
+The two criteria emphasize different aspects. The NVG depends on the values themselves and on the time stamps; it is invariant under affine transformations of both axes \cite{lacasa:2008:vg}. The HVG depends only on the order relations of the values: any strictly increasing transformation of the data leaves it unchanged. This makes the HVG a natural partner of ordinal methods and the basis of exact results that hold for every continuous distribution, while the NVG responds also to the size of the jumps and to level changes.
+
+\section{What the graph reveals}\label{sec:intro:reveals}
+
+The early papers on visibility graphs showed that classical properties of a series have network counterparts \cite{lacasa:2008:vg,luque:2009:hvg,lacasa:2010:chaos}. A periodic series maps to a regular graph whose mean degree is a function of the period \cite{nunez:2012:periodicity}. Uncorrelated noise maps to an HVG with the exponential degree distribution $P(k)=\frac13(\frac23)^{k-2}$, independent of the distribution of the values \cite{luque:2009:hvg}. Correlated stochastic processes give steeper, chaotic processes flatter exponential tails \cite{lacasa:2010:chaos}. Fractional Brownian motion maps to a scale-free NVG whose exponent depends linearly on the Hurst exponent \cite{lacasa:2009:hurst}. The directed version of the graph distinguishes the past from the future and measures time irreversibility \cite{lacasa:2012:irreversibility}. Small subgraphs of consecutive nodes --- sequential motifs --- form compact fingerprints of the dynamics \cite{iacovacci:2016:motifs}. Extensions handle multivariate series \cite{lacasa:2015:multiplex} and images \cite{lacasa:2017:fields}.
+
+These results make the visibility graph a measuring instrument. Like every instrument, it has to be used with care: finite-size effects, the choice of the fitting range, non-stationarity and the dependence between labels and graph can produce apparent effects \cite{donner:2012:pitfalls}. The book therefore pairs every measure with its reference behaviour and with surrogate-based tests.
+
+\section{Labelled visibility graphs and statistical process control}\label{sec:intro:spc}
+
+In industrial monitoring an observation is rarely just a number. On a Shewhart control chart \cite{shewhart:1931:economic,montgomery:2009:sqc} it lies in a zone: within one standard deviation of the centre line, between one and two, between two and three, or beyond the control limits. Run rules such as those of the Western Electric handbook \cite{westernelectric:1956:handbook} and of Nelson \cite{nelson:1984:tests} flag patterns of zones that are unlikely for an in-control process. Ferenczi, Kummer and Abonyi \cite{ferenczi:2026:sixsigma} combined the two views: they labelled every node of a horizontal visibility graph with its SPC zone, split the Western Electric rules into upward and downward variants, and showed how rule violations appear in the labelled graph --- runs and trends as skewed degree patterns and elongated paths, clustered extremes as hubs that see each other. \Cref{ch:spc} develops this approach, reproduces the published benchmark value for value, evaluates it under two protocols, and extends it with label-aware representations, an enrichment analysis and a link between visibility spans and average run lengths.
+
+\section{The toolbox}\label{sec:intro:toolbox}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=7mm and 6mm, every node/.style={font=\small}]
+  \node[data, minimum width=22mm] (y) {time series\\$\{(t_i,y_i)\}$};
+  \node[block, right=of y, minimum width=26mm] (g) {visibility graph\\NVG, HVG, LPHVG, \dots};
+  \node[block, above right=4mm and 6mm of g, minimum width=26mm] (lab) {labels\\SPC zones, symbols};
+  \node[result, right=17mm of g, minimum width=24mm] (m) {measures, tests};
+  \node[result, above=of m, minimum width=24mm] (s) {segmentation};
+  \node[result, below=of m, minimum width=24mm] (v) {visualization};
+  \node[data, below=of g, minimum width=26mm] (w) {windows, streams,\\multiplex, images};
+  \draw[arrow] (y) -- (g);
+  \draw[arrow] (y.north) |- (lab.west);
+  \draw[arrow] (lab.south) -- ++(0,-3mm) -| ([xshift=6mm]g.north);
+  \draw[arrow] (g) -- (m);
+  \draw[arrow] (g.east) ++(0,1mm) -- ++(4mm,0) |- (s.west);
+  \draw[arrow] (g.east) ++(0,-1mm) -- ++(4mm,0) |- (v.west);
+  \draw[arrow, dashed] (w) -- (g);
+\end{tikzpicture}
+\caption{The workflow of the toolbox: a series (or a window, a stream, several channels, an image) is mapped to a visibility graph, optionally labelled; the graph is measured, segmented and drawn.}\label{fig:intro:workflow}
+\end{figure}
+
+\Cref{fig:intro:workflow} shows the workflow that the package supports, and \cref{tab:intro:modules} lists its modules. The core object is the \code{VisibilityGraph}: the series, its time stamps and the edges as an integer array. Builders return it, measures and plotting functions take it, and it converts to NetworkX \cite{hagberg:2008:networkx} and igraph \cite{csardi:2006:igraph} graphs, to pandas tables \cite{mckinney:2010:pandas} and to the usual graph file formats. A scikit-learn \cite{pedregosa:2011:sklearn} transformer turns collections of series into feature matrices.
+
+\begin{table}[htbp]\centering\small
+\caption{Modules of \code{visibgraph}.}\label{tab:intro:modules}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}X@{}}\toprule
+Module & Contents \\\midrule
+\code{visibgraph.construct} & natural, horizontal, directed, limited penetrable, parametric, difference, bottom and dual-perspective visibility graphs; windows and online construction; multiplex and image visibility graphs \\
+\code{visibgraph.measures} & degree distributions and exact references, tail and power-law exponents, Hurst exponent, irreversibility, sequential motifs, global and node features, horizons, barrier profile, distances \\
+\code{visibgraph.symbolic}, \code{visibgraph.spc} & baselines, SPC zones, quantile, SAX and ordinal labels; Western Electric and Nelson rules, the rule engine of the benchmark, run lengths from visibility \\
+\code{visibgraph.labelled} & state transition networks, zone-aggregated graphs, label visibility matrices, enrichment, label-aware features \\
+\code{visibgraph.segment} & window features, divergence profiles, PELT and binary segmentation, exact contiguous modularity segmentation, community baselines, scalograms, evaluation scores \\
+\code{visibgraph.surrogates} & shuffled, phase-randomized, IAAFT and block surrogates; surrogate tests \\
+\code{visibgraph.networks} & ordinal partition networks, quantile graphs, recurrence networks \\
+\code{visibgraph.ml} & scikit-learn transformer of visibility features; the rule engine as a classifier \\
+\code{visibgraph.viz}, \code{visibgraph.interactive} & lines of sight, arc diagrams, visibility matrices, horizon and barrier charts, control charts, zone ladders, distributions, scalograms, multiplex and image views, dashboards; plotly figures \\
+\code{visibgraph.io}, \code{visibgraph.datasets} & NetworkX, igraph, ts2vg, GraphML, GEXF, JSON, CSV; generators, the six-sigma benchmark, Nile, lynx, sunspots, Tennessee Eastman \\\bottomrule
+\end{tabularx}
+\end{table}
+
+A first session looks as follows; the listing is taken from the first example of the gallery.
+
+\pysnippet{examples/01_basics/plot_01_first_steps.py}{build}
+
+\section{Conventions}\label{sec:intro:conventions}
+
+The book and the software use the same notation (\cref{tab:found:notation}). Nodes are numbered from 0 in code and from 1 in formulas. An edge $(i,j)$ is always stored with $i<j$; directed graphs read it in the direction of time. Every plotting function returns the Matplotlib axes or figure it drew on \cite{hunter:2007:matplotlib}. Every algorithm that the book describes as exact is checked in the test suite of the package against a brute-force implementation of its definition, and every exact result of the literature that the book quotes is reproduced numerically by an example script.
