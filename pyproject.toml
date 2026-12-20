@@ -58,6 +58,10 @@ Repository = "https://github.com/ComplexSystemsIntelligence/visibgraph"
 Issues = "https://github.com/ComplexSystemsIntelligence/visibgraph/issues"
 Changelog = "https://github.com/ComplexSystemsIntelligence/visibgraph/blob/main/CHANGELOG.md"
 "Book (PDF)" = "https://complexsystemsintelligence.github.io/visibgraph/visibgraph-book.pdf"
+"Book (online)" = "https://complexsystemsintelligence.github.io/visibgraph/book/"
+Citation = "https://complexsystemsintelligence.github.io/visibgraph/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.24645791"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/visibgraph/choosing.html"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/visibgraph"]

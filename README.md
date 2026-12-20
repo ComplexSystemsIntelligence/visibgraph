@@ -22,6 +22,8 @@ contiguous-modularity segmentation with a surrogate stopping rule, visibility
 enrichment of labelled graphs, the zone ladder, the visibility scalogram, and the
 link between visibility spans and the average run length of control charts.
 
+How does visibgraph compare with other packages for visibility graphs of time series? See [choosing a package](https://complexsystemsintelligence.github.io/visibgraph/choosing.html).
+
 | Module | Contents |
 |---|---|
 | `visibgraph.core` | `VisibilityGraph`: degrees (past and future), spans, edge weights, windows (hereditary property), set operations, Laplacian, node and edge tables |
@@ -77,7 +79,7 @@ vg.modularity_segmentation(vg.nvg(y)).boundaries  # exact contiguous-modularity 
 
 Please cite the toolbox and the original paper (see `CITATION.cff`):
 
-> J. Abonyi, M. Ferenczi, A. Kummer, *visibgraph: visibility graphs of time series in Python*, version 1.0, 2026, doi:[10.5281/zenodo.24645792](https://doi.org/10.5281/zenodo.24645792).
+> J. Abonyi, M. Ferenczi, A. Kummer, *visibgraph: visibility graphs of time series in Python*, version 1.0, 2026, doi:[10.5281/zenodo.24645791](https://doi.org/10.5281/zenodo.24645791).
 >
 > M. Ferenczi, A. Kummer, J. Abonyi, Six-sigma approach-based visibility graphs, *Scientific Reports* 16 (2026) 17774, doi:10.1038/s41598-026-48718-6.
 
