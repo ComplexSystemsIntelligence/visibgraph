@@ -25,7 +25,12 @@ D = vg.measures.distance_matrix(X, kind="nvg", method="degree+motif")
 # [/snippet:distance]
 from sklearn.manifold import MDS  # noqa: E402
 
-Y = MDS(n_components=2, dissimilarity="precomputed", random_state=0, n_init=4).fit_transform(D)
+import inspect  # noqa: E402
+
+# scikit-learn >= 1.7 names the option ``metric="precomputed"`` (``dissimilarity`` was removed in 1.8)
+_mds_kw = ({"metric": "precomputed"} if "metric_mds" in inspect.signature(MDS).parameters
+           else {"dissimilarity": "precomputed"})
+Y = MDS(n_components=2, random_state=0, n_init=4, **_mds_kw).fit_transform(D)
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
 axes[0].imshow(D, cmap=BRAND_HEAT)
 classes = list(dict.fromkeys(labels))
