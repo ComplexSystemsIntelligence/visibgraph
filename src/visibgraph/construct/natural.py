@@ -29,16 +29,30 @@ from ..core import VisibilityGraph, as_series
 __all__ = ["natural_visibility_graph", "nvg"]
 
 
+def _slope_bounds(y0: float, t0: float, ys: np.ndarray, ts: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Lower and upper bounds of the slopes from (t0, y0), given the rounding of the input.
+
+    Two slopes are different only if their intervals are disjoint. Otherwise the points
+    count as collinear: 0.2, 0.3, 0.4 lie on a line, although their floating-point
+    differences do not.
+    """
+    dt = np.abs(ts - t0)
+    s = (ys - y0) / dt
+    # integer time stamps are exact; others carry their own rounding error
+    terr = np.where(ts == np.rint(ts), 0.0, np.abs(ts)) + (0.0 if t0 == np.rint(t0) else abs(t0))
+    tol = 8 * np.finfo(float).eps * (np.abs(ys) + abs(y0) + np.abs(s) * terr) / dt
+    return s - tol, s + tol
+
+
 def _visible_from(y0: float, t0: float, ys: np.ndarray, ts: np.ndarray) -> np.ndarray:
     """Boolean mask: which of the points (ts, ys), ordered by distance from t0, see (t0, y0)."""
-    s = (ys - y0) / np.abs(ts - t0)
-    if s.size == 0:
+    if ys.size == 0:
         return np.zeros(0, dtype=bool)
-    run = np.maximum.accumulate(s)
-    prev = np.empty_like(run)
+    lo, hi = _slope_bounds(y0, t0, ys, ts)
+    prev = np.empty_like(hi)
     prev[0] = -np.inf
-    prev[1:] = run[:-1]
-    return s > prev
+    np.maximum.accumulate(hi[:-1], out=prev[1:])
+    return lo > prev
 
 
 def _nvg_scan(y: np.ndarray, t: np.ndarray, max_span: float | None) -> np.ndarray:
@@ -84,9 +98,7 @@ def _nvg_naive(y: np.ndarray, t: np.ndarray) -> np.ndarray:
     out = []
     for i in range(n - 1):
         for j in range(i + 1, n):
-            k = np.arange(i + 1, j)
-            line = y[i] + (y[j] - y[i]) * (t[k] - t[i]) / (t[j] - t[i])
-            if np.all(y[k] < line):
+            if _visible_from(y[i], t[i], y[i + 1 : j + 1], t[i + 1 : j + 1])[-1]:
                 out.append((i, j))
     return np.array(out, dtype=np.int64).reshape(-1, 2)
 

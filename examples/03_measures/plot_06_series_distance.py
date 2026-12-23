@@ -23,9 +23,9 @@ from visibgraph.viz._style import BRAND_HEAT, CATEGORICAL, clean
 X, labels = vg.datasets.control_chart_patterns(n_per_class=25, length=120, random_state=0)
 D = vg.measures.distance_matrix(X, kind="nvg", method="degree+motif")
 # [/snippet:distance]
-from sklearn.manifold import MDS  # noqa: E402
-
 import inspect  # noqa: E402
+
+from sklearn.manifold import MDS  # noqa: E402
 
 # scikit-learn >= 1.7 names the option ``metric="precomputed"`` (``dissimilarity`` was removed in 1.8)
 _mds_kw = ({"metric": "precomputed"} if "metric_mds" in inspect.signature(MDS).parameters

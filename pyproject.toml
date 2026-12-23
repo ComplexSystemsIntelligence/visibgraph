@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "visibgraph"
-version = "1.0"
+version = "1.0.1"
 description = "Visibility graphs of time series: construction of the whole visibility graph family, exact reference results, measures, SPC-labelled graphs (Western Electric and Nelson rules), segmentation (including exact contiguous modularity), and visualization, with interoperability to networkx, igraph, pandas and scikit-learn."
 readme = "README.md"
 license = "MIT"

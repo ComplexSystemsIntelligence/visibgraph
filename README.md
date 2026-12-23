@@ -79,7 +79,7 @@ vg.modularity_segmentation(vg.nvg(y)).boundaries  # exact contiguous-modularity 
 
 Please cite the toolbox and the original paper (see `CITATION.cff`):
 
-> J. Abonyi, M. Ferenczi, A. Kummer, *visibgraph: visibility graphs of time series in Python*, version 1.0, 2026, doi:[10.5281/zenodo.24645791](https://doi.org/10.5281/zenodo.24645791).
+> J. Abonyi, M. Ferenczi, A. Kummer, *visibgraph: visibility graphs of time series in Python*, version 1.0.1, 2026, doi:[10.5281/zenodo.24645791](https://doi.org/10.5281/zenodo.24645791).
 >
 > M. Ferenczi, A. Kummer, J. Abonyi, Six-sigma approach-based visibility graphs, *Scientific Reports* 16 (2026) 17774, doi:10.1038/s41598-026-48718-6.
 
