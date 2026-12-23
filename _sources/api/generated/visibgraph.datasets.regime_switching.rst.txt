@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.regime\_switching
+=====================================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: regime_switching
+
+.. include:: visibgraph.datasets.regime_switching.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

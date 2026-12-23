@@ -1,0 +1,12 @@
+﻿visibgraph.viz.plot\_barriers
+=============================
+
+.. currentmodule:: visibgraph.viz
+
+.. autofunction:: plot_barriers
+
+.. include:: visibgraph.viz.plot_barriers.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

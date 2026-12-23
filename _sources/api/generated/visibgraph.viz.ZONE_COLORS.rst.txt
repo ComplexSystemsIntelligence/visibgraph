@@ -1,0 +1,6 @@
+﻿visibgraph.viz.ZONE\_COLORS
+===========================
+
+.. currentmodule:: visibgraph.viz
+
+.. autodata:: ZONE_COLORS

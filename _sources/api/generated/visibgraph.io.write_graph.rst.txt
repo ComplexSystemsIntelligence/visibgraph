@@ -1,0 +1,12 @@
+﻿visibgraph.io.write\_graph
+==========================
+
+.. currentmodule:: visibgraph.io
+
+.. autofunction:: write_graph
+
+.. include:: visibgraph.io.write_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

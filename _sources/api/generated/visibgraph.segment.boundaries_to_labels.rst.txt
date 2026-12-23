@@ -1,0 +1,12 @@
+﻿visibgraph.segment.boundaries\_to\_labels
+=========================================
+
+.. currentmodule:: visibgraph.segment
+
+.. autofunction:: boundaries_to_labels
+
+.. include:: visibgraph.segment.boundaries_to_labels.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

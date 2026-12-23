@@ -1,0 +1,12 @@
+﻿visibgraph.measures.graph\_features
+===================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: graph_features
+
+.. include:: visibgraph.measures.graph_features.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

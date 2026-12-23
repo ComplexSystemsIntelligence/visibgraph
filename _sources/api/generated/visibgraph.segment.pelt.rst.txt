@@ -1,0 +1,12 @@
+﻿visibgraph.segment.pelt
+=======================
+
+.. currentmodule:: visibgraph.segment
+
+.. autofunction:: pelt
+
+.. include:: visibgraph.segment.pelt.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

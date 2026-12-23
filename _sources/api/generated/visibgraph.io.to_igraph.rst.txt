@@ -1,0 +1,12 @@
+﻿visibgraph.io.to\_igraph
+========================
+
+.. currentmodule:: visibgraph.io
+
+.. autofunction:: to_igraph
+
+.. include:: visibgraph.io.to_igraph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

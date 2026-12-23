@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.control\_chart\_patterns
+============================================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: control_chart_patterns
+
+.. include:: visibgraph.datasets.control_chart_patterns.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.networks.delay\_embedding
+====================================
+
+.. currentmodule:: visibgraph.networks
+
+.. autofunction:: delay_embedding
+
+.. include:: visibgraph.networks.delay_embedding.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.measures.cut\_profile
+================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: cut_profile
+
+.. include:: visibgraph.measures.cut_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.symbolic.sax
+=======================
+
+.. currentmodule:: visibgraph.symbolic
+
+.. autofunction:: sax
+
+.. include:: visibgraph.symbolic.sax.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.measures.horizons
+============================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: horizons
+
+.. include:: visibgraph.measures.horizons.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

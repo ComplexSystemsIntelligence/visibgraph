@@ -1,0 +1,12 @@
+﻿visibgraph.measures.periodic\_mean\_degree
+==========================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: periodic_mean_degree
+
+.. include:: visibgraph.measures.periodic_mean_degree.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

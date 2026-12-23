@@ -1,0 +1,12 @@
+﻿visibgraph.construct.sliding\_windows
+=====================================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: sliding_windows
+
+.. include:: visibgraph.construct.sliding_windows.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

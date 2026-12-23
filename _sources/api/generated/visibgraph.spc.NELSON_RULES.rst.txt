@@ -1,0 +1,6 @@
+﻿visibgraph.spc.NELSON\_RULES
+============================
+
+.. currentmodule:: visibgraph.spc
+
+.. autodata:: NELSON_RULES

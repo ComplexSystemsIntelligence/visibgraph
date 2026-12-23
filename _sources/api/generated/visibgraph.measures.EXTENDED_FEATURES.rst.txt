@@ -1,0 +1,6 @@
+﻿visibgraph.measures.EXTENDED\_FEATURES
+======================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autodata:: EXTENDED_FEATURES

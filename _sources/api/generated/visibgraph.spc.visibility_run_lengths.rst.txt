@@ -1,0 +1,12 @@
+﻿visibgraph.spc.visibility\_run\_lengths
+=======================================
+
+.. currentmodule:: visibgraph.spc
+
+.. autofunction:: visibility_run_lengths
+
+.. include:: visibgraph.spc.visibility_run_lengths.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

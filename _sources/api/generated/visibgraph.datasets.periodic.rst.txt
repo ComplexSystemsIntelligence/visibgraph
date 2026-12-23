@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.periodic
+============================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: periodic
+
+.. include:: visibgraph.datasets.periodic.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

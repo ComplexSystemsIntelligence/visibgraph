@@ -1,0 +1,6 @@
+﻿visibgraph.measures.PAPER\_FEATURES
+===================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autodata:: PAPER_FEATURES

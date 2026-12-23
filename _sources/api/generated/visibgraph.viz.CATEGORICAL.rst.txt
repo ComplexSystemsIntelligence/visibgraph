@@ -1,0 +1,6 @@
+﻿visibgraph.viz.CATEGORICAL
+==========================
+
+.. currentmodule:: visibgraph.viz
+
+.. autodata:: CATEGORICAL

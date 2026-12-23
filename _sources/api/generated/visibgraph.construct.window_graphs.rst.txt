@@ -1,0 +1,12 @@
+﻿visibgraph.construct.window\_graphs
+===================================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: window_graphs
+
+.. include:: visibgraph.construct.window_graphs.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

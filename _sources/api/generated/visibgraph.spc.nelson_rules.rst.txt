@@ -1,0 +1,12 @@
+﻿visibgraph.spc.nelson\_rules
+============================
+
+.. currentmodule:: visibgraph.spc
+
+.. autofunction:: nelson_rules
+
+.. include:: visibgraph.spc.nelson_rules.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

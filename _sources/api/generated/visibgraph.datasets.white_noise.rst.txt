@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.white\_noise
+================================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: white_noise
+
+.. include:: visibgraph.datasets.white_noise.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

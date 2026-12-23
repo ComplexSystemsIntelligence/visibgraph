@@ -1,0 +1,12 @@
+﻿visibgraph.labelled.label\_visibility\_matrix
+=============================================
+
+.. currentmodule:: visibgraph.labelled
+
+.. autofunction:: label_visibility_matrix
+
+.. include:: visibgraph.labelled.label_visibility_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

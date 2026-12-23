@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.fbm
+=======================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: fbm
+
+.. include:: visibgraph.datasets.fbm.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

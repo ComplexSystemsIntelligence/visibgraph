@@ -1,0 +1,120 @@
+
+
+.. _sphx_glr_auto_examples_01_basics:
+
+First steps: building, checking and exporting visibility graphs
+---------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A visibility graph has one node per observation. In the natural visibility graph (NVG) two observations are linked if the straight line between their tops passes above every observation in between; in the horizontal visibility graph (HVG) the line must be horizontal, so every intermediate observation must be lower than both. The HVG is a subgraph of the NVG. Both graphs always contain the path of consecutive observations, so they are connected.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_steps_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_steps`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">First steps: natural and horizontal visibility</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The natural visibility graph is computed by divide and conquer (Lan et al., 2015): the maximum of a segment blocks every line of sight across it, so after the visible neighbours of the maximum have been found the two halves are independent. The average cost is O(N\log N), the worst case (a monotone series) O(N^2). A vectorized scan from every node and the brute-force check of the definition are available for comparison. The horizontal visibility graph needs a single pass with a stack, O(N).">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_algorithms_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_algorithms`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Algorithms and their cost</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The horizontal visibility graph of a series of independent, identically distributed continuous values has the degree distribution">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_exact_results_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_exact_results`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Exact results for uncorrelated and periodic series</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Real series are often sampled irregularly. The natural visibility criterion uses the time stamps: the line of sight between two observations depends on their temporal distance. The builders accept a t argument or a pandas.Series with a numeric or datetime index; the pandas accessor series.vg builds graphs directly.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_04_time_and_windows_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_04_time_and_windows`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Time stamps, pandas and windows</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A VisibilityGraph converts to NetworkX and igraph graphs, to pandas tables and to the usual graph file formats (GraphML for yEd and Cytoscape, GEXF for Gephi, GML, Pajek, node-link JSON, CSV edge lists); graphs built with the ts2vg package are converted back. Node and edge attributes are plain numbers and strings, so nothing is lost on the way.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_05_import_export_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_05_import_export`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Import and export</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_basics/plot_01_first_steps
+   /auto_examples/01_basics/plot_02_algorithms
+   /auto_examples/01_basics/plot_03_exact_results
+   /auto_examples/01_basics/plot_04_time_and_windows
+   /auto_examples/01_basics/plot_05_import_export
+

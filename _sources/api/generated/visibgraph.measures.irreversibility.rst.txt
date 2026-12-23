@@ -1,0 +1,12 @@
+﻿visibgraph.measures.irreversibility
+===================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: irreversibility
+
+.. include:: visibgraph.measures.irreversibility.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

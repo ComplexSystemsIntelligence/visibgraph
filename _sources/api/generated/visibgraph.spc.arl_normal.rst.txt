@@ -1,0 +1,12 @@
+﻿visibgraph.spc.arl\_normal
+==========================
+
+.. currentmodule:: visibgraph.spc
+
+.. autofunction:: arl_normal
+
+.. include:: visibgraph.spc.arl_normal.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.measures.dhvg\_iid\_distribution
+===========================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: dhvg_iid_distribution
+
+.. include:: visibgraph.measures.dhvg_iid_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

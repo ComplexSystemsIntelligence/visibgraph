@@ -1,0 +1,12 @@
+﻿visibgraph.measures.lphvg\_iid\_distribution
+============================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: lphvg_iid_distribution
+
+.. include:: visibgraph.measures.lphvg_iid_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

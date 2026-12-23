@@ -1,0 +1,12 @@
+﻿visibgraph.symbolic.zone\_names
+===============================
+
+.. currentmodule:: visibgraph.symbolic
+
+.. autofunction:: zone_names
+
+.. include:: visibgraph.symbolic.zone_names.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

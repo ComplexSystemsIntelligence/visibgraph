@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.load\_six\_sigma\_benchmark
+===============================================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: load_six_sigma_benchmark
+
+.. include:: visibgraph.datasets.load_six_sigma_benchmark.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

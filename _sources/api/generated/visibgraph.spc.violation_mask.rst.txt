@@ -1,0 +1,12 @@
+﻿visibgraph.spc.violation\_mask
+==============================
+
+.. currentmodule:: visibgraph.spc
+
+.. autofunction:: violation_mask
+
+.. include:: visibgraph.spc.violation_mask.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

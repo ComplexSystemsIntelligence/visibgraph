@@ -1,0 +1,12 @@
+﻿visibgraph.viz.plot\_divergence
+===============================
+
+.. currentmodule:: visibgraph.viz
+
+.. autofunction:: plot_divergence
+
+.. include:: visibgraph.viz.plot_divergence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.symbolic.estimate\_baseline
+======================================
+
+.. currentmodule:: visibgraph.symbolic
+
+.. autofunction:: estimate_baseline
+
+.. include:: visibgraph.symbolic.estimate_baseline.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

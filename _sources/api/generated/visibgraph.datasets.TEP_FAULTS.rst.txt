@@ -1,0 +1,6 @@
+﻿visibgraph.datasets.TEP\_FAULTS
+===============================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autodata:: TEP_FAULTS

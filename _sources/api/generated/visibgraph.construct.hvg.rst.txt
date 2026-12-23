@@ -1,0 +1,12 @@
+﻿visibgraph.construct.hvg
+========================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: hvg
+
+.. include:: visibgraph.construct.hvg.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

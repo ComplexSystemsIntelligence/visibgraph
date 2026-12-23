@@ -1,0 +1,12 @@
+﻿visibgraph.surrogates.surrogate\_test
+=====================================
+
+.. currentmodule:: visibgraph.surrogates
+
+.. autofunction:: surrogate_test
+
+.. include:: visibgraph.surrogates.surrogate_test.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

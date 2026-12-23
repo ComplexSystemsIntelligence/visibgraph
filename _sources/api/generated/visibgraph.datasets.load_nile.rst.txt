@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.load\_nile
+==============================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: load_nile
+
+.. include:: visibgraph.datasets.load_nile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

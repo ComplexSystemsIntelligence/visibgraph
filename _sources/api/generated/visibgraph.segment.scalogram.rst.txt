@@ -1,0 +1,12 @@
+﻿visibgraph.segment.scalogram
+============================
+
+.. currentmodule:: visibgraph.segment
+
+.. autofunction:: scalogram
+
+.. include:: visibgraph.segment.scalogram.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

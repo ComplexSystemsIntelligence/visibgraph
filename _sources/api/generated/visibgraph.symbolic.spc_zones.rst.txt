@@ -1,0 +1,12 @@
+﻿visibgraph.symbolic.spc\_zones
+==============================
+
+.. currentmodule:: visibgraph.symbolic
+
+.. autofunction:: spc_zones
+
+.. include:: visibgraph.symbolic.spc_zones.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

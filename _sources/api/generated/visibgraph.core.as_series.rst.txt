@@ -1,0 +1,12 @@
+﻿visibgraph.core.as\_series
+==========================
+
+.. currentmodule:: visibgraph.core
+
+.. autofunction:: as_series
+
+.. include:: visibgraph.core.as_series.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

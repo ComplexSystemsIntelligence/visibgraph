@@ -1,0 +1,12 @@
+﻿visibgraph.construct.parametric\_visibility\_graph
+==================================================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: parametric_visibility_graph
+
+.. include:: visibgraph.construct.parametric_visibility_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

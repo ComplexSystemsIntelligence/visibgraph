@@ -1,0 +1,12 @@
+﻿visibgraph.measures.graph\_distance
+===================================
+
+.. currentmodule:: visibgraph.measures
+
+.. autofunction:: graph_distance
+
+.. include:: visibgraph.measures.graph_distance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

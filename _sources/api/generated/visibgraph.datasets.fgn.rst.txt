@@ -1,0 +1,12 @@
+﻿visibgraph.datasets.fgn
+=======================
+
+.. currentmodule:: visibgraph.datasets
+
+.. autofunction:: fgn
+
+.. include:: visibgraph.datasets.fgn.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

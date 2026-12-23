@@ -1,0 +1,12 @@
+﻿visibgraph.construct.pnvg
+=========================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: pnvg
+
+.. include:: visibgraph.construct.pnvg.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

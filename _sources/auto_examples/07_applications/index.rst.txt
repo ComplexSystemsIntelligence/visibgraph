@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_07_applications:
+
+Applications
+------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The logistic map x_{t+1}=rx_t(1-x_t) passes through period doubling to chaos as r grows, with periodic windows inside the chaotic band. The mean degree of the horizontal visibility graph follows the period through \bar k=4(1-1/(2T)) and approaches 4 in the chaotic region; the tail exponent \lambda stays below the i.i.d. value \ln(3/2) for chaos. The picture recovers the bifurcation structure from the graphs alone (compare the &quot;Feigenbaum graphs&quot; of Luque et al., 2011).">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_01_bifurcation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_01_bifurcation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Visibility along the route to chaos</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Tennessee Eastman process (Downs and Vogel, 1993) is a standard benchmark of industrial process monitoring: 52 variables sampled every three minutes, a fault introduced after eight hours (sample 160) in each test run. This example monitors a run with fault 1 (a step in the A/C feed ratio) with SPC-labelled visibility graphs:">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_02_tennessee_eastman_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_02_tennessee_eastman`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Monitoring the Tennessee Eastman process</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="visibgraph.ml.VisibilityFeatures is a scikit-learn transformer: it maps each row of an array (a series) to visibility-graph features and SPC label counts, so graph features can be scaled, selected, combined with other features and cross-validated like any other. Here it classifies the six control chart patterns (normal, cyclic, up and down trends, up and down shifts). The parameter study makes the central point of the six-sigma approach visible: the structure of the graph alone hardly separates trends and shifts — they change the level, not the order of the values — but SPC labels computed with the frozen Phase-I baseline (here the known in-control mean 30 and standard deviation 2) make the task almost trivial, and the label-aware visibility and transition counts add the last bit.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_applications/images/thumb/sphx_glr_plot_03_sklearn_pipeline_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_applications/plot_03_sklearn_pipeline`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Visibility features in a scikit-learn pipeline</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/07_applications/plot_01_bifurcation
+   /auto_examples/07_applications/plot_02_tennessee_eastman
+   /auto_examples/07_applications/plot_03_sklearn_pipeline
+

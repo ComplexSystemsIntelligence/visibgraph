@@ -1,0 +1,6 @@
+﻿visibgraph.construct.KINDS
+==========================
+
+.. currentmodule:: visibgraph.construct
+
+.. autodata:: KINDS

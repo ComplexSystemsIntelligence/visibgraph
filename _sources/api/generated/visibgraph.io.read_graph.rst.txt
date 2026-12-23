@@ -1,0 +1,12 @@
+﻿visibgraph.io.read\_graph
+=========================
+
+.. currentmodule:: visibgraph.io
+
+.. autofunction:: read_graph
+
+.. include:: visibgraph.io.read_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿visibgraph.construct.limited\_penetrable\_hvg
+=============================================
+
+.. currentmodule:: visibgraph.construct
+
+.. autofunction:: limited_penetrable_hvg
+
+.. include:: visibgraph.construct.limited_penetrable_hvg.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,138 @@
+
+
+.. _sphx_glr_auto_examples_03_measures:
+
+Measuring visibility graphs
+---------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The degree distribution of a horizontal visibility graph has an exponential tail P(k)\propto e^{-\lambda k}. Uncorrelated noise gives \lambda=\ln(3/2)\approx0.405; correlated stochastic processes give larger values (their peaks see less far), low-dimensional chaos gives smaller ones (Luque et al., 2009; Lacasa and Toral, 2010). The tail must be fitted above the smallest degrees: because the mean degree of the HVG of every aperiodic series tends to 4, a geometric fit from k=2 returns \ln(3/2) for any dynamics. The parameter study shows this pitfall.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_measures/images/thumb/sphx_glr_plot_01_chaos_vs_noise_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_measures/plot_01_chaos_vs_noise`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Chaos, noise and correlation in the degree tail</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Fractional Brownian motion with Hurst exponent H maps to a scale-free natural visibility graph, P(k)\propto k^{-\gamma}, and Lacasa et al. (2009) found the linear relation \gamma=3-2H (for fractional Gaussian noise \gamma=5-2H). The calibration plot checks how well the relation inverts on series of 10^4 points with a tail fitted from k=10: the estimate orders the series correctly but carries a bias, in particular for anti-persistent motion, so it is best used comparatively.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_measures/images/thumb/sphx_glr_plot_02_hurst_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_measures/plot_02_hurst`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Hurst exponent from the natural visibility graph</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A stationary process is time-reversible if its statistics do not change when time runs backwards. Linear Gaussian processes are reversible; dissipative chaos is not. The Kullback–Leibler divergence between the out-degree (future links) and in-degree (past links) distributions of the directed HVG estimates the degree of irreversibility (Lacasa et al., 2012). Whether a value is significant is decided against surrogates: shuffled series (no structure at all) or IAAFT surrogates (same values and spectrum, reversible by construction).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_measures/images/thumb/sphx_glr_plot_03_irreversibility_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_measures/plot_03_irreversibility`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Time irreversibility and surrogate tests</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every run of n consecutive observations induces a small subgraph that always contains the path of consecutive nodes; the motif is the set of the remaining edges. Its frequency profile along the series (Iacovacci and Lacasa, 2016) is a compact fingerprint. For the HVG the motif probabilities of an uncorrelated series follow from counting orderings: with n=4 there are five admissible motifs with probabilities 1/3,1/4,1/4,1/12,1/12 (the motif with both edges {0,2} and {1,3} is forbidden in any HVG).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_measures/images/thumb/sphx_glr_plot_04_motifs_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_measures/plot_04_motifs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sequential visibility-graph motifs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ferenczi, Kummer and Abonyi (2026) describe a visibility graph by eight structural measures: density, average degree, diameter, the number of communities and the modularity of the best partition, average clustering, transitivity and degree assortativity. vg.graph_features(G, &quot;all&quot;) adds further measures (degree spread and entropy, tail exponent, spans, path length, articulation points, irreversibility, horizons, algebraic connectivity). vg.node_features returns a table with one row per observation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_measures/images/thumb/sphx_glr_plot_05_features_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_measures/plot_05_features`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Global and node features</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two series can be compared through their visibility graphs, independently of their length, level and scale: by the Jensen–Shannon divergence of their degree distributions, of their motif profiles, or both. The distance matrix of the six classic control chart patterns (normal, cyclic, trends, shifts) shows which patterns a graph distinguishes; a multidimensional scaling map places the series in the plane.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_measures/images/thumb/sphx_glr_plot_06_series_distance_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_measures/plot_06_series_distance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Comparing series through their graphs</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_measures/plot_01_chaos_vs_noise
+   /auto_examples/03_measures/plot_02_hurst
+   /auto_examples/03_measures/plot_03_irreversibility
+   /auto_examples/03_measures/plot_04_motifs
+   /auto_examples/03_measures/plot_05_features
+   /auto_examples/03_measures/plot_06_series_distance
+

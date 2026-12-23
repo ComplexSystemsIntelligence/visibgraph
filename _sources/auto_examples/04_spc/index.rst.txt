@@ -1,0 +1,174 @@
+
+
+.. _sphx_glr_auto_examples_04_spc:
+
+Labelled visibility graphs and statistical process control
+----------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ferenczi, Kummer and Abonyi (2026) label every node of a horizontal visibility graph with the zone of a Shewhart control chart: C (within 1\sigma of the centre line), B (1–2\sigma), A (2–3\sigma) and beyond the limits, on either side of the centre line — eight zones coded LCL, A\ -, ..., A\ +, UCL. The Phase-I baseline (\mu,\sigma) is estimated once and frozen. The labelled graph can then be read against the run rules of statistical process control.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_spc/images/thumb/sphx_glr_plot_01_labelled_hvg_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_spc/plot_01_labelled_hvg`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SPC-labelled horizontal visibility graphs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The Western Electric rules flag four kinds of non-random patterns on a Shewhart chart: (1) a point beyond 3\sigma; (2) two of three consecutive points beyond 2\sigma on the same side; (3) four of five beyond 1\sigma on the same side; (4) eight consecutive points on the same side of the centre line. Ferenczi et al. (2026) split each into an upward and a downward check. Nelson (1984) extended the set to eight rules (trends, alternation, stratification, mixtures).">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_spc/images/thumb/sphx_glr_plot_02_run_rules_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_spc/plot_02_run_rules`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Western Electric and Nelson rules</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two aggregate networks summarize a labelled series on the level of the zones (Ferenczi et al., 2026): the state transition network links the zones of consecutive observations (self-loops are persistence), the zone-aggregated visibility graph sums the visibility edges between zones. The zone ladder draws both in one frame: zones stacked from LCL to UCL, transitions on the left, visibility on the right. Each rule leaves its own trace: rule 4 a heavy self-loop on one side, rule 1 an isolated limit zone with long lines of sight, rule 2 self-visibility in zone A.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_spc/images/thumb/sphx_glr_plot_03_zone_ladders_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_spc/plot_03_zone_ladders`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Transition networks and zone ladders</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Labels and graph are functions of the same values, so part of their agreement is built in: frequent zones are linked often simply because they are frequent. visibgraph.label_enrichment removes this part. It compares the number of edges between two zones with its exact expectation under random relabelling of the nodes (labels permuted, graph fixed), E\,2n_an_b/(N(N-1)), and reports the \log_2 ratio. What remains is structure that the zone frequencies alone do not explain.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_spc/images/thumb/sphx_glr_plot_04_label_enrichment_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_spc/plot_04_label_enrichment`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What the graph adds to the labels: visibility enrichment</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The paper interprets the mean span of the visibility edges between labelled states as an estimate of the average run length (ARL). The following proposition makes this precise. Let u be a control limit. Two consecutive exceedances y_i\ge u, y_j\ge u — every observation between them below u — always see each other horizontally, because all intermediate values are below \min(y_i,y_j). The spans of these edges are therefore exactly the times between successive alarms of the limit, and their mean is the empirical ARL. For an in-control normal process the one-sided ARL of the 3\sigma limit is 1/(1-\Phi(3))\approx740.8.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_spc/images/thumb/sphx_glr_plot_05_run_lengths_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_spc/plot_05_run_lengths`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Average run length from visibility spans</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The benchmark of Ferenczi, Kummer and Abonyi (2026) consists of 5000 series of 100 standard normal values. Every series has its Phase-I statistics frozen and either no injection (control) or exactly one injected Western Electric violation of rule 1–4, upward or downward, 1000 series per rule. Values of rules 2–4 are kept below 3\sigma so that they do not also trigger rule 1. visibgraph.datasets.load_six_sigma_benchmark regenerates the published file value for value.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_spc/images/thumb/sphx_glr_plot_06_benchmark_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_spc/plot_06_benchmark`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The six-sigma benchmark</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Ferenczi, Kummer and Abonyi (2026) train a decision tree on the structural measures of SPC-labelled HVGs and the zone counts, and report an overall accuracy of about 85 % on their benchmark, with rule 1 the easiest class and rules 2–3 and 3–4 the main confusions. The split ratio, the tree depth and the exact window protocol are not reported. This example evaluates two protocols on the regenerated benchmark, five classes (rules 0–4, both directions pooled), 70/30 stratified splits repeated with five seeds:">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_spc/images/thumb/sphx_glr_plot_07_reproduction_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_spc/plot_07_reproduction`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reproducing and extending the classification study</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A classifier trained on labelled windows can watch a stream. Here a random forest learns the label-aware features (zone counts, zone-aggregated visibility, transitions) of 10-point event windows of the benchmark, and then scans a new in-control stream of 2000 points into which eight violations were injected with the benchmark&#x27;s own injector. Each window uses only the current and the nine preceding points, so the monitor is causal; the HVG of the stream is built once and every window graph is cut out of it. The probability of &quot;any rule&quot; is compared with the alarms of the WE rule engine on the same windows.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_spc/images/thumb/sphx_glr_plot_08_monitoring_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_spc/plot_08_monitoring`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Monitoring a stream with labelled visibility graphs</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/04_spc/plot_01_labelled_hvg
+   /auto_examples/04_spc/plot_02_run_rules
+   /auto_examples/04_spc/plot_03_zone_ladders
+   /auto_examples/04_spc/plot_04_label_enrichment
+   /auto_examples/04_spc/plot_05_run_lengths
+   /auto_examples/04_spc/plot_06_benchmark
+   /auto_examples/04_spc/plot_07_reproduction
+   /auto_examples/04_spc/plot_08_monitoring
+

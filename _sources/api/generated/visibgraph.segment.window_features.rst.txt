@@ -1,0 +1,12 @@
+﻿visibgraph.segment.window\_features
+===================================
+
+.. currentmodule:: visibgraph.segment
+
+.. autofunction:: window_features
+
+.. include:: visibgraph.segment.window_features.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
