@@ -57,7 +57,7 @@ from .spc import classify_we, nelson_rules, visibility_run_lengths, western_elec
 from .surrogates import surrogate_test
 from .symbolic import SPC_ZONES, Baseline, estimate_baseline, spc_zones
 
-__version__ = "1.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "EDGE_WEIGHTS",

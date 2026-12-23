@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-23)
+
+* Fixed: collinear points of decimal data. A point on the line of sight blocks the view, but rounding made `nvg([0.2, 0.3, 0.4])` differ from `nvg([2, 3, 4])`. Slopes whose rounding intervals overlap now count as equal, in all three methods of `nvg` and in `lpvg`; the edges equal those of exact rational arithmetic on the decimal values.
+* Results that may change: NVG and LPVG, and the graphs derived from them (parametric, difference, bottom, dual-perspective, multiplex), of series rounded to a few decimals. Horizontal graphs and continuous data are not affected; the numbers of the book and the gallery are unchanged.
+* The builders are slower by a factor of about 1.5 to 1.7 (100 000 samples: 2.0 s instead of 1.2 s).
+
 ## 1.0 (2026-11-29) — first release
 
 * The SPC-labelled visibility graphs of Ferenczi, Kummer and Abonyi (Scientific Reports 16: 17774, 2026): eight SPC zones with a frozen Phase-I baseline, direction-aware Western Electric rules and the reference detector of the paper, zone-labelled natural and horizontal visibility graphs, state transition networks, zone-aggregated graphs and the structural features of the study. The data generator of the paper is ported line by line (`load_six_sigma_benchmark`) and reproduces the published data set value for value.

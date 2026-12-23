@@ -22,6 +22,7 @@ import heapq
 import numpy as np
 
 from ..core import VisibilityGraph, as_series
+from .natural import _slope_bounds
 
 __all__ = ["limited_penetrable_visibility_graph", "lpvg", "limited_penetrable_hvg", "lphvg"]
 
@@ -70,19 +71,19 @@ def _lpvg_edges(y: np.ndarray, t: np.ndarray, rho: int, max_span: float | None) 
     ej: list[int] = []
     for i in range(n - 1):
         stop = n if max_span is None else int(np.searchsorted(t, t[i] + max_span, side="right"))
-        s = ((y[i + 1 : stop] - y[i]) / (t[i + 1 : stop] - t[i])).tolist()
-        top: list[float] = []  # min-heap of the rho+1 largest slopes seen so far
-        for q, sq in enumerate(s):
-            # blockers are the earlier slopes >= sq; there are at most rho of them
-            # iff fewer than rho+1 slopes were seen or the smallest of the rho+1
-            # largest ones is below sq
-            if len(top) <= rho or sq > top[0]:
+        lower, upper = _slope_bounds(y[i], t[i], y[i + 1 : stop], t[i + 1 : stop])
+        top: list[float] = []  # min-heap of the rho+1 largest upper bounds seen so far
+        for q, (lo, up) in enumerate(zip(lower.tolist(), upper.tolist(), strict=True)):
+            # blockers are the earlier slopes that are not smaller beyond rounding; there
+            # are at most rho of them iff fewer than rho+1 slopes were seen or the
+            # smallest of the rho+1 largest upper bounds is below the lower bound of q
+            if len(top) <= rho or lo > top[0]:
                 ei.append(i)
                 ej.append(i + 1 + q)
             if len(top) <= rho:
-                heapq.heappush(top, sq)
-            elif sq > top[0]:
-                heapq.heapreplace(top, sq)
+                heapq.heappush(top, up)
+            elif up > top[0]:
+                heapq.heapreplace(top, up)
     if not ei:
         return np.empty((0, 2), dtype=np.int64)
     return np.column_stack([np.asarray(ei, dtype=np.int64), np.asarray(ej, dtype=np.int64)])
